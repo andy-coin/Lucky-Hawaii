@@ -2,6 +2,13 @@
 - **白洞裡補 DONATE 資訊**（2026-11-25 Andy 交代：下次工作好韻器時提醒他）。
 - 行動裝置「重點跟隨」：點一下顯示韻腳也會叫出鍵盤，兩者衝突，還沒想到兩全辦法（只記不修）。
 
+## 0.98.49（2026-12-05，代號 肉粽）——SEO＋FAQ，已 push
+- index.html head：title／description／og 換成「押韻產生器、中文押韻字典…」；twitter:card 下方加 WebApplication ld+json。
+- FAQ：偏好設定「說明與回饋」分頁（index.html `.about-faq`，自我介紹下面）6 題 `<details>` 預設收起；最後一題「詞庫從哪裡來？」包住原本的 `.about-pack` 授權文字。「i」頁複本整題拿掉（js/search-ui.js toggleAbout `.faq-pack`）。樣式 css/responsive.css `.about-faq`／`.faq-item`（觸控 summary 行高 44）。
+- 定位：Q「AI 會幫我寫整首歌詞嗎？」→ 不會（Andy 堅持不走 AI 生成整首）。
+- 測試：prefs-tabs、lexicon-packs、style 39 項全過。**待 Andy 看**排版。
+- PageSpeed（本機 Lighthouse）：手機效能 55（模擬值，實測 FCP 1.1s，主因 Google Fonts ~1.7MB）、電腦 83、SEO 100。Andy 決定字型不動、小問題（h3 跳級、小字、aria-label）先不修。
+
 ## 0.98.48（2026-11-28，代號 筒仔米糕）——已 push（連同肉圓、紅龜粿、側邊條顏色一起）
 - 宇宙篩選鈕（字首／字尾／字數、聲調鈕）按下 → 剩下的星系往中心靠攏（距離 ×0.6，重疊推開；js/word-space.js `LH_SP_PACK`／`_lhSpPack`），鏡頭縮放＋平移框住全部；取消＝回原位、鏡頭不動。星系都還在就只做 overview。
   - 放大不再卡 100%：照框住的大小放，上限只剩「最小的字 21px」（_lhSpPack 的 `const z = …`）。

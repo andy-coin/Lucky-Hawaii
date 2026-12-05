@@ -352,8 +352,14 @@
             margin-bottom: 0.5rem;
         }
 
-        /* 目前詞庫包的來源與授權（NOTICE）：靠左、可捲動 */
-        .about-pack { margin: 0.75rem 0 0.5rem; text-align: left; }
+        /* FAQ：收合清單，題目一行、細分隔線；展開後內文沿用 .about-inline p */
+        .about-faq { margin: 1rem 0 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+        .faq-item { border-top: 1px solid var(--border); }
+        .faq-item summary { cursor: pointer; padding: 0.5rem 0; font-size: 0.9rem; color: var(--text-primary); }
+        .faq-item[open] summary { padding-bottom: 0.25rem; }
+        .faq-item p { margin-bottom: 0.625rem; }
+        /* 目前詞庫包的來源與授權（NOTICE）：放在 FAQ 最後一題裡 */
+        .about-pack { margin: 0 0 0.625rem; text-align: left; }
         .about-pack-title { font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.375rem; }
         .about-notice {
             font-size: 0.75rem;
@@ -728,7 +734,8 @@
             .snap-btn, .snap-open, .snap-song-name { min-height: var(--hit); }   /* 0.98.21 快照、垃圾桶 */
             .snap-list { gap: var(--sp-2); max-height: none; overflow: visible; }   /* 手機平板不要捲中捲：跟著設定面板一起捲 */
             .snap-range { min-height: var(--hit); }
-            .settings-backups summary { line-height: var(--hit); padding-block: 0; }   /* 單行文字：行高撐成 44，不用 flex（會吃掉展開箭頭） */
+            .settings-backups summary { line-height: var(--hit); padding-block: 0; }
+            .faq-item summary { line-height: var(--hit); padding-block: 0; }   /* 單行文字：行高撐成 44，不用 flex（會吃掉展開箭頭） */
             .about-btn { position: relative; }
             .about-btn::after { content: ''; position: absolute; inset: -0.875rem; }
             .hashtag-add-btn {
