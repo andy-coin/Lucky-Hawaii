@@ -64,7 +64,7 @@ test('split：拆檔完成，index.html 只剩骨架', () => {
     const js = scriptTags.filter(isLocal).filter(r => r.src.startsWith('js/')).map(pathOf);
     expect(js.slice(2), '完整 js 依序（safety.js、layout.js 之後）').toEqual(JS_ORDER);
     expect(linkTags.filter(isLocal).map(pathOf), '完整 4 個 css 依序').toEqual(CSS_ORDER);
-    const inline = [...html.matchAll(/<script\b([^>]*)>/g)].filter(m => !/\bsrc\s*=/.test(m[1]));
+    const inline = [...html.matchAll(/<script\b([^>]*)>/g)].filter(m => !/\bsrc\s*=/.test(m[1]) && !/application\/ld\+json/.test(m[1]));   // 0.99：ld+json 結構化資料不是程式
     expect(inline.length, '不可有沒有 src 的 script').toBe(0);
     expect(/<style\b/i.test(html), '不可有 style 元素').toBe(false);
 });
@@ -103,12 +103,13 @@ test('split：字型由 head 連結載入（preconnect＋400/700），base.css �
     expect(head.lastIndexOf('rel="preconnect"'), 'preconnect 要在第一條本機樣式表之前').toBeLessThan(firstLocalCss);
     // 沒有新增第三方來源（T-05-20）
     const origins = new Set([...head.matchAll(/(?:href|src)="(https?:\/\/[^"/]+)/g)].map(m => m[1]));
+    origins.delete('https://andy-coin.github.io');   // 0.98.49 SEO：canonical 指向自己的正式網址，不是第三方
     expect([...origins].sort()).toEqual(['https://fonts.googleapis.com', 'https://fonts.gstatic.com']);
 });
 
 test('split：樣式表都在 <head>、排在所有 script 前', () => {
     const headEnd = html.indexOf('</head>');
-    const firstScript = html.indexOf('<script');
+    const firstScript = html.search(/<script(?![^>]*application\/ld\+json)/);   // ld+json 是資料，不擋樣式表
     for (const r of linkTags.filter(isLocal)) {
         const pos = html.indexOf(r.tag);
         expect(pos, `${r.src} 要在 </head> 之前`).toBeLessThan(headEnd);

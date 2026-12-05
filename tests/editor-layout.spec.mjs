@@ -246,7 +246,10 @@ test('三直排（非寬螢幕）：拖左右交界線改面板寬度，重新�
 test('三直排（非寬螢幕）：一邊收起來，展開那邊的交界照樣能拉；主畫面留在原地', async ({ browser }) => {
     const { context, page, errors } = await bootPage(browser, { wordlist: 'stub', device: { viewport: { width: 1366, height: 900 }, deviceScaleFactor: 1 }, storage: { 'lh:tourSeen': '1', leftPanelCollapsed: 'true', rightPanelCollapsed: 'false' } });
     const w = sel => page.locator(sel).evaluate(e => e.getBoundingClientRect().width);
-    await expect(page.locator('.pane-divider-l')).toBeHidden();
+    // 0.99：收起的那邊交界線也在（貼在查詢區外側，拖它拉寬查詢區），不蓋到查詢區
+    const L = page.locator('.pane-divider-l');
+    await expect(L).toBeVisible();
+    expect((await L.boundingBox()).x + (await L.boundingBox()).width).toBeLessThanOrEqual((await page.locator('#mainContainer').boundingBox()).x + 1);
     const R = page.locator('.pane-divider-r');
     await expect(R).toBeVisible();
     const r0 = await w('#rightPanel'), b = await R.boundingBox();

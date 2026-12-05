@@ -1,6 +1,17 @@
 ## ⚠️ 下次開工先提醒 Andy
-- **白洞裡補 DONATE 資訊**（2026-11-25 Andy 交代：下次工作好韻器時提醒他）。
+- **0.99 → 1.0 藍圖（2026-12-06 Andy）**：① 白洞裡補 DONATE 資訊 ② 0.96 詞庫整個整理升級。
 - 行動裝置「重點跟隨」：點一下顯示韻腳也會叫出鍵盤，兩者衝突，還沒想到兩全辦法（只記不修）。
+
+## 0.99（2026-12-06，代號 碗粿）——7 項修正，全套測試後 push
+- 宇宙保留詞連線：js/word-space.js `_lhSpKeptChords` 落單的保留詞連到最近一顆（`lone`）；進宇宙 2 顆保留詞就算（`pins.length > 1`）。
+- 宇宙控制鈕：只有一個宇宙、保留／更新／取消沒出現時 → 一排 [◀][骰子][AI][▶]（css/panels.css `:has(.ws-cn-mid[hidden])` 那行）。
+- 骰子／AI 數量：`_lhSpConN` = min(AI 一次建議幾個, 總詞數/4，至少 2)。
+- FAQ：只在說明與回饋分頁（toggleAbout 拿掉 `.about-faq`）；自我介紹＋署名包成 `.about-intro`，說明與回饋藏起來、只在「i」顯示。FAQ 答案跟 `.about-notice` 同一款框（css/responsive.css）。
+- 萬用字元：js/search.js `searchGrouped`（子音／子音介音／萬用字元共用），ㄌㄧ*、li*、*ㄢ 整個音節比對。
+- 聲韻顯示：解析只看輸入（`queryIsBopomofo` 不再看 inputMode）；按鈕只管顯示，title 改「切換聲韻顯示」；「找到 N 個字」前的韻母跟著拼音（js/results.js `_lhRhymeTags`）。golden 9 檔更新（拼音標題列、im-* 兩案例）、新增 wild-zy-li／wild-py-bi。
+- iPad（>900、非 dock）：面板收起時交界線貼查詢區外側，拖了吃掉收起那邊留的位置（js/panels.js `_lhPaneRoomCap`／`_lhPaneRoomSet`，存 lh:panelW 的 rl／rr，最少留 1rem）；CSS panels.css「面板收起時，交界線貼在查詢區外側」。門檻：≤900 底部 sheet；>900 三直排；dock（自由排版）＝≥1400＋滑鼠。
+- 新測試：render.spec（萬用字元、聲韻顯示）、prefs-tabs（FAQ）、dock.spec（iPad 拖寬）、word-space.spec（1/4、保留詞連線、一排）。
+- push：Claude 這邊讀不到鑰匙圈（-25308），Andy 要在自己的 Terminal 推。
 
 ## 0.98.49（2026-12-05，代號 肉粽）——SEO＋FAQ，已 push
 - index.html head：title／description／og 換成「押韻產生器、中文押韻字典…」；twitter:card 下方加 WebApplication ld+json。

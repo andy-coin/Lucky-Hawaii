@@ -2760,6 +2760,13 @@ html:not(.kb-open) #lyricsSections[data-canvas="free"] .lyrics-section-header { 
     /* 放在面板和主畫面之間的空隙（不蓋到面板邊上的收合分頁）；另一邊收起來時這條照樣能拉 */
     body.lp-open:not(.dock) .pane-divider-l { left: calc(var(--lp-w, var(--panel-w)) + var(--song-w, 0px)); }
     body.rp-open:not(.dock) .pane-divider-r { right: var(--rp-w, var(--panel-w)); }
+    /* 2026-12-06 Andy（iPad）：面板收起時，交界線貼在查詢區外側，拖它直接拉寬查詢區（js/panels.js _lhPaneRoomSet） */
+    body:not(.lp-open):not(.dock) .pane-divider-l, body:not(.rp-open):not(.dock) .pane-divider-r {
+        display: block; position: fixed; top: var(--pad-t); height: calc(var(--app-h) - var(--pad-t) - var(--page-pad));
+        width: var(--pane-gap); z-index: 805; touch-action: none; cursor: col-resize;
+    }
+    body:not(.lp-open):not(.dock) .pane-divider-l { left: calc(var(--lp-room, 0px) + var(--page-pad) - var(--pane-gap)); }
+    body:not(.rp-open):not(.dock) .pane-divider-r { right: calc(var(--rp-room, 0px) + var(--page-pad) - var(--pane-gap)); }
     .pane-divider::before {   /* 中間一顆小把手，觸控沒有 hover 也看得到 */
         content: '';
         position: absolute;
@@ -3472,6 +3479,8 @@ html[data-lm] .section-body.has-cols .section-textarea { padding-left: 0.75rem; 
 .ws-ptop:has(> .ws-pages[hidden]) > .ws-cnav > .ws-cn-next { grid-column: 4; }
 .ws-ptop:has(> .ws-pages[hidden]) > .ws-cnav > .ws-hud-btn { min-width: 3.5rem; }
 .ws-ptop:has(> .ws-pages[hidden]) > .ws-cnav > :is(.ws-cn-prev, .ws-cn-next) { min-width: 0; width: 1.875rem; padding: 0; }
+/* 2026-12-06 Andy（手機：只有保留詞、沒有骰子／AI 星座時，骰子 AI 浮在空格上、下面留一截空白）：保留／更新／取消沒出現 → 一排 [◀][骰子][AI][▶] */
+.ws-ptop:has(> .ws-pages[hidden]):has(.ws-cn-mid[hidden]) > :is(.ws-dice, .ws-aib), .ws-ptop:has(> .ws-pages[hidden]):has(.ws-cn-mid[hidden]) > .ws-cnav > * { grid-row: 1; }
 .ws-ptop > .ws-dice { grid-column: 1; grid-row: 1; }
 .ws-ptop > .ws-aib { grid-column: 3; grid-row: 1; }
 .ws-ptop > .ws-cnav { grid-column: 1 / -1; grid-row: 2; }   /* 2026-11-25 Andy：導覽列橫跨骰子到 AI，下面不留空白 */

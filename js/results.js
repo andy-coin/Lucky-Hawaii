@@ -490,7 +490,8 @@ function _lhRhymeTags() {
         const z = t.zhuyin && t.zhuyin !== '/' ? t.zhuyin : '';
         if (!z || seen.has(z)) continue;
         seen.add(z);
-        out.push('<span class="rc-rhyme search-highlight-' + (((t.index || 0) % 5) + 1) + '">' + String(z).replace(/[<>&"']/g, '') + '</span>');
+        const label = lastSearchType === 'pinyin' ? (rhymeToPinyinLabel[z] || fullZhuyinToPinyin[z] || z) : z;   // 顯示跟著「自動／注音／拼音」
+        out.push('<span class="rc-rhyme search-highlight-' + (((t.index || 0) % 5) + 1) + '">' + String(label).replace(/[<>&"']/g, '') + '</span>');
     }
     return out.length ? out.join(' ') + ' ' : '';
 }

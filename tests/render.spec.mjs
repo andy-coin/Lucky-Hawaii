@@ -539,3 +539,31 @@ test.describe('分批', () => {
         }
     });
 });
+
+test('萬用字元與聲韻顯示（0.99）：ㄌㄧ*／li* 只留這個開頭的音節；切「注音／拼音」結果不變、只換音標', async ({ browser }) => {
+    const { context, page, errors } = await bootPage(browser, {});
+    try {
+        const keys = () => page.evaluate(() => [...document.querySelectorAll('#resultsContainer .char-card')].map(c => c.dataset.key));
+        await page.fill('#searchInput', 'ㄌㄧ*');
+        await settle(page);
+        const zy = await keys();
+        expect(zy.length).toBeGreaterThan(10);
+        expect(zy.every(k => /^ㄌㄧ/.test(k))).toBe(true);
+        expect(zy.some(k => /^ㄌㄧㄥ/.test(k))).toBe(true);
+        await page.fill('#searchInput', 'li*');
+        await settle(page);
+        expect((await keys()).sort()).toEqual(zy.slice().sort());
+        // 拼音輸入：標題列的韻母用拼音
+        await page.fill('#searchInput', 'g');
+        await settle(page);
+        const n = await keys();
+        await expect(page.locator('.results-count')).not.toContainText('ㄨ');
+        // 切到「注音」：同一批字，標題列換注音
+        await page.evaluate(() => cycleInputMode());   // 自動 → 注音
+        await settle(page);
+        expect(await keys()).toEqual(n);
+        await expect(page.locator('.results-count')).toContainText('ㄨ');
+        await expect(page.locator('#inputModeBtn')).toHaveAttribute('title', /切換聲韻顯示/);
+        expect(errors).toEqual([]);
+    } finally { await context.close(); }
+});

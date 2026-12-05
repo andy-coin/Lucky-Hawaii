@@ -603,3 +603,35 @@ test('拖標題列：預覽框上有說明文字', async ({ browser }) => {
     expect(errors).toEqual([]);
     await context.close();
 });
+
+test('iPad 橫放（不是 dock）：兩邊都收，查詢區左右交界用手指拖也能拉寬（0.99）', async ({ browser }) => {
+    const { context, page, errors } = await bootPage(browser, { wordlist: 'stub', device: DEVICES.tabletLandscape, storage: { 'lh:tourSeen': '1', leftPanelCollapsed: 'true', rightPanelCollapsed: 'true' } });
+    await waitStill(page);
+    expect(await page.evaluate(() => document.body.classList.contains('dock'))).toBe(false);
+    const width = () => page.evaluate(() => document.getElementById('mainContainer').getBoundingClientRect().width);
+    const cdp = await context.newCDPSession(page);
+    const swipe = async (sel, dx) => {
+        const b = await page.locator(sel).boundingBox();
+        const x = b.x + b.width / 2, y = b.y + b.height / 2;
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx * i / 10, y }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await waitStill(page);
+    };
+    const w0 = await width();
+    await swipe('.pane-divider-l', -120);
+    const w1 = await width();
+    expect(w1).toBeGreaterThan(w0 + 100);
+    await swipe('.pane-divider-r', 120);
+    expect(await width()).toBeGreaterThan(w1 + 100);
+    // 不會蓋到邊上的收合分頁：再拖到底，交界線還在分頁右邊
+    await swipe('.pane-divider-l', -600);
+    const tab = await page.locator('#leftPanel .side-panel-tab').boundingBox();
+    const div = await page.locator('.pane-divider-l').boundingBox();
+    if (tab) expect(div.x).toBeGreaterThanOrEqual(tab.x + tab.width - 1);
+    // 存起來，重新整理還在；面板標題拖曳排版仍然只有電腦（沒有 dock）
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('lh:panelW')));
+    expect(saved.rl).toBeGreaterThan(0);
+    expect(errors).toEqual([]);
+    await context.close();
+});

@@ -352,16 +352,14 @@
             margin-bottom: 0.5rem;
         }
 
-        /* FAQ：收合清單，題目一行、細分隔線；展開後內文沿用 .about-inline p */
+        /* FAQ（只在說明與回饋分頁）：收合清單，題目一行、細分隔線；每題答案跟「詞庫從哪裡來？」同一款框 */
+        #prefsPanel-help .about-intro { display: none; }
         .about-faq { margin: 1rem 0 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
         .faq-item { border-top: 1px solid var(--border); }
         .faq-item summary { cursor: pointer; padding: 0.5rem 0; font-size: 0.9rem; color: var(--text-primary); }
         .faq-item[open] summary { padding-bottom: 0.25rem; }
-        .faq-item p { margin-bottom: 0.625rem; }
-        /* 目前詞庫包的來源與授權（NOTICE）：放在 FAQ 最後一題裡 */
         .about-pack { margin: 0 0 0.625rem; text-align: left; }
-        .about-pack-title { font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.375rem; }
-        .about-notice {
+        .about-inline .faq-item > p, .about-notice {
             font-size: 0.75rem;
             line-height: 1.5;
             white-space: pre-wrap;
@@ -373,6 +371,7 @@
             background: var(--container-bg);
             margin: 0;
         }
+        .about-inline .faq-item > p { margin-bottom: 0.625rem; }
         
         /* 標籤新增按鈕 */
         .hashtag-add-btn {

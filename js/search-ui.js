@@ -201,7 +201,7 @@
             if (!ov.classList.contains('show')) return;
             const src = document.querySelector('#prefsPanel-help .about-inline');
             box.replaceChildren(src.cloneNode(true));
-            box.querySelector('.faq-pack')?.remove();   // 詞庫說明（FAQ 最後一題）只在設定裡
+            box.querySelector('.about-faq')?.remove();   // FAQ（含詞庫說明）只在設定的說明與回饋分頁
             for (const v of box.querySelectorAll('.about-ver')) v.textContent = LH_APP_VERSION;   // 版本號只寫在 js/safety.js
             renderAboutPackNotice();   // 每次打開都重讀：換包之後看到的是目前這一包（設定那份與這份一起更新）
         }

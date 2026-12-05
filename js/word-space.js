@@ -1,6 +1,6 @@
 // 本地伺服器＝本機或區網私有 IP（手機測試.command 讓同一個 Wi‑Fi 的 iPhone／iPad 連進來，也算本地：有齒輪、輔助線、開發者功能）
 const LH_LOCAL_HOST = (() => { try { return /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(location.hostname); } catch (e) { lhWarn('讀不到網址主機名稱', e); return false; } })();
-const LH_BUILD = '肉粽';   // 本地測試代號（台灣小吃系列）：每輪改完換一個，Andy 看標題後面的小字就知道是不是最新版（只有本地顯示）
+const LH_BUILD = '碗粿';   // 本地測試代號（台灣小吃系列）：每輪改完換一個，Andy 看標題後面的小字就知道是不是最新版（只有本地顯示）
 // ===== 黑洞開關（Andy）：BLACK_HOLE_ONLINE＝線上版有沒有黑洞。改成 true、升版 push 就上線；本地永遠有（方便調） =====
 const BLACK_HOLE_ONLINE = true;   // 0.98.43：Andy 調好參數、寫進預設，線上開
 const LH_SP_BH = LH_LOCAL_HOST || BLACK_HOLE_ONLINE;
@@ -1296,7 +1296,7 @@ function _lhSpShow(cfg) {
         }); }
     // 0.98.20 Andy：進宇宙時已經是保留詞的＝直接釘住、連成星座（再點一下就照常取消釘選＋取消保留）。先用軌道位置當座標，連線才照遠近
     for (const w of _lhSp.words) if (w.kept) { const p = _lhSpPos(w); w.px = p.x; w.py = p.y; w.pinned = true; _lhSpPin(w); }
-    if (_lhSp.pins.length > 2) _lhSp.chords = _lhSpKeptChords(_lhSp.pins);   // 2026-11-25 Andy：一進來就有保留詞＝只把附近的連成星座（每個最多 LH_SP_CON_MAX 顆），遠的各自一群
+    if (_lhSp.pins.length > 1) _lhSp.chords = _lhSpKeptChords(_lhSp.pins);   // 2026-11-25 Andy：一進來就有保留詞＝只把附近的連成星座（每個最多 LH_SP_CON_MAX 顆），遠的各自一群
     _lhSpClearSync();
     if (cfg.rel) _lhRelApply(true);   // 篩選（字首／字尾、字數）換批也照樣套用
     else _lhSpToneBuild(cfg);
@@ -2992,7 +2992,7 @@ function _lhSpPromote(cl) {
 // 每群內用骰子同一套（_lhSpConBuild：最小生成樹＋少量補線）。夠近＝100% 縮放時畫面短邊的 35%（跟 _lhSpPin 一樣）
 function _lhSpKeptChords(pins) {
     const near = 0.35 * Math.min(_lhSp.W || innerWidth, _lhSp.H || innerHeight) / _lhSpZ100();
-    const d = (a, b) => Math.hypot((a.px || 0) - (b.px || 0), (a.py || 0) - (b.py || 0)), left = new Set(pins), out = [];
+    const d = (a, b) => Math.hypot((a.px || 0) - (b.px || 0), (a.py || 0) - (b.py || 0)), left = new Set(pins), out = [], lone = [];
     while (left.size) {
         const g = [left.values().next().value]; left.delete(g[0]);
         while (g.length < LH_SP_CON_MAX) {
@@ -3002,6 +3002,13 @@ function _lhSpKeptChords(pins) {
             g.push(best); left.delete(best);
         }
         if (g.length > 1) out.push(..._lhSpConBuild(g).segs);
+        else lone.push(g[0]);
+    }
+    // 2026-12-06 Andy（手機上保留詞都離很遠＝一條線都沒有）：落單的保留詞連到最近的另一顆，保留詞一定有星座
+    for (const w of lone) {
+        let best = null, bd = Infinity;
+        for (const o of pins) if (o !== w && d(w, o) < bd) { bd = d(w, o); best = o; }
+        if (best && !out.some(([a, b]) => (a === w && b === best) || (a === best && b === w))) out.push([w, best]);
     }
     return out;
 }
@@ -3120,7 +3127,8 @@ function _lhSpConVisible() {
     const W = _lhSp.W, H = _lhSp.H;
     return _lhSp.words.filter(w => w.born && !w.off && !w.dim && w.vis > 0.5 && (p => p.x > 0 && p.x < W && p.y > 0 && p.y < H)(_lhSpScr(w.px, w.py)));
 }
-const _lhSpConN = () => typeof lhAiTune === 'function' ? lhAiTune().n : 20;   // 一次幾個詞＝偏好設定「AI 一次建議幾個詞」
+// 一次幾個詞＝偏好設定「AI 一次建議幾個詞」；2026-12-06 Andy：最多宇宙總詞數的 1/4（36 個詞的宇宙最多 9 個）
+const _lhSpConN = () => Math.min(typeof lhAiTune === 'function' ? lhAiTune().n : 20, Math.max(2, Math.floor(_lhSp.words.length / 4)));
 // 骰子：不重複加權抽樣；最大的恆星權重 1、最冷門的行星 0.6（落差 40%），中間照常用度（w.n：0～1）連續分
 function _lhSpDice(pool, n) {
     const left = pool.slice(), out = [];

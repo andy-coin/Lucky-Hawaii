@@ -63,6 +63,9 @@ const CASES = [
     // 輸入模式
     { id: 'im-zhuyin-an', input: 'an', inputMode: 'zhuyin' },
     { id: 'im-pinyin-zy-an', input: 'ㄢ', inputMode: 'pinyin' },
+    // 萬用字元（0.99）：注音、拼音音節裡的 *
+    { id: 'wild-zy-li', input: 'ㄌㄧ*', nonEmpty: true },
+    { id: 'wild-py-bi', input: 'bi*', nonEmpty: true },
     // 破音字 chip
     { id: 'chip-le-2', input: '樂', chipIndex: 1, nonEmpty: true },
 ];

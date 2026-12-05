@@ -27,6 +27,7 @@
         // 縮放、改視窗、拖交界之後都要重算
         // 0.98.06：保留的位置不再是「全有或全無」。另一邊拉寬、主畫面已經是最窄（24rem）時，再拉就吃收起那邊留的位置，
         // 主畫面整塊跟著往旁邊移（不會一下子跳去貼邊）。保留寬度寫在 --lp-room／--rp-room（px）
+        var _lhPaneRoomCap = { l: null, r: null };   // var：lhPanelRoom 可能比下面讀存檔那段先跑
         function lhPanelRoom() {
             const lp = document.getElementById('leftPanel'), rp = document.getElementById('rightPanel');
             if (!lp || !rp) return;
@@ -37,7 +38,9 @@
             let roomL = 0, roomR = 0;
             if (!lhIsSheetMode() && !lhIsDockMode()) {
                 const free = Math.max(0, window.innerWidth - 2 * gutter - 24 * rem - (lc ? 0 : lw) - (rc ? 0 : rw));
-                roomL = lc ? lw : 0; roomR = rc ? rw : 0;
+                // 2026-12-06 Andy（iPad）：收起的那邊可以拖交界線把查詢區拉寬＝吃掉它留的位置（_lhPaneRoomCap，rem）
+                const cap = k => _lhPaneRoomCap[k] === null ? Infinity : _lhPaneRoomCap[k] * rem;
+                roomL = lc ? Math.min(lw, cap('l')) : 0; roomR = rc ? Math.min(rw, cap('r')) : 0;
                 if (roomL + roomR > free) { const k = free / (roomL + roomR); roomL *= k; roomR *= k; }
             }
             const st = document.body.style;
@@ -299,7 +302,12 @@ const _lhPaneW = { l: null, r: null };
 {
     const ok = v => typeof v === 'number' && Number.isFinite(v) && v >= LH_PANE_MIN && v <= 80;
     const saved = lhGetJSON(LH_PANE_KEY, null, o => !!o && typeof o === 'object' && (o.l === null || ok(o.l)) && (o.r === null || ok(o.r)));
-    if (saved) { _lhPaneW.l = saved.l; _lhPaneW.r = saved.r; }
+    if (saved) {
+        _lhPaneW.l = saved.l; _lhPaneW.r = saved.r;
+        const okRoom = v => typeof v === 'number' && Number.isFinite(v) && v >= 1 && v <= 80;
+        if (okRoom(saved.rl)) _lhPaneRoomCap.l = saved.rl;
+        if (okRoom(saved.rr)) _lhPaneRoomCap.r = saved.rr;
+    }
 }
 const _lhRem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 function _lhPaneApply() {
@@ -324,7 +332,15 @@ function _lhPaneSet(side, rem) {
     _lhPaneApply();
     lhPanelRoom();
 }
-function _lhPaneSave() { lhSet(LH_PANE_KEY, JSON.stringify(_lhPaneW)); }
+function _lhPaneSave() { lhSet(LH_PANE_KEY, JSON.stringify({ ..._lhPaneW, rl: _lhPaneRoomCap.l, rr: _lhPaneRoomCap.r })); }
+// 這邊的面板收起來了嗎（收起時交界線改成拉查詢區）
+const _lhPaneFolded = side => !document.body.classList.contains(side === 'l' ? 'lp-open' : 'rp-open');
+function _lhPaneRoomSet(side, px) {
+    const el = document.getElementById(side === 'l' ? 'leftPanel' : 'rightPanel'), r = _lhRem();
+    const full = el.getBoundingClientRect().width;
+    _lhPaneRoomCap[side] = px === null || px >= full - 1 ? null : Math.round(Math.max(r, px) / r * 10) / 10;   // 至少留 1rem，不蓋到邊上的收合分頁
+    lhPanelRoom();
+}
 function _lhPaneCur(side) {
     const el = document.getElementById(side === 'l' ? 'leftPanel' : 'rightPanel');
     const songW = side === 'l' ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--song-w')) || 0) : 0;
@@ -346,7 +362,9 @@ for (const side of ['l', 'r']) {
         document.body.classList.add('pane-resizing');
         // 照手指移動的距離改寬度（交界線在空隙裡，抓的位置不一定剛好是面板邊）
         const x0 = e.clientX, w0 = _lhPaneCur(side) * _lhRem();
-        const move = ev => _lhPaneSet(side, (w0 + (side === 'l' ? ev.clientX - x0 : x0 - ev.clientX)) / _lhRem());
+        const dx = ev => side === 'l' ? ev.clientX - x0 : x0 - ev.clientX;
+        const room0 = parseFloat(document.body.style.getPropertyValue(side === 'l' ? '--lp-room' : '--rp-room')) || 0;
+        const move = _lhPaneFolded(side) ? ev => _lhPaneRoomSet(side, room0 + dx(ev)) : ev => _lhPaneSet(side, (w0 + dx(ev)) / _lhRem());
         const end = () => {
             d.removeEventListener('pointermove', move);
             d.removeEventListener('pointerup', end);
@@ -359,7 +377,7 @@ for (const side of ['l', 'r']) {
         d.addEventListener('pointerup', end);
         d.addEventListener('pointercancel', end);
     });
-    d.addEventListener('dblclick', () => { _lhPaneSet(side, null); _lhPaneSave(); });
+    d.addEventListener('dblclick', () => { if (_lhPaneFolded(side)) _lhPaneRoomSet(side, null); else _lhPaneSet(side, null); _lhPaneSave(); });
     d.addEventListener('keydown', e => {
         if (e.key === 'Home') { e.preventDefault(); _lhPaneSet(side, null); _lhPaneSave(); return; }
         const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key];

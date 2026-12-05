@@ -1,6 +1,7 @@
 // 詞卡（多字直接查雙押）與詞宇宙：js/word-space.js
 import { test, expect } from '@playwright/test';
 import { bootPage } from './helpers.mjs';
+import { DEVICES } from './layout-lib.mjs';
 
 test('查整個詞：判斷、押韻比對（同母音／同子音／同讀音、同聲調、排除借韻）、選項列切換、顯示全部開關', async ({ browser }) => {
     const { context, page, errors } = await bootPage(browser, { wordlist: 'stub' });
@@ -810,4 +811,22 @@ test('篩選鈕：沒詞就灰掉、聲調跳平行宇宙、重新進宇宙重�
     }
     expect(errors).toEqual([]);
     await context.close();
+});
+
+test('宇宙（0.99）：骰子／AI 一次最多總詞數 1/4；進宇宙時落單的保留詞也連線；手機只有保留詞時控制鈕一排', async ({ browser }) => {
+    const { context, page, errors } = await bootPage(browser, { wordlist: 'stub', device: DEVICES.phone, storage: { 'lh:tourSeen': '1' } });
+    try {
+        const list = Array.from({ length: 36 }, (_, i) => ({ w: '詞' + String.fromCharCode(0x4e00 + i) + '安', z: 'ㄘˊ ㄢ', p: 100 - i }));
+        await page.evaluate(l => { savedWords.splice(0, savedWords.length, l[0].w, l[20].w); _lhWs.input = '安'; _lhWs.list = l; lhWsOpen(); }, list);
+        await expect.poll(() => page.evaluate(() => _lhSp.words.length)).toBe(36);
+        expect(await page.evaluate(() => _lhSpConN())).toBe(9);   // 設定 20，36 個詞最多 9
+        // 兩顆保留詞不管多遠都有一條線
+        expect(await page.evaluate(() => _lhSp.pins.length)).toBe(2);
+        expect(await page.evaluate(() => _lhSp.chords.length)).toBe(1);
+        // 一個宇宙、只有保留詞的導覽：◀ 骰子 AI ▶ 在同一排
+        await expect.poll(() => page.evaluate(() => !document.querySelector('.ws-cnav').hidden)).toBe(true);
+        const ys = await page.evaluate(() => ['.ws-cn-prev', '.ws-dice', '.ws-aib', '.ws-cn-next'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round(r.top + r.height / 2); }));
+        for (const y of ys) expect(Math.abs(y - ys[0])).toBeLessThanOrEqual(2);
+        expect(errors).toEqual([]);
+    } finally { await context.close(); }
 });

@@ -7,7 +7,7 @@ import { join, relative } from 'node:path';
 // 只取沒有 src 的 <script>；lineOffset = 內文之前的行數，回報的行號才會對得上真實檔案
 function inlineScripts(html) {
     const out = [];
-    const re = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;
+    const re = /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g;   // 0.99：ld+json 是給搜尋引擎的資料，不是程式
     let m;
     while ((m = re.exec(html))) {
         const bodyStart = m.index + m[0].indexOf('>') + 1;

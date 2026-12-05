@@ -177,13 +177,13 @@
                 gOff++;
             }
             
-            // === 子音搜尋（按韻母家族分組上色）===
-            function searchByInitial(targetInitial, queryLabel) {
+            // === 依條件挑字、按韻母家族分組上色（子音搜尋、子音＋介音、萬用字元共用）===
+            function searchGrouped(pred, queryLabel) {
                 const familyGroups = {};
                 for (let char in chineseDict) {
                     for (let zy of chineseDict[char]) {
-                        if (getZhuyinInitial(zy) !== targetInitial) continue;
-                        const rh = getZhuyinRhyme(zy);
+                        const ini = getZhuyinInitial(zy), rh = getZhuyinRhyme(zy);
+                        if (!pred(zy, ini, rh)) continue;
                         const famId = RHYME_TO_FAMILY[rh] !== undefined ? RHYME_TO_FAMILY[rh] : -1;
                         for (const { tone, tier } of _tonesFor(char, zy)) {
                             const key = char + zy + tone;
@@ -192,7 +192,7 @@
                             if (!familyGroups[famId]) familyGroups[famId] = [];
                             familyGroups[famId].push({
                                 char, zhuyin: zy, pinyin: zhuyinToPinyin(zy),
-                                zhuyinRhyme: rh, zhuyinInitial: targetInitial,
+                                zhuyinRhyme: rh, zhuyinInitial: ini,
                                 tone, tier
                             });
                         }
@@ -217,47 +217,11 @@
                     gOff++;
                 });
             }
-            
-            // === 子音+介音搜尋（如 bi/bu/ju）===
-            function searchByInitialMedial(targetInitial, medial, queryLabel) {
-                const familyGroups = {};
-                for (let char in chineseDict) {
-                    for (let zy of chineseDict[char]) {
-                        const ini = getZhuyinInitial(zy);
-                        const rh = getZhuyinRhyme(zy);
-                        if (!(ini === targetInitial && (rh === medial || rh.startsWith(medial)))) continue;
-                        const famId = RHYME_TO_FAMILY[rh] !== undefined ? RHYME_TO_FAMILY[rh] : -1;
-                        for (const { tone, tier } of _tonesFor(char, zy)) {
-                            const key = char + zy + tone;
-                            if (seenChars.has(key)) continue;
-                            seenChars.add(key);
-                            if (!familyGroups[famId]) familyGroups[famId] = [];
-                            familyGroups[famId].push({
-                                char, zhuyin: zy, pinyin: zhuyinToPinyin(zy),
-                                zhuyinRhyme: rh, zhuyinInitial: ini,
-                                tone, tier
-                            });
-                        }
-                    }
-                }
-                const sortedFamIds = Object.keys(familyGroups).sort((a, b) => parseInt(a) - parseInt(b));
-                sortedFamIds.forEach(famId => {
-                    const fam = RHYME_FAMILIES[parseInt(famId)];
-                    const idx = gOff;
-                    const rhymesInGroup = [...new Set(familyGroups[famId].map(it => it.zhuyinRhyme))];
-                    searchedTerms.push({
-                        original: queryLabel,
-                        zhuyin: fam ? fam.label : '/',
-                        rhymeMembers: rhymesInGroup,
-                        isInitial: true, isRhymeSearch: false, index: idx
-                    });
-                    familyGroups[famId].forEach(item => {
-                        item.rhymeIndex = idx;
-                        allResults.push(item);
-                    });
-                    gOff++;
-                });
-            }
+            // 子音搜尋（如 ㄅ、b）
+            const searchByInitial = (targetInitial, queryLabel) => searchGrouped((zy, ini) => ini === targetInitial, queryLabel);
+            // 子音＋介音搜尋（如 bi/bu/ju）
+            const searchByInitialMedial = (targetInitial, medial, queryLabel) =>
+                searchGrouped((zy, ini, rh) => ini === targetInitial && (rh === medial || rh.startsWith(medial)), queryLabel);
             
             // === PINYIN_SPECIAL 分組匹配（韻母組分色）===
             function matchSpecial(groups) {
@@ -342,7 +306,17 @@
                     return;
                 }
                 
-                const queryIsBopomofo = inputMode === 'zhuyin' ? true : inputMode === 'pinyin' ? false : /[ㄅ-ㄩ]/.test(query);
+                // 解析只看輸入本身；「自動／注音／拼音」鈕只管顯示（lastSearchType）
+                const queryIsBopomofo = /[ㄅ-ㄩ]/.test(query);
+
+                // 萬用字元：ㄌㄧ*、li*、*ㄢ……「*」代表任意聲韻，比對整個音節（拼音比對轉換後的拼音）
+                if (query.includes('*')) {
+                    if (!/[^*]/.test(query)) return;
+                    const esc = t => t.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+                    const re = new RegExp('^' + query.toLowerCase().split('*').map(esc).join('.*') + '$');
+                    searchGrouped(queryIsBopomofo ? zy => re.test(zy) : zy => re.test(zhuyinToPinyin(zy)), query);
+                    return;
+                }
                 
                 if (queryIsBopomofo) {
                     const zy = query;
