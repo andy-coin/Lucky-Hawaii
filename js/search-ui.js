@@ -56,7 +56,7 @@
             if (_lhPrefsTab === 'map' && typeof lhMapPrefsBuild === 'function') lhMapPrefsBuild();   // 韻腳設定第一次看到才建
             if (_lhPrefsTab === 'ai' && typeof byokRenderPrefs === 'function') byokRenderPrefs();
             if (_lhPrefsTab === 'data' && typeof lhDataRender === 'function') lhDataRender();   // 快照、垃圾桶（js/snapshots.js）
-            if (_lhPrefsTab === 'help') { document.querySelector('.about-ver').textContent = LH_APP_VERSION; renderAboutPackNotice(); }   // 版本號只寫在 js/safety.js；詞庫說明每次看都重讀
+            if (_lhPrefsTab === 'help') { for (const v of document.querySelectorAll('.about-ver')) v.textContent = LH_APP_VERSION; renderAboutPackNotice(); }   // 版本號只寫在 js/safety.js；全部都寫（「i」頁的複本在 DOM 前面，querySelector 會只寫到它）；詞庫說明每次看都重讀
             _lhPrefsBgFxSync();
             document.getElementById(tab.getAttribute('aria-controls')).scrollTop = 0;
             tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });   // 手機上分頁列橫向捲動：選到的分頁要看得到

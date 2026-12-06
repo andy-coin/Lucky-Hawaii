@@ -53,7 +53,9 @@ test('分頁：結構、無障礙屬性、每個設定都在某個分頁裡', as
     await expect(page.locator('#aboutContent .about-pack')).toHaveCount(0);   // 詞庫說明只在設定裡
     await expect(page.locator('#aboutContent .about-faq')).toHaveCount(0);    // 0.99 Andy：FAQ 只在說明與回饋
     await page.evaluate(() => closeAbout({ target: document.getElementById('aboutOverlay'), currentTarget: document.getElementById('aboutOverlay') }));
-    await expect(page.locator('#prefsPanel-help .about-intro')).toBeHidden();   // 說明與回饋：標題、版本，接著就是 FAQ
+    await expect(page.locator('#prefsPanel-help .about-intro')).toBeHidden();
+    await page.evaluate(() => { document.querySelector('#prefsPanel-help .about-ver').textContent = ''; lhPrefsSelectTab('help'); });
+    await expect(page.locator('#prefsPanel-help .about-ver')).not.toBeEmpty();   // 開過「i」再開分頁：版本號照樣寫上（0.99 bug）   // 說明與回饋：標題、版本，接著就是 FAQ
     await expect(page.locator('#prefsPanel-help .faq-item')).toHaveCount(6);
     // 每題答案跟「詞庫從哪裡來？」同一款框
     await page.locator('#prefsPanel-help .faq-item summary').first().click();

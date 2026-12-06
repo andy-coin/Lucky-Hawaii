@@ -2,6 +2,10 @@
 - **0.99 → 1.0 藍圖（2026-12-06 Andy）**：① 白洞裡補 DONATE 資訊 ② 0.96 詞庫整個整理升級。
 - 行動裝置「重點跟隨」：點一下顯示韻腳也會叫出鍵盤，兩者衝突，還沒想到兩全辦法（只記不修）。
 
+## 0.99.1（2026-12-06，代號 大腸包小腸）
+- 說明與回饋版本號空白：開過「i」頁後，複本的 .about-ver 在 DOM 前面，querySelector 只寫到它 → js/search-ui.js lhPrefsSelectTab 改寫全部 .about-ver。prefs-tabs 測試補（拿掉修正會失敗）。
+- 偏好設定分頁內容整塊的粉紅焦點框拿掉：css/base.css `.prefs-panel:focus-visible { outline: none; }`（分頁鈕、控制項的焦點框還在）。
+
 ## 0.99（2026-12-06，代號 碗粿）——7 項修正，全套測試後 push
 - 宇宙保留詞連線：js/word-space.js `_lhSpKeptChords` 落單的保留詞連到最近一顆（`lone`）；進宇宙 2 顆保留詞就算（`pins.length > 1`）。
 - 宇宙控制鈕：只有一個宇宙、保留／更新／取消沒出現時 → 一排 [◀][骰子][AI][▶]（css/panels.css `:has(.ws-cn-mid[hidden])` 那行）。
