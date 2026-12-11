@@ -1,40 +1,63 @@
 # 好韻器 Lucky Hawaii
 
-**中文歌詞押韻工具 - v0.98.15 beta**
+**中文押韻產生器與押韻字典（beta）**
 
-鑑於目前網路上的韻腳查詢工具幾乎都是以「詞」為架構，且常混雜著大量冷僻詞彙，因此特別開發針對常用「字」為索引系統的工具，並引進AI建議詞彙。祝大家想出絕妙好詞！
+👉 [andy-coin.github.io/Lucky-Hawaii](https://andy-coin.github.io/Lucky-Hawaii)
 
-## 功能簡介
+網路上的韻腳工具幾乎都以「詞」為架構，又混雜大量冷僻詞彙，於是有了好韻器：以常用「字」為索引，支援雙押與多押，按常用度排序，再讓 AI 依歌詞情境建議詞彙。祝大家想出絕妙好詞！
 
-### 查詢同韻字：
-    - 支援注音 / 拼音 / 漢字，自動索引同韻腳的字
-    - 三種不同模式篩選方式：常用字 / 同聲韻 / 同聲調
-    - 支援注音 / 拼音顯示方式
-    - 字卡頻率可手動調整
+## 功能
 
-### 段落編輯器
-    - 歌詞段落管理：多段落編輯、情境標籤
-    - 韻腳地圖(即將更新):自動標記韻腳
+### 查韻
+- 輸入漢字、注音或拼音（例如「唉」「ㄞ」「ai」），列出同韻的字
+- 雙押、多押：輸入連續的詞（例如「洋流」）；`*` 代替不必押的字（例如「*莉蓮」）；空白分開可一次查多個詞
+- 依常用度或聲調排序，冷僻字詞不會淹沒常用詞
+- 字卡可點選、拖進歌詞；讀音可切換注音／拼音
 
-### AI建議
-    - 從詞庫候選中挑選符合韻腳或字的詞彙
-    - 根據字數自動對影，雙押與多押沒問題
-    - 多種建議模式：同母音/同子音/押字首/押字尾
-    - AI會參考歌詞與情境情境標籤篩選詞語
-    - 多款模型自動 fallback (Gemini / OpenAI / Meta / Deepseek etc.)
+### 多重宇宙
+- 押韻詞依常用度畫成大小不同的星系，拖曳、縮放瀏覽
+- 依詞首／詞尾、字數、聲調、常用度篩選
+- 骰子隨機抽詞、AI 依歌詞挑詞；喜歡的詞收進保留池
 
-### Misc
-    - 晝夜模式
-    - 客製顏色
-    - 儲存與讀取
+### 歌詞編輯器
+- 多首歌、多段落；段落類型與編號、拖曳換順序
+- 三種排版：吸附、自由、合併
+- 韻腳地圖：押韻的句尾自動上色；角色標色，適合對唱
+- 匯出 TXT／Markdown／PDF，快照與復原
 
-## 資料來源
+### AI 建議
+- 從詞庫候選挑出符合韻腳與字數的詞，雙押、多押都行
+- 參考標籤、情境與已寫好的歌詞
+- 只建議詞彙，不代寫歌詞
+- 免費額度；也可以填自己的 API 金鑰
+
+### 其他
+- 三塊面板自由拖曳排版
+- 晝夜模式、自訂顏色與特效
+- 自訂詞彙；專案與設定可匯出、匯入
+- 可加到手機／iPad 主畫面，像 App 一樣全螢幕
+
+## 詞庫
+
+v1.0 詞庫約 35 萬詞，另有專業詞彙、古詩詞、中國用語、專有名詞四個附加詞庫包（預設關閉，可在偏好設定開啟）。
 
 - **字庫：** [小麥注音](https://github.com/openvanilla/McBopomofo)（data-plain-bpmf）
-- **詞庫：** [唯音輸入法](https://github.com/vChewing/vChewing-VanguardLexicon)（vChewing VanguardLexicon）+ [新酷音詞庫](https://github.com/chewing/libchewing-data)（libchewing tsi.csv，LGPL-2.1-or-later）
+- **詞庫來源：**
+  - [唯音輸入法](https://github.com/vChewing/vChewing-VanguardLexicon) VanguardLexicon（MulanPSL-2.0；libtabe 詞條 BSD-3-Clause）
+  - [新酷音詞庫](https://github.com/chewing/libchewing-data) libchewing-data（LGPL-2.1-or-later）
+  - 善解（BopoMola）唯音辭典 vchewing-dict-2（CC BY-SA 4.0）
+  - 中文維基百科地區詞轉換表與條目標題（CC BY-SA 4.0）、Wikidata（CC0）
+  - 國家教育研究院「樂詞網」學術名詞（政府資料開放授權條款第 1 版）
+  - 簡繁字形比對：OpenCC（Apache-2.0）
+
+v1.0 詞庫以 **CC BY-SA 4.0** 釋出，完整來源與授權見 [`data/packs/v10/NOTICE.txt`](data/packs/v10/NOTICE.txt)。
+
+## 贊助
+
+[贊助好韻器](https://andy-coin.github.io/Lucky-Hawaii/donate.html)
 
 ## 使用
 
-直接開啟 [好韻器Lucky-Hawaii](https://andy-coin.github.io/Lucky-Hawaii)，無需安裝，純前端運行。
+用瀏覽器打開就能用，免安裝，純前端運行。
 
-開發尚未完成，未經同意請勿轉傳。v1.0正式上線後歡迎自由分享~
+歡迎自由分享～

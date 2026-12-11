@@ -3317,6 +3317,12 @@ html[data-lm] .section-body.has-cols .section-textarea { padding-left: 0.75rem; 
 @media (prefers-reduced-motion: no-preference) { .ws-wh { animation: wsWh 5s ease-in-out infinite; } }
 @keyframes wsWh { 50% { box-shadow: 0 0 0.7rem #fff, 0 0 2rem rgba(255, 255, 255, 0.55), 0 0 4.5rem rgba(255, 255, 255, 0.25); } }
 .ws-wh.gulp { animation: wsGulp 0.5s ease-out; }
+.ws-donate { position: absolute; left: 50%; bottom: calc(2.5rem + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 1; white-space: nowrap; font-size: 0.8125rem; letter-spacing: 0.06em; color: rgba(150, 150, 150, 0.42); text-decoration: none; transition: color 0.3s; }   /* 白洞 DONATE */
+.ws-donate:focus-visible { color: rgba(200, 200, 200, 0.7); }
+@media (hover: hover) and (pointer: fine) { .ws-donate:hover { color: rgba(200, 200, 200, 0.7); } }
+@media (prefers-reduced-motion: no-preference) { .ws-donate { animation: wsDonate 11s ease-in-out infinite; } }
+@keyframes wsDonate { 25% { transform: translate(1.5rem, -0.6rem) rotate(2deg); } 50% { transform: translate(-0.4rem, -1.2rem) rotate(-1.5deg); } 75% { transform: translate(-1.6rem, -0.3rem) rotate(1deg); } }
+.ws-void.ws-out .ws-donate { visibility: hidden; }
 .ws-vw { position: absolute; left: 0; top: 0; white-space: nowrap; color: rgba(150, 150, 150, 0.42); font-family: inherit; user-select: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }   /* 0.98.41：拿掉 blur(0.3px)——旋轉＋模糊的字拖動時邊緣會冒出彩色（粉紅）雜邊 */
 .ws-vw.on { color: rgba(200, 200, 200, 0.7); cursor: grabbing; }   /* 第 5 級換批的星光線（js/word-space.js _lhSpWarp） */
 

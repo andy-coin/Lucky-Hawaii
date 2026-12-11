@@ -1,6 +1,83 @@
+## ✅ 1.0 已 commit（2026-12-12，5c12b56，LH_BUILD 大腸包小腸）— 待 Andy 在 Terminal push
+- 版本 0.99.1 → 1.0（js/safety.js LH_APP_VERSION、index.html ?v=1.0、拿掉 beta）。
+- i 頁（index.html about-intro）加「如果好韻器有幫上忙，歡迎贊助支持我繼續開發～」→ donate.html。
+- FAQ「詞庫從哪裡來？」改成白話三段＋「完整來源與授權」連到目前詞庫包 NOTICE.txt（js/search-ui.js renderAboutPackNotice 改成只設連結；css/responsive.css ~362）。
+- README 拿掉「未經同意請勿轉傳」。全套 1,313 過；5 項樣式守門測試加入 Andy 指定的 wsDonate 動畫／transition 後過。
+- 沒進 commit：App icon/、CLAUDE.md、PRODUCT.md、tools/lexicon/v10/（詞庫腳本，之後再決定要不要進 git）。
+- 贊助網址只在 donate.html 改（Andy 之後給捐款頁網址）；應援科技待商家帳戶。
+
+## 🔜 v1.0 詞庫收尾交接（2026-12-10 ⑥ 進行中）
+**現況**：詞庫已定稿，352,065 詞，在 `~/.cache/lucky-hawaii/lexicon/v10/v1.0.ndjson`（欄位 w,z,u,pct,src,p,dest；dest＝main 347,727／pro 1,916／cn 1,678／name 442／poem 302）。來源＝gen1.ndjson（369,918）扣 Andy 最終匯出 `tools/lexicon/judgments/v10-final-export.json` 的 17,853 詞（程式 `tools/lexicon/v10/apply_final.py`，可重跑）。**網站還沒接，沒 commit／push。**
+完整快照（含全部中間檔與當輪腳本）：`~/.cache/lucky-hawaii/lexicon/v10-v1.0-20261209/`（308 MB，scripts/ 內 trim.py、build3.py、r2rules.py、prune.py 是第二、三輪救回與建議刪的規則，留作紀錄）。
+
+**進度（2026-12-09 Opus）**：①②③ 完成——定稿與紀錄在 `tools/lexicon/v10/final/`（已 gitignore）：v1.0.ndjson、v1.0-stats.json、low40-jev-scores.ndjson（20,329 筆）、v1.0-deleted-all.txt（227,796＝gen1＋最終）；清理清單 Andy 同意全刪、已刪。Andy 決定：照 1→6 順序；上網站後預設 v1.0、四個包預設關、**v0.96 從選單拿掉**（只留紀錄）。
+④ 進行中：樂詞網 140 份 CSV 已下載到 `~/.cache/lucky-hawaii/lexicon/naer/`；`tools/lexicon/v10/naer.py` 產生 naer/index.json（95 學科、957,952 學名，詞→學科清單）＋cn-pairs.json（大陸譯名 63,024 組）。報告 naer_report.py → naer/report.json。Andy 決定：主→專業、專業→主 不用；中國用語只留常用度前 10% 在主詞庫，其餘 Claude 逐個審（大多是台灣也用的詞，只移真大陸用語）。
+⑤' 異體字（Andy 要求）：variant_scan.py → final/variant-cands.json 1,618（繁簡共用字對＋罕用同音字）；審核 judgments/v10-variant-review.json（罕用字對 93 組白名單、常用字對保留 73 詞如 每週二 點菸 祕境 升華）。
+**套用 apply_adjust.py**：final/v1.0-andy.ndjson（Andy 原定稿 352,065）→ final/v1.0.ndjson **350,713**（刪 1,352＝異體 1,340＋樂詞網 34、移中國用語 300，judgments/v10-naer-cn.json）；deleted-all 重建（含本步）。dest：main 346,128／cn 1,941／pro 1,905／name 437／poem 302。可重跑。
+⑤ 維基譯名：wiki_cn.py（只用國名／地名／人名／學科 CGroup＋ZhConversion＋zh-tw 表，不用影視動漫分組）→ final/wiki-cn-cands.json；judgments/v10-wiki-cn.json：cn（候選扣 keep 124）＋force_cn（前 10% 裡 Andy 審過要移的 118，含悉尼；Andy 指定留主詞庫的 30 個如 信息 數據 視頻 塑料 澳大利亞）。apply_adjust.py 已含。現況 350,713：main 344,912／cn 3,157／pro 1,905／name 437／poem 302。
+⑤ 熱門名詞：wiki-top/（zh 維基 2023-01～2026-11 每月前 1000 條）→ wiki_top.py → final/wiki-top-cands.json 4,997（多為陸韓劇、演員、時事）。Claude 兩輪人工挑「台灣人熟悉」的好萊塢／日韓港台演員、歌手、作品、運動員、名人 → judgments/v10-wiki-top.json **1,202 個**（熱門 684＋日本 518）（注音用詞庫拼＋人工校：朴→ㄆㄧㄠˊ、沈→ㄕㄣˇ、馴→ㄒㄩㄣˊ…；片名改台灣譯名：霍爾的移動城堡、星際效應、追殺比爾、怪醫豪斯、新好男孩、破產姊妹、千黛亞、小羅納度）。日本名人：tools/lexicon/v10/wiki_jp.rq（Wikidata SPARQL，日本籍＋有中文維基，依語言版本數排序；改走 SPARQL 避開維基 API 限流）11,307 人→扣已有 4,323→Claude 挑 518（漫畫家、演員、歌手、導演、作家、武將、首相、運動員；注音校：麿ㄇㄛˊ、堀ㄎㄨ、柏ㄅㄛˊ、糸ㄙ…），apply_adjust.py ④ 加進 name 包（src wiki，u/pct/p 為 null，⑥ 轉包時要補 p）。
+⑥ 上網站（12/10，LH_BUILD 碗粿→肉圓，**沒 commit／push**）：
+- 授權：只出自 v0.96（chewing／mcbopomofo／vanguard-tw／善解都沒收）的 4,558 詞疑似教育部 CC BY-ND → apply_adjust.py ⑤ 移出；Andy 交 Claude 審，留 653 個台灣通俗詞／俗諺／國名（judgments/v10-bynd-keep.json，to_main：榛子 拷貝紙 哪根蔥），移出 3,905 存 final/v1.0-bynd.ndjson＋rescue-data.js。另 117 個是 臺佈舖脣祕污 寫法、主詞庫已有通行寫法 → 不留。
+- 12/10 早先 348,010：main 341,280／cn 3,093／pro 1,859／name 1,633／poem 145。make_packs.py → data/packs/v10（15 片）＋v10-pro/poem/cn/name；index.json default v10、addons（parent v10）。
+- 前端：js/wordlist.js 附加包（lh:lexAddons、lhSetLexAddon ~243 行、組 buf ~347 行）；js/search-ui.js renderLexAddons ~173 行；index.html #lexAddonSection；js/safety.js 白名單。
+- NOTICE-v10.txt 補寫已移出教育部獨有詞；data/packs/v096/NOTICE.txt 補回 BY-ND 標示（0.98.46 精簡時被刪）。lex/pack.py verify 接受 v10 系列（不在 packs.json）→ 驗證通過。
+- 測試：helpers.mjs 加 stubLegacyManifest／bootPage legacyLexicon（測 v096 舊快取路徑）；lexicon-packs、wordlist-cache 改 v10 預設＋新增附加包開關測試 → 31 過；lexicon:test 265 過；全套 1,345：先 8 項舊預設失敗（寫死 v096 網址／預設），已改 error-visibility、line-analysis-ui、rhyme-map-ui（閘門 regex 含 packs/v10）、slang（預設 v10）、word-space 篩選測試範例字 心→愛（新詞庫「心」第 1 級只剩一個星系）→ 這 5 支 157 全過。
+- Andy 潤過留詞名單（v10-bynd-keep.json：keep 609＋add 10 句完整俗語）。
+- ⑥ 去重（Andy 12/10「同一個詞只留最主流的版本」）：judgments/v10-dedupe.json＋apply_adjust.py 檔尾 ⑥ 段。半句俗語 132 句補成完整句、刪不能單獨用的半句 190；症／病 55 組留台灣說法（刪 62）；國名現代全稱刪 51（短名都在主詞庫，歷史國名留）；成語對調 1,022 組刪彆扭的 688（Claude 逐組審，兩種都通的留）；台／臺一律留台；異體字留常用度高的；大寫數字純數字寫法刪。
+- 現況 **346,779**：main 340,073／cn 3,086／poem 140／pro 1,859／name 1,621。LH_BUILD 肉圓。verify 過；golden／lexicon-packs／slang／word-space／rhyme-journey 96 過。
+- README.md 重寫（12/10）＋「贊助」節（12/12 Ko-fi · Portaly）。
+- **白洞 DONATE（12/12，LH_BUILD 刈包）**：虛無底部一行飄動灰字「贊助我~ 贊助我>_< 拜託贊助我~」（js/word-space.js ~506 .ws-donate、css/panels.css ~3320 wsDonate 11 秒飄動），新分頁開 **donate.html**（新檔，白洞＋Ko-fi／Portaly 兩張卡；**贊助網址只在這頁改**，Andy 之後會換成真正的捐款頁網址）。README「贊助」節連到線上 donate.html。應援科技是個人帳戶先不放。測試 word-space.spec.mjs 檔尾兩項，28 過。仍沒 commit／push（網站還是 0.99.1／v0.96）。
+- 待：「說法不同」（帕金森病／症這類）只處理了症／病；其他同義異名要普查得靠 Jev。
+
+**Andy 交代的 6 項（依序）**
+1. **定稿詞庫搬進專案**：把 v1.0.ndjson 放進 Lucky Hawaii 資料夾（建議 `data/packs/v10/` 或 `tools/lexicon/v10/final/`，先問 Andy 放哪、是否進 git；41 MB 較大）。
+2. **留存兩份紀錄**：①「原本常用度後 40%、且最後留在 v1.0 裡」那批詞的 Jev 評分（scores.ndjson 共 219,831 筆，用 v1.0.ndjson 的 w 過濾）；②最終版 `v1.0-deleted.txt`。⚠️ 目前 v1.0-deleted.txt 只有最後一步刪的 17,853；**完整被刪清單＝gen1-deleted.txt（209,943，第一代）＋這 17,853＝227,796，要合併成一份**再存。
+3. **清潔專案目錄**：刪除過程產生的暫時測試檔與階段性詞彙分類。專案內未追蹤項目：`tools/lexicon/reports/v096-low/`（4.8 MB，階段分類結果）、`reports/jev-calib/`、`reports/jev-calib-ex/`、`judgments/jev-calibration.tsv`、`jev_calib.py`、`.planning/HANDOFF-詞庫分類.md`；`tools/lexicon/v10/` 整個還沒進 git（程式要留：make_review_data.py、apply_final.py、combo_*.py、saying_score.py、jev_score.py、merge.py、tag.py、shanjie_parse.py、wiki_fetch.py；`review-data.js`／`filter-data.js` 是產物已 gitignore；`sonnet/` 內 STANDARD.md、keep/prune/rescue2/rescue3.txt 是決策紀錄，建議留、delete-list.txt 可刪）。**刪前逐項先給 Andy 看清單**（大改動前暫存規則）。
+4. **樂詞網專業名詞向量分類庫**：國家教育研究院樂詞網學術名詞（data.gov.tw、CSV、依學科、政府資料開放授權、含兩岸對照），建向量分類庫（用來判斷詞屬哪個專業領域／判專業包）。尚未下載，Andy 已同意下載比對。
+5. **維基百科比對名詞翻譯＋import 熱門名詞**：用中文維基（CGroup 906 模組＋ZhConversion.php＋Conversiontable/zh-tw 已在 `~/.cache/lucky-hawaii/lexicon/wiki-conv/`）校正大陸／港澳譯名（悉尼、貝克漢姆這類現有對照表缺的）；再以維基瀏覽量找熱門名詞（人名、地名、作品）補進專有名詞包。授權 CC BY-SA 已同意。
+6. **建詞庫放進網站＋授權補完**：轉成 `data/packs/v10/`（每片 24,000 行 `{"w","z","p"}`、meta.json、NOTICE.txt、授權全文，格式照 tools/lexicon/README.md 與現有 chewing 包）；更新 data/packs/index.json（packs.json 登錄）；NOTICE 要寫善解（唯音辭典 vchewing-dict-2，CC BY-SA 4.0）、維基（CC BY-SA）、v0.96 來源、樂詞網（政府資料開放授權）、OpenCC。v1.0 整體授權＝CC BY-SA。接上前先確認 p（次數）欄怎麼來（v096 有次數，善解新詞只有 u 分數）與主詞庫預設切換、pro／cn／poem／name 各包的開關。
+
+**Andy 的取捨標準（之後所有詞庫判斷沿用）**
+押韻看句尾：後面一定要接詞才完整的虛字片段刪（先不、不僅僅、就為）；能收尾的名詞、「…了／的／過」只留真像詞的（兩字詞幾乎全刪）。地名機構只留外地人都聽過的（影城／醫院／步道／園區／博物館大幅砍）。「行政院XX委員會」刪（行政院可單獨拆開），「客家委員會／中央選舉委員會」留。新xx 一般詞留、專名（新竹／新莊／新北、公司、單位）按知名度砍。疊字詞（好好笑、一堆堆）砍。髒話只留 媽的、他媽的（靠北、靠腰本來就在詞庫）。很紅的動漫、台詞、國名、地標、名人救回。保留區仍有約 181 個疊字詞（太太、小寶寶、熱騰騰）Andy 未表態。
+
 ## ⚠️ 下次開工先提醒 Andy
-- **0.99 → 1.0 藍圖（2026-12-06 Andy）**：① 白洞裡補 DONATE 資訊 ② 0.96 詞庫整個整理升級。
+- **0.99 → 1.0 藍圖（2026-12-06 Andy）**：① 白洞 DONATE ✅ ② 詞庫 v1.0 ✅（本地）→ 待升 1.0 跑全套＋push。
 - 行動裝置「重點跟隨」：點一下顯示韻腳也會叫出鍵盤，兩者衝突，還沒想到兩全辦法（只記不修）。
+
+## 詞庫 1.0 準備（2026-12-06，沒動網站程式）
+- 善解（BopoMola／shanjie）唯音辭典 vchewing-dict-2：CC BY-SA 4.0；txtMap 解析 54 萬繁體詞（含注音、log10 分數）；跟 v096 重疊 19.6 萬、新詞 34.6 萬（迷因好用，但混了美妝品名、程式術語、人名、異體字 靑衆，要過 R1–R3 規則＋人工）。解析腳本草稿在 session scratchpad（sj_parse.py），還沒進 tools/lexicon。
+- **待 Andy 決定**：授權（SA 要求衍生詞庫也 CC BY-SA）；當獨立詞庫包，還是用它的分數幫 v096 重排＋補詞。
+- v096 常用度：23.4 萬詞裡 8.6 萬 p=0（37%），後 30% 全是 0 分、無法再排。清單 tools/lexicon/reports/v096-low/：A 到處都沒有 22,800（多為文言、俗諺）、B 只有其他輸入法詞庫有 3,671、C 善解有 59,487（附善解分數，低到高）。等 Andy 看完 A 決定刪不刪。
+- **Jev 判斷詞庫（2026-12-09，校準跑完）**：Andy 9 類＋prompt 定稿（閱讀詞、冷僻詞說明已照 Andy 改）。校準詞表 tools/lexicon/judgments/jev-calibration.tsv（Andy 63＋v096 分五段抽 137，Claude 標，含「無類」21 個人名／詞組片段）；腳本 tools/lexicon/jev_calib.py（金鑰 ~/.config/typesafe/key，每詞 3 題、25 詞／請求）；結果 tools/lexicon/reports/jev-calib/REPORT.md、raw.json。結論：分類只對 56%（Andy 例 65%），古字詞（看不到 Ext-A 字）、同義錯序（當垃圾桶）、中國用語 4/12 最差；但「看得懂」分數分好詞／難詞 AUC 0.94、聽得懂 0.87。用量 109K 輸入 tokens／200 詞（約 550／詞）。建議：Jev 只問看懂、聽懂（＋專業／古詩詞），古字用 Unicode 規則、同義錯序用「同字換序在詞庫裡且更常用」規則、中國用語另找辭典來源。待 Andy：看 console 這次花多少錢、同不同意分工、無類（人名、詞組片段）怎麼處理。
+- **第十類 專有名詞（2026-12-09）**：jev_calib.py 加 c10（人名、地名、動植物物種名，台灣譯名；大陸譯名歸中國用語）；校準表改 7 個名詞為 10、加 4 組兩岸譯名對照（共 208）。重跑：整體 61%（Andy 71%），專有名詞 11/11，但大陸譯名（悉尼、新西蘭、老撾、貝克漢姆）全被判成專有名詞＋看懂 0.84–0.95 → 譯名分不出，要靠對照表。現有 OpenCC TWPhrases 只 825 行（有新西蘭、老撾，沒悉尼、貝克漢姆）；候選更大來源：中文維基地區詞轉換表（CC BY-SA）。
+- **Jev 費用與穩定度（2026-12-09）**：價格 $0.042／百萬輸入 token、輸出免費（第三方整理，官方無價目頁）；兩輪校準約 24 萬 token ≈ 1 美分。同題重問 3 次只差 ±0.03，重複問不會變準，要變準只能改 prompt。估算：不重複約 58 萬詞（v096 23.4 萬＋善解新詞 34.6 萬）× 550 token ≈ 3.2 億 ≈ 13.5 美元，超過餘額 5 美元，要先瘦身 prompt／規則先篩。Andy 流程構想：Jev 全篩 → 達刪除標準的交 Claude 抓誤刪。
+- **授權決定（2026-12-09 Andy）**：不在意 CC BY-SA，善解＋維基地區詞轉換表都用（v1.0 詞庫將是 CC BY-SA）。
+- **舉例測試**：jev_calib.py --examples（Andy 例子附在各類說明，只算 Claude 標的 145 題，結果 reports/jev-calib-ex/）：分類 53%（無例子 55%），看懂／聽懂 AUC 0.886／0.87（無例子 0.882／0.864），token +53%。結論：舉例沒幫助，prompt 不加例子。
+- **v1.0 詞庫流程（2026-12-09 進行中）**：程式在 tools/lexicon/v10/，資料在 ~/.cache/lucky-hawaii/lexicon/v10/。
+  ① shanjie_parse.py：善解 txtMap → 542,210 繁體詞（shanjie.ndjson）。wiki_fetch.py：維基 CGroup 906 模組（wiki-conv/cgroup.json）＋ZhConversion.php＋Conversiontable/zh-tw。
+  ② merge.py：合併 579,861 詞（merged.ndjson）；重複用善解分數，善解 ≤ -8.0（地板）且 v096 有次數才用 v096（分位數換算成善解刻度）。前 60% 無條件保留，後 40% 231,945 詞。
+  ③ tag.py：規則標記（tagged.ndjson）：simp、rare（古字／異體）、cn（中國用語／大陸譯名，對照 6,902 組）、hk（港澳譯名）、swap（同字換序且主流常用 10 倍）、homo（同音差一字，只當提示，誤判多）。後 40%：rare 7,618、swap 3,836、cn 374、hk 216、simp 72。注意：前 60% 也有 cn 4,934、hk 1,378（善解帶進來的大陸詞，如 悉尼、視頻），Andy 12/09 決定：照樣無條件保留在主詞庫。
+  ④ jev_score.py：瘦身 6 類（一般、專業、極專業、古詩詞、中國用語、專有名詞）＋聽懂＋看懂，40 詞／請求；校準 77%、321 token／詞、看懂 AUC 0.898。正式跑 219,831 詞估 2.97 美元（上限 4.5），已跑完（2026-12-09，70.3M token ≈ 2.95 美元，20 分鐘），scores.ndjson 219,831 筆，filter-data.js 已重建。
+  ⑤ 滑桿工具：tools/lexicon/v10/filter.html（雙擊開，讀同資料夾 filter-data.js，由 make_filter_data.py 產生，已加 .gitignore）。總分＝(看懂×w＋聽懂×w＋Σ類別機率×類別分×w)/Σw，低於刪除線刪；保留的照最可能類別分去主詞庫／各開關包；規則標到的照「規則」下拉。設定存 localStorage，「匯出」下載 lexicon-v10-filter.json 給 Claude 查。預設值是 Claude 猜的。去向篩選鈕（主詞庫／專業包／古詩詞包／中國用語包／專有名詞包，標「保留 / 全部」）：列出該去向全部候選詞，規則判定的在最上，其餘照總分高到低，中間一條紅色刪除線，以下＝會被刪；「↓ 刪除線」跳過去；列表只畫可見列（主詞庫 16 萬列約 0.5 秒）。成語規則（Andy 12/09）：Jev 判古詩詞但 ≤4 字且無標點 → 類別顯示「成語」、去主詞庫（idiom[]）；古詩詞包候選 6,187→480。手動調整：每列 hover 出「保留／刪除」鈕（第一欄），改過的列左邊黃條＋「復原」；存 S.ovr（localStorage，重設不清、匯出含在 settings）；「手動 N」分頁列出全部。
+  ⑥ 善解連打片段（你的、都不、我覺得…）：都在 0.96 裡但次數 0、善解分數排前 0.1% → 被「前 60% 無條件保留」保護。抓法提案：虛字規則（字尾 的了著過嗎呢吧…、字首 就都也才很會不沒在被我你他這那是有…，剩下部分也是詞）＋ 0.96 次數 0／沒收 → 候選 8,500（前 60% 佔 6,318），抽樣前段多為片段，誤抓如 不信任投票、都主教、被選舉人；漏 真的是、應該是（字尾「是」）。擬再用 Jev 問「是不是完整的詞」過濾（約 0.05 美元），進滑桿工具當規則「片段」。待 Andy 同意（要破例前 60%）。
+  ⑦ 各包兩條線（12/09）：主詞庫只有刪除線（S.thr）；專業／古詩詞／中國用語／專有名詞包各有刪除線＋主詞庫線（S.pk，預設 55／85、55／90、55／100、55／80），高於主詞庫線改進主詞庫；包的列表有綠色主詞庫線＋紅色刪除線。去向鈕數字改「留在此 / 全部」。注意 Andy 舊設定裡專有名詞去向＝主詞庫，要改專有名詞包才有作用。
+  ⑧ 第一代保存：~/.cache/lucky-hawaii/lexicon/v10-gen1-20261209/（合併詞表、規則標記、Jev 分數全份）。Andy：等他匯出後才做片段＋姓氏稱謂規則（第 1、2 步先篩，再丟 Jev）；姓氏＋稱謂（王婆婆、王班長、王司機）要一起抓，也破例前 60%。
+  ⑨ 專業詞來源調查：唯音／善解沒有分領域詞庫包；可用國家教育研究院樂詞網學術名詞（data.gov.tw，依學科分、CSV、政府資料開放授權，含兩岸對照名詞）做專業詞分類＋兩岸對照；搜狗細胞詞庫有分類但是簡體／大陸用語。名詞知名度可考慮維基瀏覽量。
+  ⑩ Andy 匯出（12/09）：~/Downloads/lexicon-v10-filter.json。權重 看懂70 聽懂100 類別50；刪除線 70；專業→主詞庫、極專業→專業包、專有名詞→專有名詞包；各包線 專業40/100、古詩詞50/80、中國60/100、專名70/76；手動 27 個。結果：後 40% 刪 209,943（約 9 成）、專業包 1,974、古詩詞 310、中國 1,789、專名 579。
+  ⑪ 組合詞 Jev 問法測試（48 詞小題庫，scratchpad combo.py）：C「固定詞彙（字典會收錄）／臨時組合（一部分可換掉：換姓氏、顏色、地名、代名詞、加減虛字）」AUC 1.00、準 96%；A「完整單詞／組合詞彙」0.92 但 0.5 切只 60%（火車站、洗衣機也判組合）；B「不是基本詞彙而是組合」0.78。採用 C。規則 1、2 加：6 字以上一律送 Jev。
+  ⑫ 第二代（12/09）：apply_export.py → gen1.ndjson（保留 369,918：主 365,266、專業 1,974、中國 1,789、專名 579、古詩詞 310；刪 209,943 → gen1-deleted.txt；匯出存 filter-export-gen1.json）。
+     combo_rules.py → combo-cands.ndjson 27,096（長詞≥6、虛字、形容詞、程度副詞、地名、量詞、姓氏稱謂；前 60% 也查）。combo_score.py（Jev 兩題：固定／臨時組合 choice＋是不是名稱 noul，0.18 美元）→ combo-scores.ndjson。saying_score.py（俗語名句 noul，max≥0.3 的都問，0.03 美元）→ saying-scores.ndjson。
+     保護：俗語 >0.5、0.96 次數 ≥50。Claude 抽查兩輪：加保護前誤判約 6%（俗語、固定詞、名作），加保護後約 2%（被字句、小精靈、四次元、小鬍子、好一會兒、一條通）。灰色：你好嗎、不會吧、到最後、小巷子 交 Andy。
+     瀏覽頁 tools/lexicon/v10/review.html（make_review_data.py → review-data.js，已 gitignore）：已改純保留／刪除（無滑桿與刪除線，門檻固定 combo70/name70/俗語40/次數0），分頁 保留／刪除／Sonnet 救回／Sonnet 建議刪（sonnet/prune.txt，13,309 詞）／手動，預設刪 20,577、留 6,519，匯出 lexicon-v10-combo.json（settings 只剩 ovr）。Jev 餘額約 1.84 美元。
+     二輪救回（12/09）：依 Andy 匯出 (20,464 刪) 放寬標準救回，再依兩輪回饋收斂 → sonnet/rescue2.txt（詞\t原因）→ make_review_data.py r[9] → review.html「二輪救回」分頁，預設保留（優先於建議刪；Andy 手動刪的詞不救）。已收斂：地名機構只留外地人都聽過的（影城 0、醫院 7、步道 6、園區 6、博物館 5、捷運站約 25）；的／了／過 兩字詞幾乎全砍；太X、很更最＋單字全砍；髒話只留 媽的、他媽的（靠北、靠腰 本來就在詞庫保留中）。新xx 556。
+     三輪救回（12/09）：依 Andy 匯出 (1)（刪 17,312、手動留 33＝名人/組織/國名/動漫）→ sonnet/rescue3.txt 311 詞（委員會10、國名7、國際組織14、媒體公司19、國立大學42、假面騎士＋超人力霸王37、人工挑選182）→ make_review_data.py r[10] → review.html「三輪救回」分頁。二輪再修：新xx 專名砍 251（新竹/新莊/新北、公司、單位、人物）→ 剩 268；疊字詞砍 13；行政院XX 維持刪（本來就全在刪除）。待觀察：保留區仍有疊字詞約 181（太太、小寶寶、熱騰騰…）Andy 未表態。
+     **v1.0 定稿（12/09 Andy 最終匯出）**：tools/lexicon/judgments/v10-final-export.json（刪 17,853）→ tools/lexicon/v10/apply_final.py → ~/.cache/lucky-hawaii/lexicon/v10/v1.0.ndjson 352,065 詞（主 347,727、專業 1,916、中國用語 1,678、專有名詞 442、古詩詞 302；欄位 w,z,u,pct,src,p,dest）＋v1.0-deleted.txt、v1.0-stats.json。快照 ~/.cache/lucky-hawaii/lexicon/v10-v1.0-20261209/。**還沒進網站**：data/packs/ 與 NOTICE（CC BY-SA）、分片格式（w,z,p）尚未產生。
+     待做：v1.0 轉成網站詞庫包（data/packs/v10，每片 24,000 行 {"w","z","p"}）＋NOTICE/授權；樂詞網（台灣，Andy 同意下載比對）；維基瀏覽量（名詞知名度、補漏詞）。
+  ⑬ Sonnet 救回（12/09 準備好，待 Andy /new 交給 Sonnet）：Andy 瀏覽頁匯出存 ~/.cache/.../v10/combo-export-andy1.json（組合 0.70、名稱 0.70、俗語 0.40、次數 0；手動保留 46＝當代迷因／政治語錄／鄉民用語，刪 3）。次數保護改成「次數 ≥1 且 ≥ 滑桿」才算（原本 0 會保護 0.96 有收但次數 0 的 1,603 個片段）。
+     tools/lexicon/v10/sonnet/：STANDARD.md（判斷標準＋工作說明）、delete-list.txt（7,378 詞，make_sonnet_list.py 產生）。Sonnet 輸出 sonnet/keep.txt（詞\t原因）→ make_review_data.py → review.html「Sonnet 救回」分頁（結果欄 Sonnet・原因，Andy 可再改）。
+  下一步：Andy 調滑桿 → 匯出 → Claude 查邊界＋抽查。舊的 reports/v096-low/結果（12/08 Claude 分的 6 份清單）可拿來對照。
+- 潮流詞技能：已研究各平台，計畫待 Andy 確認（見對話）。
+- 唯音：詞庫已放進 ~/Library/Containers/org.atelierInmu.inputmethod.vChewing/Data/Library/Application Support/vChewingFactoryData/；Andy 要裝 ~/Downloads/vChewing-macOS-5.1.3-signed.pkg（目前 4.8.1）。
 
 ## 0.99.1（2026-12-06，代號 大腸包小腸）
 - 說明與回饋版本號空白：開過「i」頁後，複本的 .about-ver 在 DOM 前面，querySelector 只寫到它 → js/search-ui.js lhPrefsSelectTab 改寫全部 .about-ver。prefs-tabs 測試補（拿掉修正會失敗）。
@@ -74,7 +151,7 @@
 - 11 宇宙導覽：第一步「字越大越常用」，拿掉拖詞、特效兩步。12 主導覽萬用字例「*莉蓮」。
 - 13 打歌詞＋鍵盤開：收起歌曲分頁、標籤＆情境、新增段落（css/responsive.css ~681）。待 Andy iPad／iPhone 實測。
 - **5（只記不修）行動裝置「重點跟隨」**：要點一下才顯示韻腳，但點一下也會叫出輸入框（鍵盤）。兩者衝突，還沒想到兩全的做法，之後再討論。
-- **8 待解決**：白洞裡補 DONATE 資訊。
+- **8 待解決**：白洞 DONATE ✅（12/12）。
 - tests：相關 426 項通過；改了過時測試（回饋改名、選字列位置、查詞沒有色標）；新增段落編號單元測試。
 
 ## 最新：0.98.44.1（2026-11-24，只換 ?v= 快取編號，顯示版本仍 0.98.44）——已 push

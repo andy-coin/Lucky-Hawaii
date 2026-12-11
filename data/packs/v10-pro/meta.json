@@ -1,0 +1,16 @@
+{
+  "id": "v10-pro",
+  "name": "專業詞彙",
+  "description": "各學科專業用語",
+  "version": "v10.ec0d47547e",
+  "hash": "ec0d47547eb06db821f9502bcad71532112ce1f09c03cfe4c3f960f39873f3c0",
+  "entries": 1859,
+  "chunks": 1,
+  "licence": "CC-BY-SA-4.0",
+  "licence_files": [
+    "LICENSE.CC-BY-SA-4.0.txt",
+    "LICENSE.LGPL-2.1.txt",
+    "LICENSE.MulanPSL-2.0.txt",
+    "LICENSE.TaBE-BSD-3-Clause.txt"
+  ]
+}

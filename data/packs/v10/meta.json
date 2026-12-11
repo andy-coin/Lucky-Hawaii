@@ -1,0 +1,16 @@
+{
+  "id": "v10",
+  "name": "v1.0 詞庫",
+  "description": "好韻器 v1.0 主詞庫",
+  "version": "v10.6a3cb3ba52",
+  "hash": "6a3cb3ba52444567184bfd7032ddddc25417ce14fe98d8967941e0814b3e0a3a",
+  "entries": 340073,
+  "chunks": 15,
+  "licence": "CC-BY-SA-4.0",
+  "licence_files": [
+    "LICENSE.CC-BY-SA-4.0.txt",
+    "LICENSE.LGPL-2.1.txt",
+    "LICENSE.MulanPSL-2.0.txt",
+    "LICENSE.TaBE-BSD-3-Clause.txt"
+  ]
+}

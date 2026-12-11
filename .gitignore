@@ -20,3 +20,11 @@ tests/parity.spec.mjs-snapshots/
 
 # 本機啟動腳本
 *.command
+
+# v1.0 詞庫滑桿工具的資料（大檔，由 make_filter_data.py 產生）
+tools/lexicon/v10/filter-data.js
+tools/lexicon/v10/review-data.js
+
+# v1.0 詞庫定稿總表與紀錄（大檔，本機留存）
+tools/lexicon/v10/final/
+tools/lexicon/v10/rescue-data.js

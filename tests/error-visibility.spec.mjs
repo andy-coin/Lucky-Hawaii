@@ -35,7 +35,7 @@ test('背景錯誤：字庫修正檔壞掉會留下記錄', async ({ browser }) 
 
 test('背景錯誤：詞庫分段壞掉會留下記錄', async ({ browser }) => {
     const { context, page, errors, warnings } = await bootPage(browser, {
-        beforeGoto: broken(/\/data\/wordlist-c03\.json/, '{bad'),
+        beforeGoto: broken(/\/data\/packs\/v10\/c03\.json/, '{bad'),
     });
     expect(hasRecord(warnings, '詞庫分段 3 載入失敗')).toBe(true);
     await expectSearchWorks(page);
@@ -45,9 +45,9 @@ test('背景錯誤：詞庫分段壞掉會留下記錄', async ({ browser }) => 
 
 test('背景錯誤：詞庫版本檔壞掉會留下記錄', async ({ browser }) => {
     const { context, page, errors, warnings } = await bootPage(browser, {
-        beforeGoto: broken(/\/data\/wordlist-meta\.json/, 'x'),
+        beforeGoto: broken(/\/data\/packs\/v10\/meta\.json/, 'x'),
     });
-    expect(hasRecord(warnings, '詞庫版本檔讀取失敗')).toBe(true);
+    expect(hasRecord(warnings, '詞庫包 v10 版本檔讀取失敗')).toBe(true);
     await expectSearchWorks(page);
     await expectQuiet(page, errors);
     await context.close();

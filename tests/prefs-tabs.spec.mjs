@@ -50,7 +50,7 @@ test('分頁：結構、無障礙屬性、每個設定都在某個分頁裡', as
     await page.evaluate(() => toggleAbout());
     await expect(page.locator('#aboutOverlay')).toHaveClass(/show/);   // 「i」鈕自己一頁，不跳設定
     await expect(page.locator('#aboutContent')).toContainText('希望能幫助大家想出絕妙好詞');
-    await expect(page.locator('#aboutContent .about-pack')).toHaveCount(0);   // 詞庫說明只在設定裡
+    await expect(page.locator('#aboutContent a[href="donate.html"]')).toHaveCount(1);   // 2026-12-12 Andy：i 頁的贊助
     await expect(page.locator('#aboutContent .about-faq')).toHaveCount(0);    // 0.99 Andy：FAQ 只在說明與回饋
     await page.evaluate(() => closeAbout({ target: document.getElementById('aboutOverlay'), currentTarget: document.getElementById('aboutOverlay') }));
     await expect(page.locator('#prefsPanel-help .about-intro')).toBeHidden();
@@ -60,7 +60,7 @@ test('分頁：結構、無障礙屬性、每個設定都在某個分頁裡', as
     // 每題答案跟「詞庫從哪裡來？」同一款框
     await page.locator('#prefsPanel-help .faq-item summary').first().click();
     const look = sel => page.locator(sel).first().evaluate(el => { const c = getComputedStyle(el); return [c.fontSize, c.borderTopWidth, c.borderRadius, c.backgroundColor, c.color, c.paddingLeft]; });
-    expect(await look('#prefsPanel-help .faq-item > p')).toEqual(await look('#prefsPanel-help .about-notice'));
+    expect(await look('#prefsPanel-help .faq-item > p')).toEqual(await look('#prefsPanel-help .faq-pack > p'));
     expect(errors).toEqual([]);
     await context.close();
 });

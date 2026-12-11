@@ -1,0 +1,16 @@
+{
+  "id": "v10-cn",
+  "name": "中國用語",
+  "description": "中國大陸與港澳的用語、譯名",
+  "version": "v10.ac42164c9b",
+  "hash": "ac42164c9bdcda6e3d56e4da398906f775f839d91e51729595967e8faed72f73",
+  "entries": 3086,
+  "chunks": 1,
+  "licence": "CC-BY-SA-4.0",
+  "licence_files": [
+    "LICENSE.CC-BY-SA-4.0.txt",
+    "LICENSE.LGPL-2.1.txt",
+    "LICENSE.MulanPSL-2.0.txt",
+    "LICENSE.TaBE-BSD-3-Clause.txt"
+  ]
+}

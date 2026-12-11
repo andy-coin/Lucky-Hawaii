@@ -358,8 +358,7 @@
         .faq-item { border-top: 1px solid var(--border); }
         .faq-item summary { cursor: pointer; padding: 0.5rem 0; font-size: 0.9rem; color: var(--text-primary); }
         .faq-item[open] summary { padding-bottom: 0.25rem; }
-        .about-pack { margin: 0 0 0.625rem; text-align: left; }
-        .about-inline .faq-item > p, .about-notice {
+        .about-inline .faq-item > p {
             font-size: 0.75rem;
             line-height: 1.5;
             white-space: pre-wrap;
@@ -372,6 +371,8 @@
             margin: 0;
         }
         .about-inline .faq-item > p { margin-bottom: 0.625rem; }
+        .about-notice-link { display: block; margin-top: 0.375rem; }
+        .about-notice-link, .about-intro a { color: var(--text-primary); text-underline-offset: 0.2em; }
         
         /* 標籤新增按鈕 */
         .hashtag-add-btn {

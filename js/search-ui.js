@@ -3,28 +3,15 @@
 
         // 提示字（index.html）手機和電腦一樣：例如：ㄞ/ai/唉/唉呀
 
-        // 「關於」：顯示目前詞庫包的名稱與來源說明（NOTICE.txt）。名稱與內文一律用 textContent，不會被當成 HTML（T-06-11）
-        let _aboutNoticeSeq = 0;   // 連續開關時只有最新一次的結果會寫進畫面
+        // 說明與回饋「詞庫從哪裡來？」：「完整來源與授權」連到目前詞庫包的 NOTICE.txt（只准 data/ 底下的簡單路徑，跟載入詞庫一樣）
         async function renderAboutPackNotice() {
-            const noticeEls = document.querySelectorAll('.about-notice');
-            if (!noticeEls.length) return;
-            const seq = ++_aboutNoticeSeq;
+            const links = document.querySelectorAll('.about-notice-link');
+            if (!links.length) return;
             let desc = activeLexiconPack;
-            if (!desc) {
-                try { desc = await resolveLexiconPack(); } catch (e) { lhWarn('詞庫來源說明讀取失敗', e); }
-            }
-            if (seq !== _aboutNoticeSeq) return;
-            let text = '詞庫來源說明暫時讀不到';
-            try {
-                // 路徑檢查和載入詞庫時一樣：只准 data/ 底下的簡單路徑
-                const path = desc && desc.notice;
-                if (typeof path !== 'string' || !LH_PACK_PATH_RE.test(path) || path.includes('..')) throw new Error('NOTICE 路徑不合格');
-                const r = await fetch(path, { cache: 'no-cache' });
-                if (!r.ok) throw new Error('HTTP ' + r.status);
-                text = await r.text();
-            } catch (e) { lhWarn('詞庫來源說明讀取失敗', e); }
-            if (seq !== _aboutNoticeSeq) return;
-            for (const el of noticeEls) { el.textContent = text; el.scrollTop = 0; }
+            if (!desc) { try { desc = await resolveLexiconPack(); } catch (e) { lhWarn('詞庫來源說明讀取失敗', e); } }
+            const path = desc && desc.notice;
+            const ok = typeof path === 'string' && LH_PACK_PATH_RE.test(path) && !path.includes('..');
+            for (const a of links) { if (ok) a.href = path; else a.removeAttribute('href'); a.hidden = !ok; }
         }
 
         // 偏好設定面板
@@ -34,6 +21,7 @@
             // 每次打開都重畫詞庫包清單：勾選永遠對得上目前真正在用的包
             if (overlay.classList.contains('show')) {
                 renderLexiconPackList();
+                renderLexAddons();
                 // 韻腳地圖的浮層會蓋在這個面板前面，先收掉；開到上次看的分頁（這次開網頁第一次開＝「外觀」；「更多設定…」走自己的路開「韻腳地圖」）
                 if (typeof lhMapCloseAll === 'function') lhMapCloseAll();
                 lhPrefsSelectTab(_lhPrefsTab, true);
@@ -166,6 +154,50 @@
             // 退回原本的包：勾選要跟真正在用的一致
             const activeId = (activeLexiconPack || {}).id ?? (m ? m.default : null);
             document.querySelectorAll('#lexiconPackList input[name="lexiconPack"]').forEach(r => { r.checked = r.value === activeId; });
+        });
+
+        // 附加詞庫（v1.0）：每包一個勾選，名稱＋詞數；只列掛在目前主包底下的
+        async function renderLexAddons() {
+            const sec = document.getElementById('lexAddonSection');
+            const list = document.getElementById('lexAddonList');
+            if (!sec || !list) return;
+            const m = await loadLexiconManifest();
+            const parent = (activeLexiconPack || {}).id ?? (m ? m.default : null);
+            const addons = m ? m.addons.filter(a => a.parent === parent) : [];
+            const on = lexAddonsOn();
+            list.replaceChildren();
+            for (const a of addons) {
+                const label = document.createElement('label');
+                label.className = 'checkbox-label pack-option';
+                const box = document.createElement('input');
+                box.type = 'checkbox';
+                box.name = 'lexAddon';
+                box.value = a.id;
+                box.checked = on.includes(a.id);
+                const text = document.createElement('span');
+                text.className = 'pack-option-text';
+                const nameEl = document.createElement('span');
+                nameEl.className = 'pack-option-name';
+                nameEl.textContent = a.name;
+                const metaEl = document.createElement('span');
+                metaEl.className = 'pack-option-meta';
+                metaEl.textContent = Number(a.entries).toLocaleString('zh-TW') + ' 詞';
+                text.append(nameEl, metaEl);
+                label.append(box, text);
+                list.append(label);
+            }
+            sec.hidden = addons.length === 0;
+        }
+        document.getElementById('lexAddonList').addEventListener('change', async e => {
+            const box = e.target;
+            if (!box || box.name !== 'lexAddon') return;
+            const boxes = [...document.querySelectorAll('#lexAddonList input[name="lexAddon"]')];
+            boxes.forEach(b => { b.disabled = true; });
+            const ok = await lhSetLexAddon(box.value, box.checked);
+            boxes.forEach(b => { b.disabled = false; });
+            if (ok) return;
+            showToast('詞庫載入失敗，請稍後再試');
+            renderLexAddons();
         });
 
         // Esc 關掉偏好設定（注音組字中的 Esc、別處已經處理過的 Esc 不算）

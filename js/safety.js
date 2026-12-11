@@ -26,6 +26,7 @@ const LH_KEYS = [
     { key: 'savedPoolCollapsed', group: 'ui' },
     { key: 'lh:uiScale', group: 'ui' },
     { key: 'lh:lexiconPack', group: 'setting' },
+    { key: 'lh:lexAddons', group: 'setting' },       // v1.0 附加詞庫包開關（JSON 陣列：開著的包 id）
     { key: 'lh:songs', group: 'data' },
     { key: 'lh:activeSong', group: 'data' },
     { key: 'lh:songListOpen', group: 'ui' },
@@ -246,7 +247,7 @@ function lhIdbOpen() {
 
 // ===== 備份 =====
 // 備份記錄格式 { id, seq, label, createdAt, appVersion, schema, data }，之後的遷移與還原都讀這個形狀（D-11、D-12）
-const LH_APP_VERSION = '0.99.1';
+const LH_APP_VERSION = '1.0';
 const LH_BACKUP_KEEP = 3;   // 0.98.21 起只有舊版程式在用；安全快照改成下面的 24 小時規則
 const LH_BACKUP_KEEP_MS = 24 * 3600e3, LH_BACKUP_KEEP_MAX = 10;
 // 基準備份與升級前的安全副本釘住，淘汰永遠不碰（F1）：刪歌、匯入產生的自動備份再多，也擠不掉升級前那份
@@ -545,6 +546,7 @@ const LH_SETTING_SHAPES = {
     textColor: /^#[0-9a-fA-F]{6}$/,
     highlightColor: /^#[0-9a-fA-F]{6}$/,
     'lh:lexiconPack': /^[a-z0-9-]{1,32}$/,
+    'lh:lexAddons': /^\[("[a-z0-9-]{1,32}"(,"[a-z0-9-]{1,32}")*)?\]$/,
     selectedModel: /^[^\n\r]{0,200}$/
 };
 

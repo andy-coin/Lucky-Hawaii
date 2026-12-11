@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>贊助 - 好韻器</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+    /* 2026-12-12 Andy：白洞 DONATE 的落地頁——贊助平台網址只改這裡 */
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: #000; color: #ddd;
+        font-family: 'Noto Sans TC', system-ui, sans-serif; -webkit-font-smoothing: antialiased; padding: 2rem 1.5rem calc(2rem + env(safe-area-inset-bottom)); }
+    main { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; width: min(22rem, 100%); }
+    .wh { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0.5rem #fff, 0 0 1.5rem rgba(255,255,255,.45), 0 0 3.5rem rgba(255,255,255,.18); }
+    @media (prefers-reduced-motion: no-preference) { .wh { animation: wh 5s ease-in-out infinite; } }
+    @keyframes wh { 50% { box-shadow: 0 0 0.7rem #fff, 0 0 2rem rgba(255,255,255,.55), 0 0 4.5rem rgba(255,255,255,.25); } }
+    h1 { margin: 0; font-size: 1.125rem; font-weight: 400; letter-spacing: 0.2em; color: #eee; }
+    nav { display: flex; flex-direction: column; gap: 0.875rem; width: 100%; }
+    .opt { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 1.25rem; border: 1px solid rgba(255,255,255,.14); border-radius: 0.75rem;
+        color: #eee; text-decoration: none; font-size: 1rem; letter-spacing: 0.04em; transition: border-color .25s, background .25s; }
+    .opt span { font-size: 0.75rem; color: rgba(200,200,200,.5); letter-spacing: 0.1em; }
+    .opt:hover, .opt:focus-visible { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.05); outline: none; }
+    .back { font-size: 0.75rem; color: rgba(150,150,150,.6); text-decoration: none; letter-spacing: 0.1em; }
+    .back:hover { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+    <div class="wh" aria-hidden="true"></div>
+    <h1>贊助好韻器</h1>
+    <nav>
+        <a class="opt" href="https://ko-fi.com/is3000dollar" target="_blank" rel="noopener">Ko-fi<span>PayPal・信用卡</span></a>
+        <a class="opt" href="https://portaly.cc/Lyx_1994_MuMsMiMc" target="_blank" rel="noopener">Portaly<span>台灣</span></a>
+    </nav>
+    <a class="back" href="./">← 好韻器</a>
+</main>
+</body>
+</html>

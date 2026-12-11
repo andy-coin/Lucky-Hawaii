@@ -38,11 +38,11 @@ const dumpKeys = page => page.evaluate(async () => {
     });
 });
 
-test('詞庫包：沒選過的人照舊用 v0.96（網址、快取鍵、詞數不變）', async ({ browser }) => {
+test('詞庫包：清單預設 v096 時照舊用 v0.96（網址、快取鍵、詞數不變）', async ({ browser }) => {
     test.setTimeout(90_000);
     const meta = readJson('data/wordlist-meta.json');
     const chunkReqs = [];
-    const { context, page, errors } = await bootPage(browser, {
+    const { context, page, errors } = await bootPage(browser, { legacyLexicon: true,
         beforeGoto: async ({ page }) => {
             page.on('request', r => { if (/\/data\/(packs\/[^/]+\/)?[^/]*c\d\d\.json/.test(new URL(r.url()).pathname)) chunkReqs.push(r.url()); });
         },
@@ -119,9 +119,9 @@ test('詞庫包：存的值不認得或格式不對時用預設，存的值不�
             beforeGoto: async ({ page }) => { page.on('request', r => { if (/\/data\//.test(r.url())) chunkReqs.push(new URL(r.url()).pathname); }); },
         });
         try {
-            expect(await page.evaluate(() => activeLexiconPack.id), bad).toBe('v096');
+            expect(await page.evaluate(() => activeLexiconPack.id), bad).toBe('v10');
             expect(await page.evaluate(() => lhGet('lh:lexiconPack')), bad).toBe(bad);
-            expect(chunkReqs.some(p => p.includes('..') || p.includes('/data/packs/') && !p.endsWith('index.json')), '不會用存的字串組網址').toBe(false);
+            expect(chunkReqs.some(p => p.includes('..') || p.includes(bad) || p.includes('/data/packs/') && !/\/data\/packs\/(index\.json|v10\/)/.test(p)), '不會用存的字串組網址').toBe(false);
             expect(realErrors(errors)).toEqual([]);
         } finally { await context.close(); }
     }
@@ -207,27 +207,27 @@ test('詞庫包：偏好設定列出每個包的名稱、詞數與說明，目�
     } finally { await context.close(); }
 });
 
-test('詞庫包：偏好設定列出四個詞庫包（真正的清單），v0.96 預設勾選', async ({ browser }) => {
+test('詞庫包：偏好設定列出五個詞庫包（真正的清單），v1.0 預設勾選', async ({ browser }) => {
     const manifest = readJson('data/packs/index.json');
-    expect(manifest.packs.map(p => p.id)).toEqual(['v096', 'chewing', 'mcbopomofo', 'vanguard-tw']);
-    expect(manifest.default).toBe('v096');
+    expect(manifest.packs.map(p => p.id)).toEqual(['v10', 'v096', 'chewing', 'mcbopomofo', 'vanguard-tw']);
+    expect(manifest.default).toBe('v10');
     const { context, page, errors } = await bootPage(browser, { wordlist: 'stub' });
     try {
         await openSettings(page);
         const rows = page.locator('#lexiconPackList .pack-option');
-        await expect(rows).toHaveCount(4);
+        await expect(rows).toHaveCount(5);
         await expect(rows.locator('.pack-option-name')).toHaveText(
-            ['v0.96 現行詞庫', '新酷音詞庫', '小麥注音詞庫', '唯音台灣詞庫（精簡版）']);
+            ['v1.0 詞庫', 'v0.96 現行詞庫', '新酷音詞庫', '小麥注音詞庫', '唯音台灣詞庫（精簡版）']);
         const metas = await rows.locator('.pack-option-meta').allTextContents();
         manifest.packs.forEach((p, i) => {
             expect(p.description.length, p.id + ' 要有說明').toBeGreaterThan(0);
             expect(metas[i], p.id).toBe(`${p.entries.toLocaleString('zh-TW')} 詞・${p.description}`);
         });
-        expect(metas[0]).toContain('233,713 詞');
-        expect(manifest.packs[1].entries, '新酷音詞數落在合理範圍').toBeGreaterThan(100_000);
-        expect(manifest.packs[1].entries).toBeLessThan(140_000);
-        await expect(radio(page, 'v096')).toBeChecked();
-        for (const id of ['chewing', 'mcbopomofo', 'vanguard-tw']) await expect(radio(page, id)).not.toBeChecked();
+        expect(metas[1]).toContain('233,713 詞');
+        expect(manifest.packs[2].entries, '新酷音詞數落在合理範圍').toBeGreaterThan(100_000);
+        expect(manifest.packs[2].entries).toBeLessThan(140_000);
+        await expect(radio(page, 'v10')).toBeChecked();
+        for (const id of ['v096', 'chewing', 'mcbopomofo', 'vanguard-tw']) await expect(radio(page, id)).not.toBeChecked();
         expect(realErrors(errors)).toEqual([]);
     } finally { await context.close(); }
 });
@@ -651,27 +651,36 @@ test('詞庫包：關於視窗顯示目前詞庫的來源', async ({ browser }) 
     try {
         const openAbout = async () => { await page.evaluate(() => { toggleSettings(); lhPrefsSelectTab('help'); }); await expect(page.locator('#prefsPanel-help')).toBeVisible(); };
         const closeAbout = () => page.evaluate(() => closeSettingsOverlay({ target: document.getElementById('settingsOverlay') }));
-        // v0.96：照實說明（含教育部衍生成分的授權限制）
+        // 說明與回饋：「完整來源與授權」連到目前詞庫包的 NOTICE.txt
+        const link = page.locator('#prefsPanel-help .about-notice-link');
         await openAbout();
-        await expect(page.locator('#prefsPanel-help .about-notice')).toContainText('vChewing');
-        // 內容太長時區塊自己捲動，不撐破視窗
-        const box = await page.locator('#prefsPanel-help .about-notice').evaluate(el => ({ over: getComputedStyle(el).overflowY, max: getComputedStyle(el).maxHeight, size: parseFloat(getComputedStyle(el).fontSize) }));
-        expect(box.over).not.toBe('auto');   // 0.98.47：完整顯示、不出現 scrollbar
-        expect(box.size).toBeGreaterThanOrEqual(12);
+        await expect(link).toHaveAttribute('href', /NOTICE\.txt$/);
+        const first = await link.getAttribute('href');
         await closeAbout();
-
-        // 換成新酷音：重開「關於」看到新包的說明（含上游 commit）
+        // 換成新酷音：重開看到新包的說明檔
         expect(await page.evaluate(() => switchLexiconPack('chewing'))).toBe(true);
         await openAbout();
-        await expect(page.locator('#prefsPanel-help .about-notice')).toContainText('c44e81aef24b06f1509f19e1be54c99812d0c43f');
-        await expect(page.locator('#prefsPanel-help .about-notice')).not.toContainText('重編國語辭典修訂本》 https://dict.revised.moe.edu.tw');
+        await expect(link).toHaveAttribute('href', 'data/packs/chewing/NOTICE.txt');
+        expect(first).not.toBe('data/packs/chewing/NOTICE.txt');
         await closeAbout();
+        expect(realErrors(errors)).toEqual([]);
+    } finally { await context.close(); }
+});
 
-        // 說明檔讀不到（500）：照實顯示，不留空白也不丟錯
-        await context.route(/\/data\/packs\/chewing\/NOTICE\.txt(\?.*)?$/, route => route.fulfill({ status: 500, body: 'x' }));
-        await openAbout();
-        await expect(page.locator('#prefsPanel-help .about-notice')).toHaveText('詞庫來源說明暫時讀不到');
-        expect(warnings.some(m => m.includes('詞庫來源說明讀取失敗'))).toBe(true);
+test('附加詞庫：列出 v1.0 的四個附加包，預設全關；勾古詩詞就載入它的詞、存起來', async ({ browser }) => {
+    test.setTimeout(90_000);
+    const addons = readJson('data/packs/index.json').addons;
+    const { context, page, errors } = await bootPage(browser, { wordlist: 'stub' });
+    try {
+        await openSettings(page);
+        const boxes = page.locator('#lexAddonList input[name="lexAddon"]');
+        await expect(boxes).toHaveCount(addons.length);
+        expect(addons.map(a => a.id).sort()).toEqual(['v10-cn', 'v10-name', 'v10-poem', 'v10-pro']);
+        for (let i = 0; i < addons.length; i++) await expect(boxes.nth(i)).not.toBeChecked();
+        expect(await page.evaluate(() => wordPhoneticMap.has('三日不讀書'))).toBe(false);
+        await page.locator('#lexAddonList input[value="v10-poem"]').check();
+        await expect.poll(() => page.evaluate(() => wordlistData !== null && wordPhoneticMap.has('三日不讀書'))).toBe(true);
+        expect(await page.evaluate(() => lhGet('lh:lexAddons'))).toBe('["v10-poem"]');
         expect(realErrors(errors)).toEqual([]);
     } finally { await context.close(); }
 });

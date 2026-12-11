@@ -503,7 +503,9 @@ function _lhSpBuild() {
         const wh = _lhWsEl('button', 'ws-wh');
         wh.type = 'button'; wh.title = '白洞：把詞拖進來＝救回詞庫；點一下＝回到宇宙'; wh.setAttribute('aria-label', wh.title);
         wh.addEventListener('click', () => _lhSpVoid(false));
-        vd.append(wh);
+        const don = _lhWsEl('a', 'ws-donate', '贊助我~ 贊助我>_< 拜託贊助我~');   // 2026-12-12 Andy：白洞裡的 DONATE——飄動的一行字，點了到 donate.html 選贊助平台（網址在那頁）
+        don.href = 'donate.html'; don.target = '_blank'; don.rel = 'noopener';
+        vd.append(wh, don);
         el.append(bh, vd);
     }
     document.body.append(el);

@@ -23,7 +23,7 @@ test('潮流詞庫：預設詞庫包查得到範例詞，注音正確、只出�
     test.setTimeout(90_000);
     const { context, page, errors } = await bootPage(browser);
     try {
-        expect(await page.evaluate(() => activeLexiconPack.id)).toBe('v096');
+        expect(await page.evaluate(() => activeLexiconPack.id)).toBe('v10');
         for (const w of SAMPLES) {
             await page.fill('#searchInput', w);
             await settle(page);

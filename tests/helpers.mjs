@@ -84,8 +84,9 @@ export function collectErrors(page) {
 // 詞庫換成小型 stub（回 404／空字串會被當成錯誤或讓 JSON.parse 丟例外，所以每塊都要是合法的 200 NDJSON）
 export async function stubWordlist(context, ndjson) {
     const filler = '{"w":"測試","z":"ㄘㄜˋ ㄕˋ","p":0}\n';
-    await context.route(/\/data\/wordlist-c0\d\.json(\?.*)?$/, route => {
-        const isFirst = new URL(route.request().url()).pathname.endsWith('wordlist-c00.json');   // 網址可能帶 ?v=
+    // v0.96 的分段與 v1.0 主詞庫（data/packs/v10/）的分段都換掉：預設包是哪一包都吃得到 stub
+    await context.route(/\/data\/(wordlist-c0\d|packs\/v10\/c\d\d)\.json(\?.*)?$/, route => {
+        const isFirst = /(wordlist-c00|v10\/c00)\.json$/.test(new URL(route.request().url()).pathname);   // 網址可能帶 ?v=
         return route.fulfill({ status: 200, contentType: 'application/json', body: isFirst ? ndjson : filler });
     });
     await stubSlangEmpty(context);
@@ -97,11 +98,12 @@ export const stubSlangEmpty = context => context.route(/\/data\/slang\/words\.js
 
 // 每次都是全新 profile（D-06）；storage 為 { key: value } 預先放進 localStorage
 // wordlist: 'real'（預設，golden 用）或 'stub'（讀 tests/fixtures/wordlist-stub.ndjson）
+// legacyLexicon: true 時詞庫清單預設改回 v096（stubLegacyManifest）
 // waitWordlist: false 時不等詞庫載完（測慢速載入用）
 // beforeGoto: async ({ context, page }) => {}，在收集器掛好之後、導航之前執行（例如 page.clock.install()）
 // device: 任何 newContext 選項（viewport、isMobile、hasTouch、deviceScaleFactor、reducedMotion…），蓋過預設的桌機
 // colorScheme: 給了就蓋過預設的 'light'
-export async function bootPage(browser, { storage = {}, init = null, wordlist = 'real', aiReply, aiFail, models, corrections, beforeGoto = null, waitWordlist = true, device = {}, colorScheme } = {}) {
+export async function bootPage(browser, { storage = {}, init = null, wordlist = 'real', aiReply, aiFail, models, corrections, beforeGoto = null, legacyLexicon = false, waitWordlist = true, device = {}, colorScheme } = {}) {
     // 觸控裝置沒存過縮放時預設 90%；大部分測試以 100% 為準，所以觸控沒指定就種 100（要測預設值的測試自己傳 'lh:uiScale': null）
     storage = { ...(device.hasTouch && !('lh:uiScale' in storage) ? { 'lh:uiScale': '100' } : {}), ...storage };
     storage = Object.fromEntries(Object.entries(storage).filter(([, v]) => v !== null));
@@ -120,6 +122,7 @@ export async function bootPage(browser, { storage = {}, init = null, wordlist = 
     const offOrigin = await routeExternal(context, { aiReply, aiFail, models, corrections });
     if (wordlist === 'stub') await stubWordlist(context, readFileSync(new URL('./fixtures/wordlist-stub.ndjson', import.meta.url), 'utf8'));
     await context.addInitScript(() => { window.__lhDockMinW = 1600; window.__lhPacksOn = true; });   // __lhPacksOn：詞庫包選單藏起來時網站一律用預設包，測試照舊吃存的設定   // 測試沿用舊的寬螢幕門檻（1440 寬＝抽屜版面）
+    if (legacyLexicon) await stubLegacyManifest(context);
     if (init) await context.addInitScript(init);
     const page = await context.newPage();
     const { errors, warnings } = collectErrors(page);
@@ -148,6 +151,12 @@ export async function stubManifest(context, manifest) {
     await context.route(/\/data\/packs\/index\.json(\?.*)?$/, route => route.fulfill({
         status: 200, contentType: 'application/json', body: JSON.stringify(manifest),
     }));
+}
+
+// 舊預設：真正的清單拿掉 v1.0 系列、預設改回 v096（測 v0.96 舊快取路徑用；v1.0 上線後 v096 仍留在清單裡）
+export async function stubLegacyManifest(context) {
+    const m = JSON.parse(readFileSync(new URL('../data/packs/index.json', import.meta.url), 'utf8'));
+    await stubManifest(context, { schema: m.schema, default: 'v096', packs: m.packs.filter(p => !p.id.startsWith('v10')) });
 }
 
 // 組一筆清單項目：路徑都在 data/packs/<id>/ 底下，跟 stubPack 對得起來

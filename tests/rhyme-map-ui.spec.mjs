@@ -99,7 +99,7 @@ test('上色：字典與詞庫載好前不上色', async ({ browser }) => {
     const { context, page, errors } = await bootPage(browser, {
         wordlist: 'stub', waitWordlist: false, storage: v2Storage([song([typed('sa', 'verse', F_AABB)])]),
         // 後註冊的攔截先執行：把詞庫的每一塊都卡住，放行時交給 stub 回應
-        beforeGoto: ({ context: c }) => c.route(/\/data\/wordlist-c0\d\.json(\?.*)?$/, async route => { await gate; await route.fallback(); }),
+        beforeGoto: ({ context: c }) => c.route(/\/data\/(wordlist-c0\d|packs\/v10\/c\d\d)\.json(\?.*)?$/, async route => { await gate; await route.fallback(); }),
     });
     expect(await page.locator('.rhyme-mirror .rm-hl').count(), '詞庫還沒好：不畫').toBe(0);
     expect(await page.evaluate(() => Promise.race([window.__lhMapReady.then(() => 'ready'), new Promise(r => setTimeout(() => r('pending'), 300))]))).toBe('pending');
@@ -707,7 +707,7 @@ test('開關：詞庫載入中的提示', async ({ browser }) => {
     const gate = new Promise(r => { release = r; });
     const { context, page, errors } = await bootPage(browser, {
         wordlist: 'stub', waitWordlist: false, storage: v2Storage([song([typed('sa', 'verse', F_AABB)])]),
-        beforeGoto: ({ context: c }) => c.route(/\/data\/wordlist-c0\d\.json(\?.*)?$/, async route => { await gate; await route.fallback(); }),
+        beforeGoto: ({ context: c }) => c.route(/\/data\/(wordlist-c0\d|packs\/v10\/c\d\d)\.json(\?.*)?$/, async route => { await gate; await route.fallback(); }),
     });
     await page.locator('#rhymeMenuBtn').click();
     const cap = page.locator('#rhymeMenu', { hasText: '詞庫載入中，載好後會自動上色' }).locator('.rm-loading');

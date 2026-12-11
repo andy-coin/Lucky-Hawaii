@@ -383,7 +383,7 @@ test('詞庫載入：先只有字數與明確斷點，載好後補上括號', as
         storage: { ...v2Storage([song([typed('sa', 'verse', '月光 灑在 窗前\n夢裡想起你的臉')])]), 'lh:map': '{"end":true,"letters":false,"inner":false,"strict":false,"skipParticles":true,"line":true}' },
         beforeGoto: async ({ context: c }) => {
             await stubWordlist(c, MINI);
-            await c.route(/\/data\/wordlist-c0\d\.json(\?.*)?$/, async route => { await gate; await route.fallback(); });
+            await c.route(/\/data\/(wordlist-c0\d|packs\/v10\/c\d\d)\.json(\?.*)?$/, async route => { await gate; await route.fallback(); });
         },
     });
     await expect.poll(() => markers(page)).toEqual([['6', '2+2+2'], ['7', '']]);
@@ -1441,7 +1441,7 @@ test('分析面板：詞庫載入中', async ({ browser }) => {
         storage: v2Storage([song([typed('sa', 'verse', '月光 灑在 窗前\n夢裡想起你的臉')])]),
         beforeGoto: async ({ context: c }) => {
             await stubWordlist(c, MINI);
-            await c.route(/\/data\/wordlist-c0\d\.json(\?.*)?$/, async route => { await gate; await route.fallback(); });
+            await c.route(/\/data\/(wordlist-c0\d|packs\/v10\/c\d\d)\.json(\?.*)?$/, async route => { await gate; await route.fallback(); });
         },
     });
     await page.evaluate(() => window.__hoyunSongsReady);

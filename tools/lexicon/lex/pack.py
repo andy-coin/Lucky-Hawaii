@@ -241,11 +241,14 @@ def verify(repo=REPO, packs_cfg=None, lock=None):
         return ['讀不到詞庫包清單 data/packs/index.json：%s' % exc]
     if manifest.get('schema') != 1:
         problems.append('index.json：schema 必須是 1')
-    if manifest.get('default') != 'v096':
-        problems.append('index.json：預設詞庫包必須是 v096，目前是 %r' % manifest.get('default'))
+    if manifest.get('default') not in ('v10', 'v096'):
+        problems.append('index.json：預設詞庫包必須是 v10 或 v096，目前是 %r' % manifest.get('default'))
     mpacks = manifest.get('packs')
     if not isinstance(mpacks, list) or not mpacks:
         return problems + ['index.json：packs 缺少或是空的']
+    # v10 系列由 tools/lexicon/v10/make_packs.py 產生，不在 packs.json，這裡只核對其餘的包
+    v10 = {p.get('id') for p in mpacks + manifest.get('addons', []) if str(p.get('id', '')).startswith('v10')}
+    mpacks = [p for p in mpacks if p.get('id') not in v10]
     ids = [p.get('id') for p in mpacks]
     cfg_ids = [p['id'] for p in packs_cfg['packs']]
     if ids != cfg_ids:
@@ -254,7 +257,7 @@ def verify(repo=REPO, packs_cfg=None, lock=None):
     # 資料夾底下只能有清單裡的詞庫包
     if base.is_dir():
         for child in sorted(base.iterdir()):
-            if child.is_dir() and child.name not in ids:
+            if child.is_dir() and child.name not in ids and child.name not in v10:
                 problems.append('data/packs/%s：清單裡沒有這個詞庫包' % child.name)
             elif child.is_file() and child.name != 'index.json':
                 problems.append('data/packs/%s：多出來的檔案' % child.name)

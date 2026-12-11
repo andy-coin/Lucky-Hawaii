@@ -742,10 +742,10 @@ test('詞宇宙：本地快轉鈕跳過凝聚、黑洞直接長好', async ({ br
 // 2026-11-28 Andy：篩選鈕（字首／字尾／字數、聲調）→ 剩下的星系往中心靠攏、鏡頭縮放到全部都在畫面裡；取消篩選回原位。五個等級都要
 test('篩選後：剩下的星系靠攏＋overview，取消篩選回原位（第 1～5 級）', async ({ browser }) => {
     const { context, page, errors } = await bootPage(browser, {});
-    await page.fill('#searchInput', '心');
+    await page.fill('#searchInput', '愛');
     await expect(page.locator('.char-card').first()).toBeVisible({ timeout: 20000 });
     for (const lv of [1, 2, 3, 4, 5]) {
-        await page.evaluate(lv => { lhFxSetLevel(lv); selectedChars.clear(); selectedChars.add('心'); lhWsRelOpen(); }, lv);
+        await page.evaluate(lv => { lhFxSetLevel(lv); selectedChars.clear(); selectedChars.add('愛'); lhWsRelOpen(); }, lv);
         await page.waitForFunction(() => _lhSp.words.length > 10 && _lhSp.el.clientWidth > 0, null, { timeout: 30000 });
         await page.waitForTimeout(500);
         const home = () => page.evaluate(() => _lhSp.groups.map(c => [c.hx - (c.pkx || 0), c.hy - (c.pky || 0)]));
@@ -829,4 +829,26 @@ test('宇宙（0.99）：骰子／AI 一次最多總詞數 1/4；進宇宙時落
         for (const y of ys) expect(Math.abs(y - ys[0])).toBeLessThanOrEqual(2);
         expect(errors).toEqual([]);
     } finally { await context.close(); }
+});
+
+// 2026-12-12 Andy：白洞裡的 DONATE——飄動的一行字，開新分頁到 donate.html
+test('虛無：底部有 DONATE 連結', async ({ browser }) => {
+    const { context, page, errors } = await bootPage(browser, { storage: { 'lh:bgFx': '5' } });
+    await page.evaluate(() => { _lhWs.input = '安打'; _lhWs.list = wordlistData.filter(e => [...e.w].length === 2 && /ㄢ/.test(e.z)).slice(0, 60); lhWsOpen(); });
+    await page.waitForFunction(() => _lhSp.words.length > 10 && !(_lhSp.queue || []).length, null, { timeout: 30000 });
+    await page.evaluate(() => _lhSpVoid(true));
+    await page.waitForFunction(() => _lhSp.el.classList.contains('ws-in-void'), null, { timeout: 8000 });
+    const link = page.locator('.ws-donate');
+    await expect(link).toBeVisible();
+    expect(await link.evaluate(a => [a.getAttribute('href'), a.target])).toEqual(['donate.html', '_blank']);
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: process.env.LH_SHOT || 'test-results/void-donate.png' });
+    expect(errors).toEqual([]);
+    await context.close();
+});
+
+test('donate.html：贊助平台連結', async ({ page }) => {
+    await page.goto('donate.html');
+    expect(await page.locator('.opt').evaluateAll(a => a.map(x => x.href))).toEqual(['https://ko-fi.com/is3000dollar', 'https://portaly.cc/Lyx_1994_MuMsMiMc']);
+    await page.screenshot({ path: (process.env.LH_SHOT || 'test-results/void-donate.png').replace('.png', '-page.png') });
 });

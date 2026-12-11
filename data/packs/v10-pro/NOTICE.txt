@@ -1,0 +1,19 @@
+專業詞彙（id: v10-pro，版本 v10.ec0d47547e）
+
+好韻器 v1.0 詞庫以 CC BY-SA 4.0（姓名標示－相同方式分享 4.0 國際）授權釋出，全文見同資料夾 LICENSE.CC-BY-SA-4.0.txt。
+本詞庫是下列資料經合併、篩選、改分類、補注音與格式轉換後的改作，內容與各來源並不相同。
+
+來源與授權：
+  - 好韻器 v0.96 詞庫：衍生自 vChewing 專案的 VanguardLexicon（vChewing 自行維護部分：MulanPSL-2.0；libtabe 詞條：BSD-3-Clause；CNS11643 字元資料：政府資料開放授權條款第 1 版）與 libchewing-data 新酷音詞庫（LGPL-2.1-or-later）。授權全文見同資料夾 LICENSE.*.txt。
+  - 善解（BopoMola）唯音辭典 vchewing-dict-2：CC BY-SA 4.0。
+  - 中文維基百科（Wikipedia）地區詞轉換表（Module:CGroup、ZhConversion、Conversiontable）與條目標題：CC BY-SA 4.0。
+  - Wikidata：CC0 1.0。
+  - 國家教育研究院「樂詞網」學術名詞（政府資料開放平臺 data.gov.tw）：政府資料開放授權條款第 1 版。
+  - 簡繁字形比對使用 OpenCC 字表（Apache-2.0）；教育部常用／次常用國字表僅作比對，皆不重新散布。
+
+改作說明：
+  刪除冷僻、不完整或格式不合的詞條；以人工與 AI 判斷可理解度；依中國大陸與港澳用語對照、樂詞網學科名詞與異體字比對重新分類；
+  補入維基百科與 Wikidata 的知名人物、作品等專有名詞（注音依詞庫既有讀音拼合後人工校對）；
+  v0.96 詞庫中只出自教育部《重編國語辭典修訂本》（CC BY-ND 3.0 TW）、其他來源皆未收錄的詞條已全數移除，僅保留一般通用詞語與俗諺；
+  分為主詞庫與專業詞彙、古詩詞、中國用語、專有名詞四個附加詞庫包。
+改作日期：2026-12-10

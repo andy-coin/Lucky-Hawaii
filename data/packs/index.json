@@ -1,7 +1,16 @@
 {
   "schema": 1,
-  "default": "v096",
+  "default": "v10",
   "packs": [
+    {
+      "id": "v10",
+      "name": "v1.0 詞庫",
+      "description": "好韻器 v1.0 主詞庫",
+      "entries": 340073,
+      "meta": "data/packs/v10/meta.json",
+      "chunkPattern": "data/packs/v10/c{NN}.json",
+      "notice": "data/packs/v10/NOTICE.txt"
+    },
     {
       "id": "v096",
       "name": "v0.96 現行詞庫",
@@ -38,6 +47,48 @@
       "meta": "data/packs/vanguard-tw/meta.json",
       "chunkPattern": "data/packs/vanguard-tw/c{NN}.json",
       "notice": "data/packs/vanguard-tw/NOTICE.txt"
+    }
+  ],
+  "addons": [
+    {
+      "id": "v10-pro",
+      "name": "專業詞彙",
+      "description": "各學科專業用語",
+      "entries": 1859,
+      "meta": "data/packs/v10-pro/meta.json",
+      "chunkPattern": "data/packs/v10-pro/c{NN}.json",
+      "notice": "data/packs/v10-pro/NOTICE.txt",
+      "parent": "v10"
+    },
+    {
+      "id": "v10-poem",
+      "name": "古詩詞",
+      "description": "古詩詞與文言",
+      "entries": 140,
+      "meta": "data/packs/v10-poem/meta.json",
+      "chunkPattern": "data/packs/v10-poem/c{NN}.json",
+      "notice": "data/packs/v10-poem/NOTICE.txt",
+      "parent": "v10"
+    },
+    {
+      "id": "v10-cn",
+      "name": "中國用語",
+      "description": "中國大陸與港澳的用語、譯名",
+      "entries": 3086,
+      "meta": "data/packs/v10-cn/meta.json",
+      "chunkPattern": "data/packs/v10-cn/c{NN}.json",
+      "notice": "data/packs/v10-cn/NOTICE.txt",
+      "parent": "v10"
+    },
+    {
+      "id": "v10-name",
+      "name": "專有名詞",
+      "description": "人名、作品、地名",
+      "entries": 1621,
+      "meta": "data/packs/v10-name/meta.json",
+      "chunkPattern": "data/packs/v10-name/c{NN}.json",
+      "notice": "data/packs/v10-name/NOTICE.txt",
+      "parent": "v10"
     }
   ]
 }

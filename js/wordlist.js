@@ -2,8 +2,7 @@
 
         // === 詞庫包（Phase 6）===
         // 詞庫分成「詞庫包」：data/packs/index.json 列出有哪些包，每包各有自己的版本檔與分段。
-        // 沒選過的人（localStorage 沒有 lh:lexiconPack）永遠走 v0.96 原本的檔案與 IndexedDB 數字鍵，
-        // 所以舊使用者的快取一個位元組都不用重抓。
+        // 預設包由清單決定（v1.0 起是 v10）；清單讀不到才退回 v0.96 原本的檔案與 IndexedDB 數字鍵。
         const LH_PACK_KEY = 'lh:lexiconPack';
         // 存的值要先過格式檢查、而且要在清單裡，才會被拿去組網址或快取鍵；字串本身絕不直接進 fetch / IndexedDB（T-06-06）
         const LH_PACK_ID_RE = /^[a-z0-9-]{1,32}$/;
@@ -11,6 +10,9 @@
         const LH_PACK_PATH_RE = /^data\/[A-Za-z0-9._\/{}-]+$/;
         // 清單讀不到時的後備：就是 v0.96 現在用的那一包
         const LH_LEGACY_PACK = { id: 'v096', name: 'v0.96 現行詞庫', meta: 'data/wordlist-meta.json', chunkPattern: 'data/wordlist-c{NN}.json', notice: 'data/packs/v096/NOTICE.txt', legacyCache: true };
+        // 開著的附加包 id（JSON 陣列）；沒存過＝全關
+        const LH_ADDON_KEY = 'lh:lexAddons';
+        function lexAddonsOn() { return lhGetJSON(LH_ADDON_KEY, [], Array.isArray).filter(id => typeof id === 'string' && LH_PACK_ID_RE.test(id)); }
         let activeLexiconPack = null;   // 目前（或最近一次開始載入）的詞庫包描述
         // 載入世代：換包時 +1。只有最新一代的載入可以公開詞庫、寫進度；舊的載入就算晚到也不能蓋掉新選的包（B4）
         let _wlGen = 0;
@@ -39,7 +41,9 @@
                         // legacyCache（沿用舊的數字快取鍵）只有 v0.96 這一包可以用，別的包一律走自己的 p:<id>: 鍵
                         .map(e => ({ ...e, legacyCache: e.id === 'v096' && e.legacyCache === true }));
                     if (!packs.some(e => e.id === j.default)) throw new Error('預設詞庫包不在清單內');
-                    return { default: j.default, packs };
+                    // 附加包（v1.0 起）：掛在某個主包底下（parent），偏好設定裡各自開關，開了才把詞加進主包
+                    const addons = (Array.isArray(j?.addons) ? j.addons : []).filter(e => _validPackEntry(e) && typeof e.parent === 'string');
+                    return { default: j.default, packs, addons };
                 } catch (e) {
                     lhWarn('詞庫包清單讀取失敗', e);
                     return null;
@@ -193,6 +197,64 @@
             el.textContent = `詞庫載入中 ${loaded}/${total}…`;
         }
 
+        // 開著的附加包：每包一個小檔，走 HTTP 快取（網址帶版本），不進 IndexedDB；哪一包讀不到就略過那包，主詞庫照常可用
+        async function _loadLexAddons(desc) {
+            const m = await loadLexiconManifest();
+            const on = lexAddonsOn();
+            const list = m ? m.addons.filter(a => a.parent === desc.id && on.includes(a.id)) : [];
+            const out = [];
+            for (const a of list) {
+                try {
+                    const mr = await fetch(a.meta, { cache: 'no-cache' });
+                    if (!mr.ok) throw new Error('HTTP ' + mr.status);
+                    const meta = await mr.json();
+                    if (!Number.isInteger(meta.chunks) || meta.chunks < 1 || meta.chunks > 64) throw new Error('版本檔的分段數不合格');
+                    const suffix = '?v=' + encodeURIComponent(String(meta.version));
+                    const parts = await Promise.all(Array.from({ length: meta.chunks }, async (_, i) => {
+                        const r = await fetch(_packChunkUrl(a, i) + suffix);
+                        if (!r.ok) throw new Error('HTTP ' + r.status);
+                        return (await r.text()).trim().split('\n').map(l => JSON.parse(l));
+                    }));
+                    for (const p of parts) out.push(...p);
+                } catch (e) { lhWarn('附加詞庫 ' + a.id + ' 載入失敗', e); }
+            }
+            return out;
+        }
+
+        // 清掉目前的詞庫與從它來的字卡、換新一代載入（換包、開關附加包共用）
+        function _resetWordlistState() {
+            _wlGen++;
+            _wlP = null;
+            wordlistData = null;
+            wordPriorityMap = new Map();
+            wordPhoneticMap = new Map();
+            // 舊字卡來自上一份詞庫：清掉，才不會在比較時把兩份詞看混
+            suggestedPool.clear();
+            sentCandidatesSet.clear();
+            cumulativeCandidates = [];
+            _aiEpoch++;
+            const cards = document.getElementById('aiWordsContainer');
+            if (cards) cards.replaceChildren();
+            const aiLoading = document.getElementById('aiLoading');
+            if (aiLoading) aiLoading.style.display = 'none';
+        }
+
+        // 開關附加包（偏好設定用）。回傳 Promise<boolean>：true＝新詞庫已公開並重跑目前搜尋
+        async function lhSetLexAddon(id, on) {
+            if (typeof id !== 'string' || !LH_PACK_ID_RE.test(id)) return false;
+            const ids = lexAddonsOn().filter(x => x !== id);
+            if (on) ids.push(id);
+            lhSet(LH_ADDON_KEY, JSON.stringify(ids));
+            _resetWordlistState();
+            const myGen = _wlGen;
+            const p = loadWordlist();
+            window.__hoyunWordlistReady = p;
+            await p;
+            if (myGen !== _wlGen || wordlistData === null) return false;
+            _refreshFromCurrentInput();
+            return true;
+        }
+
         // 同一時間只有一次載入；失敗後下次呼叫會重抓。永遠回傳不會 reject 的 Promise，成功後立刻 resolve
         // finally 只清「自己」：換包時較新的載入已經接手 _wlP，舊的收尾不可以把它清掉
         let _wlP = null;
@@ -282,6 +344,14 @@
                     wordPhoneticMap.set(e.w, e.z);
                 }
             }
+            // 附加包：主包已有的詞不重複加
+            for (const e of await _loadLexAddons(desc)) {
+                if (wordPhoneticMap.has(e.w)) continue;
+                buf.push(e);
+                wordPriorityMap.set(e.w, e.p);
+                wordPhoneticMap.set(e.w, e.z);
+            }
+            if (!live()) { await cacheP; return; }
             // 套完 overrides 才公開，wordlistData 不會出現「還沒套修正」的中間狀態
             const out = buf.length > 0 ? await applyWordlistOverrides(buf, live) : null;
             if (live()) {
@@ -304,21 +374,8 @@
             const prev = activeLexiconPack;
             lhSet(LH_PACK_KEY, id);
             if (prev && prev.id === id && wordlistData !== null) return true;
-            _wlGen++;
+            _resetWordlistState();
             const myGen = _wlGen;
-            _wlP = null;
-            wordlistData = null;
-            wordPriorityMap = new Map();
-            wordPhoneticMap = new Map();
-            // 舊字卡來自上一個包：清掉，才不會在比較時把兩個包的詞看混
-            suggestedPool.clear();
-            sentCandidatesSet.clear();
-            cumulativeCandidates = [];
-            _aiEpoch++;
-            const cards = document.getElementById('aiWordsContainer');
-            if (cards) cards.replaceChildren();
-            const aiLoading = document.getElementById('aiLoading');
-            if (aiLoading) aiLoading.style.display = 'none';
             const p = loadWordlist();
             window.__hoyunWordlistReady = p;
             await p;

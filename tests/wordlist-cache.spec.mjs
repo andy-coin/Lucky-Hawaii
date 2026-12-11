@@ -1,7 +1,9 @@
 // Phase 4 詞庫載入：慢速載入與 AI 建議的競態、版本更新整套換新、非 200 留記錄
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { bootPage, settle, CONTEXT_OPTS, routeExternal, collectErrors, stubManifest, stubPack, packEntry, stubSlangEmpty } from './helpers.mjs';
+import { bootPage, settle, CONTEXT_OPTS, routeExternal, collectErrors, stubManifest, stubPack, packEntry, stubSlangEmpty, stubLegacyManifest } from './helpers.mjs';
+
+// 這支測的是 v0.96 舊快取路徑（數字鍵、wordlist-c0N.json），清單預設固定回 v096
 
 const clickGenerate = page => page.evaluate(() => document.getElementById('generateBtn').click());
 
@@ -25,7 +27,7 @@ function makeGate() {
 test('慢速：詞庫還沒載完就按 AI 建議，會等詞庫、不誤觸造詞', async ({ browser }) => {
     test.setTimeout(60_000);
     const g = makeGate();
-    const { context, page, errors, offOrigin } = await bootPage(browser, { waitWordlist: false, aiReply: '', beforeGoto: g.beforeGoto });
+    const { context, page, errors, offOrigin } = await bootPage(browser, { legacyLexicon: true, waitWordlist: false, aiReply: '', beforeGoto: g.beforeGoto });
     try {
         await page.fill('#searchInput', '安');
         await settle(page);
@@ -46,7 +48,7 @@ test('慢速：詞庫還沒載完就按 AI 建議，會等詞庫、不誤觸造�
 test('慢速：等詞庫期間換了搜尋，那次按鈕動作作廢', async ({ browser }) => {
     test.setTimeout(60_000);
     const g = makeGate();
-    const { context, page, errors } = await bootPage(browser, { waitWordlist: false, aiReply: '', beforeGoto: g.beforeGoto });
+    const { context, page, errors } = await bootPage(browser, { legacyLexicon: true, waitWordlist: false, aiReply: '', beforeGoto: g.beforeGoto });
     try {
         await page.fill('#searchInput', '安');
         await settle(page);
@@ -72,6 +74,7 @@ test('版本：改版時整套換新、缺一段就保留舊的整套、網址�
     test.setTimeout(60_000);
     const state = { ver: 'V1', metaDown: false, failChunk: null, delay0: false };
     const context = await browser.newContext(CONTEXT_OPTS);
+    await stubLegacyManifest(context);
     await routeExternal(context, { aiReply: '' });
     await stubSlangEmpty(context);
     await context.route(/\/data\/wordlist-meta\.json$/, r => state.metaDown
@@ -194,7 +197,7 @@ test('版本：改版時整套換新、缺一段就保留舊的整套、網址�
 test('非 200：詞庫分段回 500 會留下記錄、AI 不會用殘缺詞庫', async ({ browser }) => {
     test.setTimeout(60_000);
     const aiPrompts = [];
-    const { context, page, errors, warnings } = await bootPage(browser, {
+    const { context, page, errors, warnings } = await bootPage(browser, { legacyLexicon: true,
         aiReply: '',
         beforeGoto: async ({ context, page }) => {
             page.on('request', r => { if (new URL(r.url()).pathname === '/ai') aiPrompts.push(1); });
@@ -225,7 +228,7 @@ test('修正檔格式壞掉：詞庫照樣載入（原樣、不套修正），�
         '算到一半才爆': JSON.stringify({ removed: [firstWord], added: 5 }),
     };
     for (const [name, body] of Object.entries(bodies)) {
-        const { context, page, errors, warnings } = await bootPage(browser, {
+        const { context, page, errors, warnings } = await bootPage(browser, { legacyLexicon: true,
             beforeGoto: ({ context }) => context.route(/\/data\/wordlist-overrides\.json$/, r => r.fulfill({ status: 200, contentType: 'application/json', body })),
         });
         try {
@@ -250,6 +253,7 @@ for (const mode of ['throw', 'abort']) {
         test.setTimeout(60_000);
         const state = { ver: 'V1' };
         const context = await browser.newContext(CONTEXT_OPTS);
+        await stubLegacyManifest(context);
         await routeExternal(context, { aiReply: '' });
         await stubSlangEmpty(context);
         await context.route(/\/data\/wordlist-meta\.json$/, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ version: state.ver, chunks: 10, total: 10 }) }));
@@ -325,6 +329,7 @@ test('版本：兩個分頁同時換版不會看到混合的詞庫', async ({ br
     test.setTimeout(60_000);
     const state = { vers: ['V1'] };   // meta 依序回這份清單，用完就一直回最後一個
     const context = await browser.newContext(CONTEXT_OPTS);
+    await stubLegacyManifest(context);
     await routeExternal(context, { aiReply: '' });
     await stubSlangEmpty(context);
     await context.route(/\/data\/wordlist-meta\.json$/, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ version: state.vers.length > 1 ? state.vers.shift() : state.vers[0], chunks: 10, total: 10 }) }));
@@ -392,6 +397,7 @@ test('版本：非預設詞庫包改版時只換該包、缺段保留舊版', as
     const mk = ver => Array.from({ length: 3 }, (_, i) => `{"w":"甲${ver}${i}","z":"ㄅㄚ ㄢ","p":1}\n`);
     const alpha = { version: 'V1', chunks: mk('V1'), fail: null, notice: 'x', requests: [] };
     const context = await browser.newContext(CONTEXT_OPTS);
+    await stubLegacyManifest(context);
     await routeExternal(context, { aiReply: '' });
     await stubSlangEmpty(context);
     await context.addInitScript(() => { window.__lhPacksOn = true; localStorage.setItem('lh:lexiconPack', 'alpha'); });   // 0.98.13 起沒開 __lhPacksOn 一律用預設包（自己開的 context 沒走 helpers）
