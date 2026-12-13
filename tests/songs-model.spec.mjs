@@ -227,7 +227,7 @@ test('資料為準：保留池的字原樣顯示', async ({ browser }) => {
     await expect(chips).toHaveCount(1);
     expect(JSON.parse(await page.evaluate(() => localStorage.getItem('haiku_savedwords')))).toEqual([QUOTE]);
     await chips.nth(0).locator('.chip-remove').evaluate(e => e.click());
-    expect(await page.locator('#savedWordsContainer').textContent()).toContain('點擊上方詞彙保留');
+    expect(await page.locator('#savedWordsContainer').textContent()).toContain('點詞彙保留');
     expect(await page.evaluate(() => window.__pwn)).toBeUndefined();
     expect(errors).toEqual([]);
     await context.close();

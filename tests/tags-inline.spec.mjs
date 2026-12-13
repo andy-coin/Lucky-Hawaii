@@ -40,11 +40,11 @@ test('標籤：輸入框按 Enter 一次加多個，已有的不重複', async (
     await context.close();
 });
 
-test('標籤：板塊排在 AI 建議下方（Andy 12/14 跟保留對調）', async ({ browser }) => {
+test('標籤：板塊排在 AI 建議標題下（Andy 12/14 跟歌詞的保留同位置）', async ({ browser }) => {
     const { context, page, errors } = await bootPage(browser, { storage: { ...FIXTURE, rightPanelCollapsed: 'false' }, wordlist: 'stub' });
     const y = sel => page.locator(sel).first().evaluate(el => el.getBoundingClientRect().top);
     expect(await page.locator('#rightPanel #contextSection').count()).toBe(1);
-    expect(await y('#contextSection')).toBeGreaterThan(await y('#generateBtn'));
+    expect(await y('#contextSection')).toBeLessThan(await y('#generateBtn'));
     expect(await y('#savedPoolSection')).toBeLessThan(await y('#lyricsSections'));
     // 收合時「+」會把板塊打開並把游標放進輸入框
     await page.locator('.context-section-title').click();

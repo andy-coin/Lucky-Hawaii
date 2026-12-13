@@ -272,7 +272,7 @@
             // 保留池的字可能來自詞庫、AI 或匯入檔：只用 textContent 與事件監聽，不拼 HTML、不拼 onclick 字串（T-08-06）
             if (savedWords.length === 0) {
                 const empty = document.createElement('span');
-                empty.textContent = '點擊上方詞彙保留';
+                empty.textContent = '點詞彙保留';
                 empty.style.color = 'var(--text-secondary)';
                 empty.style.fontSize = '0.82rem';
                 container.replaceChildren(empty);

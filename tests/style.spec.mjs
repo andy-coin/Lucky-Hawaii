@@ -289,7 +289,7 @@ test('視覺：字卡動畫只動位置與陰影、保留區提示一致', async
     const props = await page.evaluate(() => getComputedStyle(document.querySelector('.char-card')).transitionProperty.split(',').map(s => s.trim()).sort());
     expect(props).toEqual(['border-color', 'box-shadow', 'transform']);
     // 保留區空的時候，index.html 與 js/panels.js 的提示字一樣
-    const EMPTY = '點擊上方詞彙保留';
+    const EMPTY = '點詞彙保留';
     expect(readFileSync('index.html', 'utf8')).toContain(EMPTY);
     expect(readFileSync('js/panels.js', 'utf8')).toContain(EMPTY);
     expect(readFileSync('index.html', 'utf8')).not.toContain('點擊詞彙保留');

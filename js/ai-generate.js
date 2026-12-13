@@ -347,7 +347,7 @@
             } else {
                 label.textContent = '先寫幾句歌詞或加標籤，AI 會更懂你';
                 bar.classList.add('is-empty');
-                bar.replaceChildren(label, mk('context', '去寫 →', '打開左邊的標籤與歌詞', false));
+                bar.replaceChildren(label, mk('context', '去寫', '寫標籤與情境', false));
             }
         }
 
