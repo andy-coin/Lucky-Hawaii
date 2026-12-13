@@ -727,6 +727,19 @@ test('來源：localhost 與 127.0.0.1 沒開開關一律 403，開了 ALLOW_LOC
     } finally { f.restore(); }
 });
 
+test('來源：本機後台（localhost:5178）只拿到 CORS 回聲，AI 路徑照樣 403', async () => {
+    const f = installFetch(() => geminiOk('甲'));
+    try {
+        for (const route of ROUTES) {
+            const res = await hit(makeEnv(), route, 'http://localhost:5178');
+            expect(res.status, route).toBe(403);
+        }
+        const res = await hit(makeEnv(), ROUTES[0], 'http://localhost:5179');
+        expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://andy-coin.github.io');
+        expect(f.calls).toHaveLength(0);
+    } finally { f.restore(); }
+});
+
 test('來源：開關打開時，長得像 localhost 的網址與非 http(s) 協定仍回 403', async () => {
     const f = installFetch(() => geminiOk('甲'));
     try {

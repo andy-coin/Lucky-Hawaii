@@ -28,3 +28,30 @@ tools/lexicon/v10/review-data.js
 # v1.0 詞庫定稿總表與紀錄（大檔，本機留存）
 tools/lexicon/v10/final/
 tools/lexicon/v10/rescue-data.js
+
+# ===== 只留本機（2026-12-14 Andy：main＝線上版，GitHub Pages 會公開分支裡每個檔案）=====
+# 開發工具與規劃文件
+.claude/
+.gsd/
+.codegraph/
+codegraph.json
+.devcontainer/
+.planning/
+# 工作筆記
+handoff.md
+OVERNIGHT-*.md
+R2-*.md
+ai_guide.md
+CLAUDE.md
+PRODUCT.md
+# 本機腳本
+.*.sh
+# 回報後台（開後台.command 在本機 5178 埠開）
+admin/
+# 舊版備份與沒在用的資料
+history version/
+nil
+data/core library.no_wiredo.txt
+data/core library.txt
+data/wordlist.json
+__pycache__/

@@ -7,6 +7,9 @@ import { runHealthCheck, readHealth, activeModels, HEALTH_KEY } from './health.j
 import { handleCorrections, liveKeySet } from './corrections.js';
 
 const ALLOWED_ORIGIN = 'https://andy-coin.github.io';
+// 後台只留在 Andy 本機（開後台.command 在這個埠開本機伺服器）：只用來回聲 CORS 讓後台讀得到回應；
+// /ai、/models 等公開路徑照樣用 originAllowed 擋，後台路徑本來就要 X-Admin-Key
+export const ADMIN_LOCAL_ORIGIN = 'http://localhost:5178';
 
 // 本機測試的來源（localhost／127.0.0.1）只在 wrangler dev 加上 --var ALLOW_LOCAL_ORIGIN:1 時才放行（D-20）；
 // 這個開關不寫進 wrangler.toml，所以正式環境永遠只認 GitHub Pages
@@ -24,7 +27,7 @@ export function originAllowed(origin, env) {
 
 function corsHeaders(origin, env) {
     return {
-        'Access-Control-Allow-Origin': originAllowed(origin, env) ? origin : ALLOWED_ORIGIN,
+        'Access-Control-Allow-Origin': originAllowed(origin, env) || origin === ADMIN_LOCAL_ORIGIN ? origin : ALLOWED_ORIGIN,
         'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key',
         'Access-Control-Max-Age': '7200',   // 預檢結果讓瀏覽器記 2 小時，後台連續操作不必每次多一趟 OPTIONS
