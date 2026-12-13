@@ -1,10 +1,10 @@
 {
   "id": "v10-cn",
   "name": "中國用語",
-  "description": "中國大陸與港澳的用語、譯名",
-  "version": "v10.ac42164c9b",
-  "hash": "ac42164c9bdcda6e3d56e4da398906f775f839d91e51729595967e8faed72f73",
-  "entries": 3086,
+  "description": "中國大陸的用語、譯名",
+  "version": "v10.607ec7a232",
+  "hash": "607ec7a232084dadd2ee7d7e6690da459feb9088583d1e828ea44caed8f7965b",
+  "entries": 5464,
   "chunks": 1,
   "licence": "CC-BY-SA-4.0",
   "licence_files": [

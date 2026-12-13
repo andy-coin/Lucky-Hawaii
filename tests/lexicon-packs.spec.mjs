@@ -675,7 +675,7 @@ test('附加詞庫：列出 v1.0 的四個附加包，預設全關；勾古詩�
         await openSettings(page);
         const boxes = page.locator('#lexAddonList input[name="lexAddon"]');
         await expect(boxes).toHaveCount(addons.length);
-        expect(addons.map(a => a.id).sort()).toEqual(['v10-cn', 'v10-name', 'v10-poem', 'v10-pro']);
+        expect(addons.map(a => a.id).sort()).toEqual(['v10-cn', 'v10-hk', 'v10-name', 'v10-poem', 'v10-pro']);
         for (let i = 0; i < addons.length; i++) await expect(boxes.nth(i)).not.toBeChecked();
         expect(await page.evaluate(() => wordPhoneticMap.has('三日不讀書'))).toBe(false);
         await page.locator('#lexAddonList input[value="v10-poem"]').check();

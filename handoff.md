@@ -1,3 +1,35 @@
+## ✅ 港澳用語包 v10-hk（2026-12-14，LH_BUILD 花生捲冰淇淋）
+- Andy：港澳詞獨立成一包，不放中國用語、不放主詞庫。港澳用詞 4 檔 1,627 詞全進 hk（含原判專有名詞的 添好運 天星碼頭）→ judgments/v10-rescue.json 'hk'；apply_adjust.py ⑧ 認 hk；make_packs.py PACK_INFO 加 hk（cn 說明改「中國大陸的用語、譯名」）、addons 順序 pro／poem／cn／hk／name。
+- 現況 240,240：main 213,258／pro 13,578／cn 5,464／hk 1,627／name 4,449／poem 1,864。前端照 index.json 自動列，不用改程式。
+- README、FAQ（index.html ~371）、NOTICE-v10.txt 改「五個附加詞庫包」；tests/lexicon-packs.spec.mjs:678 加 v10-hk。測試 112 過、verify 過。
+
+## ✅ 第二輪補審＋港澳用詞已套用（2026-12-14）
+- 併入：~/Downloads/4字.txt（Duet 4 字 38,480：刪 27,393）→ judgments/v10-shanjie-duet.json；救回檢查.txt（1,249）＋刪除抽查-救回.json（12/12，33）＋Andy 抽查頁匯出的港澳用詞 2字／3字／4字／救回檢查（1,627，優先）→ judgments/v10-rescue.json（main／pro／poem／cn／name）。
+- apply_adjust.py ⑧ 段加一行：救回名單裡還在詞庫的詞也照檔改分類（港澳 4 字原在 main → cn／name）。
+- v1.0 **240,240**：main 213,282／pro 13,578／cn 7,053／name 4,463／poem 1,864。make_packs 重打包（主詞庫 9 片）；lexicon:verify 過。
+- README 詞庫段改「共約 24 萬：主詞庫約 21 萬＋四包約 2.7 萬」；FAQ「約 24 萬詞」不變。
+- 抽查頁 ~/Downloads/抽查.html 的「4 字抽查」「救回檢查抽查」兩頁沒匯出（喜不喜歡、瘦了 等仍是刪）；要救就匯出 抽查救回_*.ndjson 再併。
+- 原 judgments 備份：scratchpad（session 暫存）。
+
+## ✅ 善解補審已套用（2026-12-12，LH_BUILD 鹹酥雞，**沒 commit／push**）
+- Claude Duet 逐詞判定（2 字 40,462／3 字 29,934／專有名詞 44,971，Andy 從 ~/Downloads 交回）→ tools/lexicon/judgments/v10-shanjie-duet.json；音譯規則 jev_shanjie.is_trans＋judgments/v10-trans-keep.json（69 留）。
+- tools/lexicon/v10/apply_adjust.py 檔尾 ⑦ 段套用：刪 82,058（Duet 80,063＋音譯 1,995）。v1.0 264,721：main 243,256／pro 11,288／cn 4,946／name 3,384／poem 1,847。make_packs.py 重打包（v10.03a5c604af）；lex.pack verify 過。
+- README、index.html FAQ「約 35 萬詞」→「約 24 萬詞」。
+- 哎呀雙押：v0.96 291 → v1.0 251（共同 223，多的 28 個都是正常詞：來吧 代駕 怪咖 開趴 宅家 排插 賴打…）。
+- 測試：lexicon-packs／wordlist-cache／golden／slang／word-space／rhyme-journey／prefs-tabs 112 過（word-space 黑洞吸入速度那項偶發，重跑過）；lexicon:test 265 過。
+- 中間檔：~/.cache/lucky-hawaii/lexicon/v10/scores-s.ndjson、shanjie-judge.json；tools/lexicon/v10/jev_shanjie.py、jev_shanjie_judge.py、filter-s2／s3.html（備用）。~/Desktop/善解補審/ 可刪。
+- 救回（12/12 Andy）：apply_adjust.py ⑧ 段＋judgments/v10-rescue.json（從 gen1.ndjson 撈注音）——在家 太大 該打 → main 243,259；deleted-all 排除救回的詞。make_packs 已重打包。LH_BUILD 蚵仔麵線。
+- Andy 釐清標準：要刪的是「輸入法碎字」（我不 是裝 是要 的想 再不 的不——沒前後文就不成立的片段），不是動詞＋名詞。
+- **第二輪 Duet 待交回**：~/Desktop/善解補審2/（README 含新標準；4字.ndjson 38,480＝善解獨有 4 字、扣音譯規則；救回檢查.ndjson 17,850＝Andy 當初最終匯出刪的詞，只回要救的）。回來後：4字 → 併進 v10-shanjie-duet.json（⑦ 段照用）；救回 → 加進 v10-rescue.json（⑧ 段）；重跑 apply_adjust → make_packs → verify＋詞庫測試。
+- 給 Andy 的刪除抽查：~/Desktop/刪除抽查.html（Duet 判刪常用度最高 300＋隨機 200；點詞＝救回，localStorage lhRescuePick，匯出 刪除抽查-救回.json {main:[…]} → 併進 v10-rescue.json）。哈們（謝和弦迷因）已救回。
+
+## 🔍 v0.96 vs v1.0「哎呀」雙押比對（2026-12-12，只分析沒改程式）
+- 2 字雙押（ㄞ＋ㄧㄚ 寬韻）：v0.96 291 個 → v1.0 413 個；共同 223、v1.0 多 190、少 68。
+- 多出的 190 個**全部** src=s（只出自善解）：音譯人名（萊娜 黛塔 賽拉 凱莎）＋不成詞片段（孩砸 外賈 甩牙 賣捌）。
+- 主詞庫 340k 裡 src=s 有 169,308（兩字 57,766）＝冷僻感主因。待 Andy 決定怎麼收（規則篩，不用 AI 額度）。比對腳本結果：scratchpad aiya.json（暫存）。
+- 根因：jev_score.py KEEP_PCT=60「前 60% 無條件保留、不送 Jev」；pct 是全詞庫統一排名，善解兩字詞分數天生偏高 → merged 裡兩字善解獨有 122,814 有 47% 落在前 60%，**v1.0 的 57,766 個兩字善解詞全都沒審過**。combo_rules 的拆解詞規則只抓姓氏稱謂／量詞／虛字等句型（多半 ≥3 字），抓不到「孩砸」這種兩字。
+- 190 詞人工分類：音譯名 92（pct 9–59，中位 29）、片段 76（10–94，中位 45）、好詞 22（8–89，中位 20）→ 常用度擋不住音譯名，片段只能部分分開。提案：音譯字規則→專有名詞包；兩字善解獨有前 60% 補送 Jev（便宜，不耗 Claude 額度）。待 Andy 決定。
+
 ## ✅ 1.0 已 commit（2026-12-12，5c12b56，LH_BUILD 大腸包小腸）— 待 Andy 在 Terminal push
 - 版本 0.99.1 → 1.0（js/safety.js LH_APP_VERSION、index.html ?v=1.0、拿掉 beta）。
 - i 頁（index.html about-intro）加「如果好韻器有幫上忙，歡迎贊助支持我繼續開發～」→ donate.html。
