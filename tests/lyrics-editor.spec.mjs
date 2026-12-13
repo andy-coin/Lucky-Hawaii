@@ -90,7 +90,7 @@ test('編輯器：拉寬後新增段落、拖曳排序、切歌分頁、新增�
     await openLeft(page);
     await page.locator('#editorOpenBtn').click(); await still(page);
     const order = await page.evaluate(() => {
-        const ctx = document.getElementById('contextSection'), add = document.querySelector('.section-add-btn'), list = document.getElementById('lyricsSections');
+        const ctx = document.getElementById('savedPoolSection'), add = document.querySelector('.section-add-btn'), list = document.getElementById('lyricsSections');
         return ctx.nextElementSibling === add && add.nextElementSibling === list;
     });
     expect(order).toBe(true);
@@ -170,14 +170,14 @@ test('編輯器：手機觸控點歌詞自動打開浮動面板，游標在點�
     await context.close();
 });
 
-test('iPad 收起：「標籤＆情境」與收合段落的標題列完整、不被裁', async ({ browser }) => {
+test('iPad 收起：「保留」與收合段落的標題列完整、不被裁', async ({ browser }) => {
     const songs = [song('s1', '第一首', [typed('sa', 'verse', '一', { collapsed: true }), typed('sb', 'prechorus', '二')], 1)];
-    const { context, page, errors } = await bootPage(browser, { device: IPAD, storage: storage({ 'lh:songs': JSON.stringify(songs), contextSectionCollapsed: 'true' }) });
+    const { context, page, errors } = await bootPage(browser, { device: IPAD, storage: storage({ 'lh:songs': JSON.stringify(songs), savedPoolCollapsed: 'true' }) });
     await openLeft(page);
     await waitStill(page);
     const m = await page.evaluate(() => {
-        const ctx = document.getElementById('contextSection');
-        const ch = ctx.querySelector('.context-section-header').getBoundingClientRect();
+        const ctx = document.getElementById('savedPoolSection');
+        const ch = ctx.querySelector('.saved-pool-title').getBoundingClientRect();
         const secs = [...document.querySelectorAll('#lyricsSections .lyrics-section')];
         const hdr = s => s.querySelector('.lyrics-section-header').getBoundingClientRect().height;
         const btn = s => s.querySelector('.section-type').getBoundingClientRect();

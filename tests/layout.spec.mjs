@@ -1119,10 +1119,11 @@ for (const [name, device] of [['手機', DEVICES.phone], ['平板', DEVICES.tabl
             await toggleSide(page, device, 'lyrics');
             await inside('#leftPanel', page.locator('#leftPanel .section-add-btn'), '「+ 新增段落」');
             await inside('#leftPanel', page.locator('#lyricsSections .section-textarea').first(), '第一個歌詞輸入框');
+            await inside('#leftPanel', page.locator('#savedPoolSection .saved-pool-title'), '「保留」標題');
             await closeSheet(page, device);
             await toggleSide(page, device, 'ai');
             await inside('#rightPanel', page.locator('#generateBtn'), '「✨提供詞語建議」');
-            await inside('#rightPanel', page.locator('#savedPoolSection .saved-pool-title'), '「📌 保留」標題');
+            await inside('#rightPanel', page.locator('#contextSection .context-section-header'), '「標籤 ＆ 情境」標題');
         } finally { await context.close(); }
     });
 }
@@ -1503,20 +1504,21 @@ test('鍵盤：搜尋時太矮先藏標題區、字卡看得到', async ({ brows
     } finally { await context.close(); }
 });
 
-test('鍵盤：寫歌詞時情境區自動收起、回報視窗輸入框看得到', async ({ browser }) => {
+test('鍵盤：寫歌詞時保留區自動收起、回報視窗輸入框看得到', async ({ browser }) => {
     const device = DEVICES.phone;
     const { context, page } = await bootPage(browser, { device });
     try {
         await toggleSide(page, device, 'lyrics');
-        const ctxH = () => page.locator('#contextSection').evaluate(el => el.getBoundingClientRect().height);
+        const ctxH = () => page.locator('#savedPoolSection').evaluate(el => el.getBoundingClientRect().height);
+        const hit = await hitMin(page);
         const idle = await ctxH();
-        expect(idle, '沒在寫歌詞時情境區是正常高度').toBeGreaterThan(80);
+        expect(idle, '沒在寫歌詞時保留區是正常高度').toBeGreaterThan(hit + 10);
         await focusFirstLyrics(page);
-        await expect.poll(ctxH, { message: '聚焦歌詞框：情境區收到標題列高度' }).toBeLessThanOrEqual(await hitMin(page) + 0.5);
-        expect(await ctxH()).toBeGreaterThanOrEqual(await hitMin(page) - 0.5);
+        await expect.poll(ctxH, { message: '聚焦歌詞框：保留區收到標題列高度' }).toBeLessThanOrEqual(hit + 0.5);
+        expect(await ctxH()).toBeGreaterThanOrEqual(hit - 0.5);
         await page.locator('#lyricsSections .section-textarea').first().blur();
-        await expect.poll(ctxH, { message: '離開歌詞框：情境區回來' }).toBeGreaterThan(80);
-        // 手指點歌詞會打開完整編輯器（R2）：情境區收起的規則在編輯器裡一樣成立；關掉編輯器再往下
+        await expect.poll(ctxH, { message: '離開歌詞框：保留區回來' }).toBeGreaterThan(hit + 10);
+        // 手指點歌詞會打開完整編輯器（R2）：保留區收起的規則在編輯器裡一樣成立；關掉編輯器再往下
         await expect(page.locator('#lyricsEditor')).toBeVisible();
         await page.locator('#lyricsEditor .editor-close').tap();
         await closeSheet(page, device);
@@ -1631,7 +1633,7 @@ const TOUCH_STATES = [
         await page.fill('#searchInput', '樂');
         await settle(page);
     }],
-    ['歌詞開著', ['button.section-handle', 'button.section-remove', 'button.panel-add-btn', 'button.hashtag-add-btn', 'input#hashtagInput', 'button.context-refresh-btn', 'span.chip-remove', 'span.hashtag-chip', 'button.section-type', 'button#undoBtn', 'button#redoBtn', 'button#rhymeMenuBtn', 'div.context-section-header', '.lyrics-section.collapsed button.section-remove'],
+    ['歌詞開著', ['button.section-handle', 'button.section-remove', 'button.panel-add-btn', 'div.saved-pool-title', 'button.section-type', 'button#undoBtn', 'button#redoBtn', 'button#rhymeMenuBtn', '.lyrics-section.collapsed button.section-remove'],
         (page, d) => toggleSide(page, d, 'lyrics')],
     ['段落設定開著', ['button.swatch', 'input[type=color]', 'button.type-row', 'input.section-name-input', 'button.section-move-up', 'button.section-move-down', 'button.section-color-none'], async (page, d) => {
         await toggleSide(page, d, 'lyrics');
@@ -1640,7 +1642,7 @@ const TOUCH_STATES = [
         await expect(page.locator('#sectionMenu input.section-name-input')).toBeVisible();
     }],
     ['韻腳選單開著', RHYME_MENU_MUST, openRhymeMenu],
-    ['AI 開著', ['button#modelPicker', 'button.rhyme-mode-btn', 'button.filter-chip', 'button#generateBtn', 'div.ai-word-card', 'span.chip-remove', 'div.saved-pool-title', 'button.reset-pool-btn', 'button.hint-clear'], async (page, d) => {
+    ['AI 開著', ['button#modelPicker', 'button.rhyme-mode-btn', 'button.filter-chip', 'button#generateBtn', 'div.ai-word-card', 'span.chip-remove', 'button.hashtag-add-btn', 'input#hashtagInput', 'button.context-refresh-btn', 'span.hashtag-chip', 'div.context-section-header', 'button.reset-pool-btn', 'button.hint-clear'], async (page, d) => {
         await page.fill('#searchInput', 'ㄢ');
         await settle(page);
         await page.locator('.char-card .char-main').first().click();   // 選一個字：AI 面板才會出現「已選字」提示與 ✕

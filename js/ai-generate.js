@@ -407,10 +407,10 @@
             });
         }
 
-        // 讓左邊對應的區塊被看見：桌機打開左面板、手機切到歌詞分頁，捲過去並閃一下
+        // 讓對應的區塊被看見：歌詞在左邊（桌機打開左面板、手機切到歌詞分頁）；標籤、情境就在 AI 建議下方。捲過去並閃一下
         function lhAiRefJump(ref) {
             const lp = document.getElementById('leftPanel');
-            if (lp && lp.classList.contains('collapsed')) {
+            if (ref === 'lyrics' && lp && lp.classList.contains('collapsed')) {
                 if (lhIsSheetMode()) mobileTab('lyrics');
                 else toggleLeftPanel();
             }
@@ -449,8 +449,8 @@
             const st = lhAiRefState();
             if (!st) return;
             document.querySelectorAll('#aiRef .ai-ref-item:not([aria-pressed="false"])').forEach(lhFlash);
+            if ((st.tags && lhAiUseOn('tags', st)) || (st.ctx && lhAiUseOn('context', st))) lhFlash(document.getElementById('contextSection'));
             const lp = document.getElementById('leftPanel');
             if (!lp || lp.classList.contains('collapsed')) return;
-            if ((st.tags && lhAiUseOn('tags', st)) || (st.ctx && lhAiUseOn('context', st))) lhFlash(document.getElementById('contextSection'));
             if (st.lines && lhAiUseOn('lyrics', st)) lhFlash(document.getElementById('lyricsSections'));
         }

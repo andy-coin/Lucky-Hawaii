@@ -79,8 +79,8 @@
             .lyrics-section .section-body { flex: 1 1 auto; }
             .lyrics-section .section-textarea { flex: 1 1 auto; min-height: 7rem; }
             .section-type { min-width: var(--hit); text-overflow: ellipsis; }
-            /* 標籤＆情境在歌詞上面：不限高（限 40% 會把情境框裁掉），整個歌詞欄一起往下捲 */
-            .context-section { flex: 0 0 auto; max-height: none; }
+            /* 保留在歌詞上面：不限高，整個歌詞欄一起往下捲 */
+            .lyrics-main > .saved-pool-section { flex: 0 0 auto; max-height: none; }
             .lyrics-main { overflow-y: auto; overscroll-behavior: contain; }
             .lyrics-main > .lyrics-area { flex: 0 0 auto; overflow: visible; }
             .context-section-header { min-height: var(--hit); }
@@ -102,8 +102,6 @@
             .model-select { min-width: 0; max-width: 10rem; text-overflow: ellipsis; }
             .ai-exhausted { max-width: 100%; overflow-wrap: anywhere; }
             .saved-pool-title { min-height: var(--hit); }
-            .saved-pool-section { flex: 0 0 28%; }
-            .saved-pool-section.collapsed { flex: 0 0 calc(var(--hit) + 1px); }
 
             /* 顯示底部 tab 列 */
             .mobile-tab-bar { display: flex; }
@@ -665,15 +663,15 @@
             .container { overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; }
             .header, .search-section { flex-shrink: 0; }
             .results-section { flex: 0 0 auto; height: 100%; }
-            /* 歌詞 sheet：標籤＆情境排到歌詞上面之後，矮視窗裡歌詞框會被擠到看不見 → 改成整個歌詞欄一起往下捲 */
+            /* 歌詞 sheet：保留排到歌詞上面之後，矮視窗裡歌詞框會被擠到看不見 → 改成整個歌詞欄一起往下捲 */
             .lyrics-main { overflow-y: auto; overscroll-behavior: contain; }
-            .lyrics-main > .context-section { flex-shrink: 0; max-height: none; }
+            .lyrics-main > .saved-pool-section { flex-shrink: 0; max-height: none; }
             .lyrics-main > .lyrics-area { flex: 0 0 auto; overflow: visible; }
         }
 
         /* 2026-11-25 Andy（iPad 橫放截圖）：在歌詞段落打字、鍵盤開著時，上面的歌曲分頁、標籤＆情境、新增段落先收起來，空間留給歌詞（收鍵盤就回來）。
            標題列和工具列（復原、韻腳、角色）留著 */
-        html.kb-open:has(#lyricsSections :focus-within) #leftPanel :is(.lp-tabs, .context-section, .section-add-btn) { display: none; }
+        html.kb-open:has(#lyricsSections :focus-within) #leftPanel :is(.lp-tabs, .saved-pool-section, .section-add-btn) { display: none; }
 
         /* ===== 虛擬鍵盤（D-09，UI-SPEC §4）：js/layout.js 在「有文字欄位聚焦、可見高度矮 150px 以上」時加 html.kb-open，
            並把 --app-h／--vv-top／--kb-inset 寫成鍵盤上方的可見範圍。下面的規則只負責讓位，不自己量尺寸。 ===== */
@@ -704,8 +702,8 @@
             html.kb-short .results-section { min-height: 0; }
             /* 鍵盤開著：回到「結果區吃剩下的高度」，不要整頁再多出一段捲動 */
             html.kb-short .results-section { flex: 1 1 0; height: auto; }
-            /* 寫歌詞時把「情境 ＆ 標籤」收到只剩標題列，讓出高度給歌詞框 */
-            .side-panel:has(.section-textarea:focus) .context-section, .lyrics-editor:has(.section-textarea:focus) .context-section { flex-basis: var(--hit); }
+            /* 寫歌詞時把「保留」收到只剩標題列，讓出高度給歌詞框 */
+            .side-panel:has(.section-textarea:focus) .saved-pool-section, .lyrics-editor:has(.section-textarea:focus) .saved-pool-section { flex-basis: var(--hit); }
         }
 
         /* ===== 輸入框（D-08 已改）：以前觸控裝置字級至少 16px 防 iOS 自動放大；

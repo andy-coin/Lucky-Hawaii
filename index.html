@@ -553,24 +553,18 @@
                 </aside>
                 <div class="lyrics-main">
                     <div class="lyrics-tools"><div class="undo-group" role="group" aria-label="復原與重做"><button type="button" id="undoBtn" class="undo-btn" aria-label="復原上一步" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" id="redoBtn" class="undo-btn" aria-label="重做上一步" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div><button type="button" id="rhymeMenuBtn" title="韻腳地圖：把押韻的句尾上色，一眼看出誰跟誰押" class="rhyme-menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="韻腳地圖設定">韻腳 ▾</button><button type="button" id="roleMenuBtn" title="角色：替對唱、音樂劇的字標上不同顏色" class="rhyme-menu-btn role-menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="roleMenu" aria-label="角色設定（對唱、音樂劇）">角色 ▾</button><span id="songTotal" class="lyrics-total">共 0 字</span><div id="canvasTools" class="canvas-tools" role="group" aria-label="排版模式（只在完整編輯器）"><span class="canvas-zoom" role="group" aria-label="畫布縮放"><button type="button" id="canvasZoomOut" class="rhyme-menu-btn canvas-btn" aria-label="縮小畫布" title="縮小（Ctrl／⌘＋滾輪、雙指捏合）">−</button><button type="button" id="canvasZoomReset" class="rhyme-menu-btn canvas-btn" aria-label="畫布縮放回 100%" title="回到 100%">100%</button><button type="button" id="canvasZoomIn" class="rhyme-menu-btn canvas-btn" aria-label="放大畫布" title="放大（Ctrl／⌘＋滾輪、雙指捏合）">＋</button></span><button type="button" id="canvasSnapBtn" class="rhyme-menu-btn canvas-btn" aria-pressed="true" title="整齊直列（預設）">吸附</button><button type="button" id="canvasFreeBtn" class="rhyme-menu-btn canvas-btn" aria-pressed="false" title="自由畫布：拖 ⋮⋮ 或標題列空白處移動卡片，拉右下角改大小">自由</button><button type="button" id="canvasMergeBtn" class="rhyme-menu-btn canvas-btn" aria-pressed="false" title="合併：所有歌詞接成一整份，像在文件上一覽；選取文字右鍵可以指定段落">合併</button></div></div>
-                    <!-- 標籤 ＆ 情境放在歌詞上面（Andy 1-d）：先定方向，再往下寫歌詞；兩者都會送給 AI 參考。工具列（↶ ↷、韻腳、字數）留在最上面，韻腳選單往下展開才有空間 -->
-                    <div class="context-section" id="contextSection">
-                        <div class="context-section-header" onclick="if (!event.target.closest('.hashtag-chip')) toggleContextSection()">
-                            <span class="context-section-title">標籤 ＆ 情境</span>
-                            <button type="button" class="hashtag-add-btn" onclick="openHashtagPopup();event.stopPropagation()" title="新增標籤" aria-label="新增標籤">+</button>
-                            <button type="button" class="context-refresh-btn" data-tip="AI 從歌詞自動整理情境與標籤" aria-label="AI 從歌詞自動整理情境與標籤" onclick="generateContextFromLyrics();event.stopPropagation()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></button>
-                            <div class="hashtag-chips" id="hashtagChips">
-                                <span style="color:var(--text-secondary);font-size:0.83rem;">新增標籤來引導 AI</span>
-                            </div>
-                            <span class="context-chevron" id="contextChevron" aria-hidden="true">▾</span>
+                    <!-- 保留放在歌詞左上（Andy 12/14 跟標籤＆情境對調） -->
+                    <div class="saved-pool-section" id="savedPoolSection">
+                        <div class="saved-pool-title" onclick="toggleSavedPool()">
+                            保留
+                            <span class="saved-pool-count" id="savedCount" style="display:none">0</span>
+                            <button type="button" class="saved-clear-btn" id="savedClearBtn" onclick="event.stopPropagation(); lhSavedClearAll()" hidden>清除全部</button>
+                            <span class="saved-pool-chevron" id="savedPoolChevron">▾</span>
                         </div>
-                        <div class="context-body" id="contextBody">
-                            <div class="hashtag-field">
-                                <input type="text" id="hashtagInput" class="hashtag-input" enterkeyhint="done" autocomplete="off"
-                                    placeholder="例如：驚悚/戀愛/過年" data-ph-short="例如：驚悚/戀愛/過年" data-ph-full="例如：驚悚/戀愛/過年（用、或空白分隔多個）" data-tip="可用頓號、逗號或空白，一次加多個標籤" aria-label="新增標籤，可用頓號、逗號或空白一次加多個">
+                        <div class="saved-pool-body" id="savedPoolBody">
+                            <div class="word-chips" id="savedWordsContainer">
+                                <span style="color:var(--text-secondary);font-size:0.82rem;">點詞彙保留</span>
                             </div>
-                            <textarea class="context-textarea" id="contextDescription" rows="3"
-                                placeholder="一兩句話寫下這首歌的情境、風格、主題…"></textarea>
                         </div>
                     </div>
                     <button type="button" class="panel-add-btn section-add-btn" onclick="addLyricsSection()" aria-label="在這首歌新增一個段落" title="在這首歌新增一個段落"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="btn-label">新增段落</span></button>
@@ -639,17 +633,24 @@
                 </div>
                 <div class="ai-words-grid" id="aiWordsContainer"></div>
             </div>
-            <div class="saved-pool-section" id="savedPoolSection">
-                <div class="saved-pool-title" onclick="toggleSavedPool()">
-                    保留
-                    <span class="saved-pool-count" id="savedCount" style="display:none">0</span>
-                    <button type="button" class="saved-clear-btn" id="savedClearBtn" onclick="event.stopPropagation(); lhSavedClearAll()" hidden>清除全部</button>
-                    <span class="saved-pool-chevron" id="savedPoolChevron">▾</span>
-                </div>
-                <div class="saved-pool-body" id="savedPoolBody">
-                    <div class="word-chips" id="savedWordsContainer">
-                        <span style="color:var(--text-secondary);font-size:0.82rem;">點擊上方詞彙保留</span>
+            <!-- 標籤 ＆ 情境放在 AI 建議下方（Andy 12/14 跟保留對調）：兩者都會送給 AI 參考 -->
+            <div class="context-section" id="contextSection">
+                <div class="context-section-header" onclick="if (!event.target.closest('.hashtag-chip')) toggleContextSection()">
+                    <span class="context-section-title">標籤 ＆ 情境</span>
+                    <button type="button" class="hashtag-add-btn" onclick="openHashtagPopup();event.stopPropagation()" title="新增標籤" aria-label="新增標籤">+</button>
+                    <button type="button" class="context-refresh-btn" data-tip="AI 從歌詞自動整理情境與標籤" aria-label="AI 從歌詞自動整理情境與標籤" onclick="generateContextFromLyrics();event.stopPropagation()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></button>
+                    <div class="hashtag-chips" id="hashtagChips">
+                        <span style="color:var(--text-secondary);font-size:0.83rem;">新增標籤來引導 AI</span>
                     </div>
+                    <span class="context-chevron" id="contextChevron" aria-hidden="true">▾</span>
+                </div>
+                <div class="context-body" id="contextBody">
+                    <div class="hashtag-field">
+                        <input type="text" id="hashtagInput" class="hashtag-input" enterkeyhint="done" autocomplete="off"
+                            placeholder="例如：驚悚/戀愛/過年" data-ph-short="例如：驚悚/戀愛/過年" data-ph-full="例如：驚悚/戀愛/過年（用、或空白分隔多個）" data-tip="可用頓號、逗號或空白，一次加多個標籤" aria-label="新增標籤，可用頓號、逗號或空白一次加多個">
+                    </div>
+                    <textarea class="context-textarea" id="contextDescription" rows="3"
+                        placeholder="一兩句話寫下這首歌的情境、風格、主題…"></textarea>
                 </div>
             </div>
         </div>

@@ -127,13 +127,13 @@
         .ai-scroll-area::-webkit-scrollbar-track { background: transparent; }
         .ai-scroll-area::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 0.125rem; }
 
-        /* 左側上方：標籤 & 情境（Andy 1-d：放在歌詞上面）；高度跟著內容，最多佔四成，歌詞吃剩下的 */
+        /* AI 建議下方：標籤 & 情境（Andy 12/14 跟保留對調）；高度跟著內容，最多佔四成，AI 詞卡吃剩下的 */
         .context-section {
             flex: 0 1 auto;
             max-height: 42%;
             overflow: hidden;
             transition: flex-basis 0.25s ease;
-            border-bottom: 1px solid var(--border);
+            border-top: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             min-height: 0;
@@ -1925,17 +1925,17 @@
             #aiWordsContainer.report-mode .ai-word-card:hover::after { content: none; }   /* 選取模式點了不是保留，不要顯示「+」 */
         }
 
-        /* 保留池 */
+        /* 保留池：歌詞左上（Andy 12/14 跟標籤＆情境對調）；高度跟著內容，最多佔四成，歌詞吃剩下的 */
         .saved-pool-section {
-            border-top: 1px solid var(--border);
-            flex: 0 0 28%;
+            flex: 0 1 auto;
+            max-height: 42%;
+            margin-bottom: 0.375rem;
             overflow: hidden;
-            transition: flex-basis 0.25s ease;
             display: flex;
             flex-direction: column;
             min-height: 0;
         }
-        .saved-pool-section.collapsed { flex-basis: 2.125rem; }
+        .saved-pool-section.collapsed { flex: 0 0 auto; }
         .saved-pool-title {
             font-size: 0.82rem;
             font-weight: 700;
@@ -2422,10 +2422,8 @@ html.kb-open .lyrics-editor-overlay { padding: 0; }
 html.kb-open .lyrics-editor { width: 100vw; max-width: none; height: 100%; border-radius: 0; padding: var(--sp-2); gap: var(--sp-1); }
 html.kb-open .lyrics-editor-body .lyrics-tools,
 html.kb-open .lyrics-editor-body .section-add-btn,
-html.kb-open .lyrics-editor-body .context-section:not(:focus-within),
+html.kb-open .lyrics-editor-body .saved-pool-section,
 html.kb-open .lyrics-editor-body .lyrics-section:not(:focus-within) { display: none; }
-html.kb-open .lyrics-editor-body .context-section:focus-within { flex: 1 1 auto; max-height: none; min-height: 0; }
-html.kb-open .lyrics-editor-body .context-section:focus-within .context-textarea { flex: 1 1 auto; min-height: 3rem; }
 html.kb-open .lyrics-editor-body .lyrics-section:focus-within { flex: 1 1 auto !important; height: auto !important; min-height: 0; }
 html.kb-open .lyrics-editor-body .lyrics-section:focus-within .section-textarea { flex: 1 1 auto; min-height: 0; }
 html.kb-open .lyrics-editor-body .lyrics-area { flex: 1 1 auto; min-height: 0; }

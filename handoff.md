@@ -1,3 +1,12 @@
+## 🧪 待 Andy 驗收（2026-12-14，LH_BUILD 鳳梨酥，**沒 commit**）
+- 熊貓人 → 專有名詞包（v10-rescue.json main→name；name 4,450／main 213,257），已重打包＋verify。
+- 區塊對調：「標籤＆情境」搬到 AI 建議面板最下方（index.html ~637，原保留位置）；「保留」搬到歌詞工具列下方（index.html ~557），空狀態字改「點詞彙保留」。
+  CSS：panels.css .context-section 改 border-top；.saved-pool-section 改高度跟內容、最多 42%；responsive.css 手機 sheet／鍵盤收起規則改套保留；panels.css 編輯器鍵盤規則改藏保留。
+  JS：ai-generate.js lhAiRefJump（只有歌詞才開左面板）、lhAiRefPulse（情境閃框不看左面板）；tour.js 兩步互換面板（保留→lyrics、標籤情境→ai）。
+  測試更新：layout（底部面板、鍵盤保留區收起、觸控掃描清單）、tags-inline、lyrics-editor → 91 過。
+- 導覽文字編輯頁：~/Desktop/功能導覽文字.html（js/tour.js LH_TOURS 4 組 18 步＋按鈕字）。
+- Andy 改好的 ~/Downloads/功能導覽文字.json 已寫回 js/tour.js（11 處；「運腳地圖」→「韻腳地圖」），tour.spec 6 過。LH_BUILD 太陽餅。
+
 ## ✅ 港澳用語包 v10-hk（2026-12-14，LH_BUILD 花生捲冰淇淋）
 - Andy：港澳詞獨立成一包，不放中國用語、不放主詞庫。港澳用詞 4 檔 1,627 詞全進 hk（含原判專有名詞的 添好運 天星碼頭）→ judgments/v10-rescue.json 'hk'；apply_adjust.py ⑧ 認 hk；make_packs.py PACK_INFO 加 hk（cn 說明改「中國大陸的用語、譯名」）、addons 順序 pro／poem／cn／hk／name。
 - 現況 240,240：main 213,258／pro 13,578／cn 5,464／hk 1,627／name 4,449／poem 1,864。前端照 index.json 自動列，不用改程式。
