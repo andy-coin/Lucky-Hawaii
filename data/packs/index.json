@@ -6,7 +6,7 @@
       "id": "v10",
       "name": "v1.0 詞庫",
       "description": "好韻器 v1.0 主詞庫",
-      "entries": 213257,
+      "entries": 209543,
       "meta": "data/packs/v10/meta.json",
       "chunkPattern": "data/packs/v10/c{NN}.json",
       "notice": "data/packs/v10/NOTICE.txt"
@@ -94,7 +94,7 @@
       "id": "v10-name",
       "name": "專有名詞",
       "description": "人名、作品、地名",
-      "entries": 4450,
+      "entries": 4490,
       "meta": "data/packs/v10-name/meta.json",
       "chunkPattern": "data/packs/v10-name/c{NN}.json",
       "notice": "data/packs/v10-name/NOTICE.txt",
