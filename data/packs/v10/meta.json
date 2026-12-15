@@ -2,9 +2,9 @@
   "id": "v10",
   "name": "v1.0 詞庫",
   "description": "好韻器 v1.0 主詞庫",
-  "version": "v10.c120a6659b",
-  "hash": "c120a6659b415978eecdf4ff523dcc1f3e7dc228f5f75fbf47b0a096b58ddd5f",
-  "entries": 209543,
+  "version": "v10.b24e4266d4",
+  "hash": "b24e4266d47289d1a738da2ec4b975d4d2ce6f571842fbd41090e6dc373c1c7f",
+  "entries": 209548,
   "chunks": 9,
   "licence": "CC-BY-SA-4.0",
   "licence_files": [
