@@ -685,7 +685,7 @@ test('附加詞庫：列出 v1.0 的四個附加包，預設全關；勾古詩�
     } finally { await context.close(); }
 });
 
-test('英文詞彙包：開了才認英文；中英雙向互押、另一種聽法、拼音優先、同聲調排除英文', async ({ browser }) => {
+test('英文詞彙包：開了才認英文；中英雙向互押、只用主選聽法、拼音優先、同聲調排除英文', async ({ browser }) => {
     test.setTimeout(90_000);
     const { context, page, errors } = await bootPage(browser, { wordlist: 'stub' });
     try {
@@ -703,14 +703,17 @@ test('英文詞彙包：開了才認英文；中英雙向互押、另一種聽�
                 zh2en: lhWsMatch(wordlistData, lou, '漏領').some(e => e.w === 'going'),
                 tone: lhWsMatch(wordlistData, lou, '漏領', { tone: true }).some(e => /^[a-z]/.test(e.w)),
                 night: (searchRhyme('night'), searchedTerms.map(t => t.zhuyin)),
+                candy: lhWsMatch(wordlistData, _lhWsTarget(['candy']), 'candy').filter(e => /^[a-z]/.test(e.w)).map(e => e.z.split(' ').map(getZhuyinRhyme).join(' ')),
             };
         });
         expect(r.q).toEqual([['going']]);
         expect(r.an).toBeNull();                       // an 是拼音
-        expect(r.en2zh).toEqual(['漏領', '摸鷹']);       // going 的 go 也能聽成 ㄛ
+        expect(r.en2zh).toEqual(['漏領', '摸鷹']);       // ㄡ、ㄛ 同韻族
         expect(r.zh2en).toBe(true);
         expect(r.tone).toBe(false);
         expect(r.night).toEqual(['ㄞ']);
+        expect(r.candy.length).toBeGreaterThan(0);
+        expect(r.candy.every(z => /^ㄨ?ㄣ ㄧ$/.test(z))).toBe(true);   // ㄣ 族＋ㄧ，不混 ㄢ／ㄤ
         expect(realErrors(errors)).toEqual([]);
     } finally { await context.close(); }
 });

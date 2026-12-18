@@ -1,6 +1,6 @@
 // 本地伺服器＝本機或區網私有 IP（手機測試.command 讓同一個 Wi‑Fi 的 iPhone／iPad 連進來，也算本地：有齒輪、輔助線、開發者功能）
 const LH_LOCAL_HOST = (() => { try { return /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(location.hostname); } catch (e) { lhWarn('讀不到網址主機名稱', e); return false; } })();
-const LH_BUILD = '花生糖';   // 本地測試代號（台灣小吃系列）：每輪改完換一個，Andy 看標題後面的小字就知道是不是最新版（只有本地顯示）
+const LH_BUILD = '鳳梨蝦球';   // 本地測試代號（台灣小吃系列）：每輪改完換一個，Andy 看標題後面的小字就知道是不是最新版（只有本地顯示）
 // ===== 黑洞開關（Andy）：BLACK_HOLE_ONLINE＝線上版有沒有黑洞。改成 true、升版 push 就上線；本地永遠有（方便調） =====
 const BLACK_HOLE_ONLINE = true;   // 0.98.43：Andy 調好參數、寫進預設，線上開
 const LH_SP_BH = LH_LOCAL_HOST || BLACK_HOLE_ONLINE;
@@ -69,7 +69,7 @@ function lhWsQuery(input) {
 }
 
 // ==================== 英文詞彙（附加包 v10-en） ====================
-// 詞條：w 英文、z 每音節注音（沒有聲調）、s 拼字分段（go-ing）、a 另一種聽法（音節空白分開、同音節 / 分開，第一個是主選）
+// 詞條：w 英文、z 每音節注音（沒有聲調，只用主選聽法：另一種聽法會讓 ㄢ／ㄣ／ㄤ 互押，1.1 Andy 實測不要）、s 拼字分段（go-ing）
 function lhIsEn(w) { return /^[a-z]/i.test(w || ''); }
 // 能當拼音查的（an、ban、long…）一律照拼音，現有的拼音搜尋不變
 function _lhCanPinyin(p) {
@@ -82,19 +82,12 @@ function lhEnReading(p) {
     return wordPhoneticMap.get(p.toLowerCase().replace(/’/g, "'")) || null;
 }
 function lhEnEntry(w) { return Array.isArray(wordlistData) ? wordlistData.find(e => e.w === w) : null; }
-// 每個音節可以押的韻：[[主選, 另一種…], …]；沒有另一種聽法回 null
-function _lhEnAlt(e) { return e && e.a ? (e._a || (e._a = e.a.split(' ').map(s => s.split('/')))) : null; }
-// 押韻判斷（詞卡比對、詞卡上色共用）：目標或詞條任一種聽法押得上就算
-function _lhWsRhymeHit(rh, t, alt, strict) {
-    return (t.rhymes || [t.rhyme]).some(r => lhRhymeMatch(rh, r, strict) || (!!alt && alt.some(a => lhRhymeMatch(a, r, strict))));
-}
 
 // 每個字的目標讀音：整個詞在詞庫裡就用詞庫的讀音（破音字才準），否則逐字取主要讀音。* 回 null；查不到的字回 { miss: true }
 function _lhWsTarget(cs) {
     const ez = cs.length === 1 && lhEnReading(cs[0]);
     if (ez) {   // 英文字：每個音節一個目標，tone 0＝不比聲調
-        const alt = _lhEnAlt(lhEnEntry(cs[0]));
-        return ez.split(' ').map((zy, i) => ({ zy, rhyme: getZhuyinRhyme(zy), rhymes: alt && alt[i] ? alt[i] : [getZhuyinRhyme(zy)], tone: 0 }));
+        return ez.split(' ').map(zy => ({ zy, rhyme: getZhuyinRhyme(zy), tone: 0 }));
     }
     const z = cs.includes('*') ? null : ((typeof lhCwReading === 'function' && lhCwReading(cs.join(''))) || wordPhoneticMap.get(cs.join('')));
     const syl = z && z.split(' ').length === cs.length ? z.split(' ') : null;
@@ -117,14 +110,13 @@ function _lhWsTarget(cs) {
 // tone＝每個字也要同聲調；strict＝排除借韻（押韻時韻母要完全相同）。* 的位置不比對
 function lhWsMatch(entries, target, word, { mode = 'rhyme', tone, strict, hidden } = {}) {
     const n = target.length, out = [];
+    const rhymeOk = (zy, t) => lhRhymeMatch(getZhuyinRhyme(zy), t.rhyme, strict);
     const initOk = (zy, t) => _effInitial(zy) === _effInitial(t.zy);
     for (const e of entries) {
         if (e.w === word || (hidden && hidden.has(e.w))) continue;
         const syl = e.z.split(' ');
         if (syl.length !== n) continue;   // 比音節數（英文字的字母數≠音節數）
         if (tone && lhIsEn(e.w)) continue;   // 英文沒有聲調
-        const alt = _lhEnAlt(e);
-        const rhymeOk = (zy, t, i) => _lhWsRhymeHit(getZhuyinRhyme(zy), t, alt && alt[i], strict);
         let ok = true, same = false;
         for (let i = 0; i < n && ok; i++) {
             const t = target[i];
@@ -132,8 +124,8 @@ function lhWsMatch(entries, target, word, { mode = 'rhyme', tone, strict, hidden
             const zy = stripTone(syl[i]);
             if (tone && t.tone && getZhuyinTone(syl[i]) !== t.tone) ok = false;
             else if (mode === 'initial') ok = initOk(zy, t);
-            else if (mode === 'same') { if (zy === t.zy) same = true; else ok = rhymeOk(zy, t, i) || initOk(zy, t); }
-            else ok = rhymeOk(zy, t, i);
+            else if (mode === 'same') { if (zy === t.zy) same = true; else ok = rhymeOk(zy, t) || initOk(zy, t); }
+            else ok = rhymeOk(zy, t);
         }
         if (ok && (mode !== 'same' || same)) out.push(e);
     }
@@ -163,14 +155,15 @@ function _lhWsEl(tag, cls, text) {
 
 function _lhWsPhon(e) {
     const syl = e.z.split(' ');
-    return lastSearchType === 'pinyin' && !lhIsEn(e.w) ? syl.map(s => zhuyinToPinyin(stripTone(s)) + (['', '', 'ˊ', 'ˇ', 'ˋ', '˙'][getZhuyinTone(s)] || '')).join(' ') : syl.join(' ');
+    if (lhIsEn(e.w)) return '';   // 英文不顯示讀音
+    return lastSearchType === 'pinyin' ? syl.map(s => zhuyinToPinyin(stripTone(s)) + (['', '', 'ˊ', 'ˇ', 'ˋ', '˙'][getZhuyinTone(s)] || '')).join(' ') : syl.join(' ');
 }
 
 // 詞卡的注音／拼音：押到的部分像字卡一樣上色（第 i 個字用第 i 種標記色）。
 // 同母音＝標韻母；同子音＝標聲母；同讀音＝讀音一樣的字整個標，其他字標押到的那一半。勾掉「標記搜尋」就不上色
 function _lhWsPhonEl(e) {
     const box = _lhWsEl('div', 'char-pinyin'), hl = document.getElementById('highlightSearch');
-    const on = !hl || hl.checked, pin = lastSearchType === 'pinyin' && !lhIsEn(e.w), alt = _lhEnAlt(e);
+    const on = !hl || hl.checked, pin = lastSearchType === 'pinyin';
     e.z.split(' ').forEach((syl, i) => {
         if (i) box.append('  ');
         const T = (_lhWs.tOf && _lhWs.tOf.get(e)) || _lhWs.target, zy = stripTone(syl), t = T && T[i];
@@ -183,7 +176,7 @@ function _lhWsPhonEl(e) {
         if (on && t && !t.miss) {
             if (_lhWs.mode === 'same' && zy === t.zy) part = 'all';
             else if (_lhWs.mode === 'initial') part = 'init';
-            else if (_lhWsRhymeHit(getZhuyinRhyme(zy), t, alt && alt[i], _lhWs.strict)) part = 'rhyme';
+            else if (lhRhymeMatch(getZhuyinRhyme(zy), t.rhyme, _lhWs.strict)) part = 'rhyme';
             else part = 'init';
             if (part === 'init' && !init) part = 'all';     // 沒有聲母的字（ㄢ、ㄧ…）：整個標
             if (part === 'rhyme' && !rest) part = 'all';    // 只有聲母的字（ㄓ、ㄙ…）
@@ -301,8 +294,9 @@ function _lhWsMore(grid) {
         const card = _lhWsEl('div', 'char-card ws-card' + (e.custom ? ' ws-custom' : '') + (savedWords.includes(e.w) ? ' kept' : ''));
         card.dataset.char = e.w;
         card.title = '點一下保留（再點一下取消）；按住拖到歌詞';
-        card.append(_lhWsEl('div', 'char-main', lhIsEn(e.w) ? e.w : [...e.w].join(' ')),   // 字跟字之間一個半形空格，對齊比較寬的注音
-             _lhWsPhonEl(e));
+        // 字跟字之間一個半形空格，對齊比較寬的注音；英文詞卡不顯示讀音（1.1 Andy）
+        if (lhIsEn(e.w)) card.append(_lhWsEl('div', 'char-main', e.w));
+        else card.append(_lhWsEl('div', 'char-main', [...e.w].join(' ')), _lhWsPhonEl(e));
         frag.append(card);
     }
     _lhWs.shown = end;
