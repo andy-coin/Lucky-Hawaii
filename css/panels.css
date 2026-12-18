@@ -3207,6 +3207,9 @@ body.lp-wide:not(.editor-open) .lp-tabs { display: flex; flex: 0 0 auto; padding
 @media (pointer: coarse) { .cw-btn, .cw-input, .cw-select, .cw-z { min-height: var(--hit); } }
 /* 詞卡上的自訂詞：右上角一個小小的「自訂」 */
 .ws-card.ws-custom { position: relative; }
+/* 英文詞卡（1.11）：沒有讀音那一行，字垂直置中；底色混入第二強調色，跟中文詞卡區分（已保留時照保留的底色） */
+.ws-card.ws-en { display: flex; align-items: center; justify-content: center; }
+.ws-card.ws-en:not(.kept) { background: color-mix(in srgb, var(--char-card-bg, color-mix(in srgb, var(--card-bg) 88%, var(--text-primary) 12%)) 82%, var(--accent-2)); }
 .ws-card.ws-custom::after { content: '自訂'; position: absolute; top: 0.125rem; right: 0.25rem; font-size: 0.75rem; line-height: 1; color: var(--highlight-border); opacity: 0.8; }
 
 /* ===== 0.98.06：星雲打開慢一點（面板收走 1.2 秒，這段時間背景先畫字的小圖）；字數篩選、平行宇宙翻頁 ===== */
