@@ -13,7 +13,8 @@ ROOT = HERE.parents[2]
 PACKS = ROOT / 'data/packs'
 PID, NAME, DESC = 'v10-en', '英文詞彙', '高中 7000 單字與常用口語'
 CONS = set('ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ')
-FIX = {'complete': 'ㄎㄤ ㄌㄧ', 'wednesday': 'ㄨㄣ ㄉㄟ'}
+FIX = {'complete': 'ㄎㄤ ㄌㄧ', 'wednesday': 'ㄨㄣ ㄉㄟ',
+       'fantastic': 'ㄈㄣ ㄊㄝ ㄊㄧ', 'champion': 'ㄔㄨㄣ ㄆㄧㄣ', 'hamburger': 'ㄏㄣ ㄅㄦ ㄍㄦ'}
 
 zp = sorted(json.loads(l)['p'] for f in sorted((PACKS / 'v10').glob('c*.json')) for l in open(f, encoding='utf-8'))
 def p_of(pct): return zp[min(len(zp) - 1, int(max(0.02, 1 - pct / 100) * len(zp)))]

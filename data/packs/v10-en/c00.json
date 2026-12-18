@@ -1258,7 +1258,7 @@
 {"w":"chamber","z":"ㄔㄟ ㄅㄜ","p":75,"s":"cham-ber"}
 {"w":"champ","z":"ㄔㄢ","p":708,"s":"champ"}
 {"w":"champagne","z":"ㄕㄣ ㄆㄟ","p":4,"s":"cham-pagne"}
-{"w":"champion","z":"ㄔㄣ ㄆㄧ ㄣ","p":203,"s":"cham-pi-on"}
+{"w":"champion","z":"ㄔㄨㄣ ㄆㄧㄣ","p":203,"s":"cham-pi-on"}
 {"w":"championship","z":"ㄔㄣ ㄆㄧ ㄣ ㄒㄧ","p":75,"s":"cham-pi-on-ship"}
 {"w":"chance","z":"ㄔㄢ","p":7824,"s":"chance"}
 {"w":"change","z":"ㄔㄟ","p":7824,"s":"change"}
@@ -2991,7 +2991,7 @@
 {"w":"famously","z":"ㄈㄟ ㄇㄜ ㄌㄧ","p":1,"s":"fa-mous-ly"}
 {"w":"fan","z":"ㄈㄢ","p":7824,"s":"fan"}
 {"w":"fancy","z":"ㄈㄣ ㄒㄧ","p":118,"s":"fan-cy"}
-{"w":"fantastic","z":"ㄈㄣ ㄊㄟ ㄊㄧ","p":118,"s":"fan-tas-tic"}
+{"w":"fantastic","z":"ㄈㄣ ㄊㄝ ㄊㄧ","p":118,"s":"fan-tas-tic"}
 {"w":"fantasy","z":"ㄈㄣ ㄊㄜ ㄒㄧ","p":75,"s":"fan-ta-sy"}
 {"w":"far","z":"ㄈㄚ","p":7824,"s":"far"}
 {"w":"fare","z":"ㄈㄝ","p":47,"s":"fare"}
@@ -3626,7 +3626,7 @@
 {"w":"halo","z":"ㄏㄟ ㄌㄡ","p":372,"s":"ha-lo"}
 {"w":"halt","z":"ㄏㄛ","p":19,"s":"halt"}
 {"w":"ham","z":"ㄏㄢ","p":1340,"s":"ham"}
-{"w":"hamburger","z":"ㄏㄣ ㄅㄜ ㄍㄜ","p":7824,"s":"ham-bur-ger"}
+{"w":"hamburger","z":"ㄏㄣ ㄅㄦ ㄍㄦ","p":7824,"s":"ham-bur-ger"}
 {"w":"hamlet","z":"ㄏㄣ ㄌㄜ","p":4,"s":"ham-let"}
 {"w":"hammer","z":"ㄏㄣ ㄇㄜ","p":75,"s":"ham-mer"}
 {"w":"hamper","z":"ㄏㄣ ㄆㄜ","p":1,"s":"ham-per"}

@@ -714,6 +714,13 @@ test('英文詞彙包：開了才認英文；中英雙向互押、只用主選�
         expect(r.night).toEqual(['ㄞ']);
         expect(r.candy.length).toBeGreaterThan(0);
         expect(r.candy.every(z => /^ㄨ?ㄣ ㄧ$/.test(z))).toBe(true);   // ㄣ 族＋ㄧ，不混 ㄢ／ㄤ
+        // 英文詞卡只顯示字，不顯示注音／拼音
+        await page.keyboard.press('Escape');
+        await page.fill('#searchInput', 'candy');
+        await page.press('#searchInput', 'Enter');
+        const en = page.locator('#resultsContainer .ws-card').filter({ hasText: /^[a-z]+$/ }).first();
+        await expect(en).toBeVisible();
+        await expect(en.locator('.char-pinyin')).toHaveCount(0);
         expect(realErrors(errors)).toEqual([]);
     } finally { await context.close(); }
 });
