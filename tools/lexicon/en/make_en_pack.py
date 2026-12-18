@@ -4,7 +4,7 @@
   z＝每音節注音（空白分開）。聲母欄是 ㄧ、ㄨ、ㄤ… 這種滑音或母音開頭的，當作沒有子音，只留韻。英文沒有聲調，不加調號。
   p＝常用度換成主詞庫的尺度：英文前 x% → 主詞庫常用度第 (1−x%) 分位，兩邊混排才公平。
   s＝拼字分段（go-ing），AI 參考列用。另一種聽法不收：拿來比對會讓 ㄢ／ㄣ／ㄤ 互押（1.1 Andy 實測）。
-FIX＝Andy 實測改的讀音（整串 z，蓋過字表）；-day 結尾一律ㄟ、com-／con- 一律ㄤ、兩音節首音節 -an／-am 一律ㄣ。
+FIX＝Andy 實測改的讀音（整串 z，蓋過字表）；-day 結尾一律ㄟ、com-／con- 一律ㄤ、首音節 -an／-am 一律ㄣ。
 最後把 v10-en 加進 data/packs/index.json 的附加包（make_packs.py 重跑時會保留）。"""
 import hashlib, json
 from pathlib import Path
@@ -24,7 +24,7 @@ for w, pct, _lv, n, spell, ini, fin, alt in json.loads((HERE / 'en-7000.json').r
     if spell.endswith('day'): F[-1] = 'ㄟ'   # 星期幾的 -day 字表標成ㄧ（Wednesday 那類），一律ㄟ
     S = spell.split('-')
     if n > 1 and S[0] in ('com', 'con') and F[0] == 'ㄣ': F[0] = 'ㄤ'          # 輕讀的 com-／con- 也聽成ㄤ（complete，1.1 Andy）
-    if n == 2 and S[0][-2:] in ('an', 'am') and F[0] == 'ㄢ': F[0] = 'ㄣ'      # 兩音節首音節 -an／-am 聽成ㄣ（candy，1.1 Andy）
+    if n > 1 and S[0][-2:] in ('an', 'am') and F[0] == 'ㄢ': F[0] = 'ㄣ'       # 首音節 -an／-am 聽成ㄣ（candy、fantastic，1.1 Andy）
     assert len(I) == len(F) == n, w
     d = {'w': w, 'z': FIX.get(w) or ' '.join((i if i in CONS else '') + f for i, f in zip(I, F)), 'p': p_of(pct), 's': spell}
     rows.append(d)

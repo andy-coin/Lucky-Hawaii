@@ -283,14 +283,14 @@
 {"w":"amaze","z":"ㄜ ㄇㄟ","p":47,"s":"a-maze"}
 {"w":"amazement","z":"ㄜ ㄇㄟ ㄇㄣ","p":47,"s":"a-ma-zement"}
 {"w":"amazingly","z":"ㄜ ㄇㄟ ㄗㄧㄥ ㄌㄧ","p":4,"s":"a-ma-zing-ly"}
-{"w":"ambassador","z":"ㄢ ㄅㄟ ㄙㄜ ㄉㄜ","p":118,"s":"am-bas-sa-dor"}
+{"w":"ambassador","z":"ㄣ ㄅㄟ ㄙㄜ ㄉㄜ","p":118,"s":"am-bas-sa-dor"}
 {"w":"amber","z":"ㄣ ㄅㄜ","p":708,"s":"am-ber"}
-{"w":"ambient","z":"ㄢ ㄅㄧ ㄣ","p":3,"s":"am-bi-ent"}
-{"w":"ambiguity","z":"ㄢ ㄅㄧ ㄍㄧㄡ ㄧ ㄊㄧ","p":1,"s":"am-bi-gu-i-ty"}
-{"w":"ambiguous","z":"ㄢ ㄅㄧ ㄍㄧㄡ ㄜ","p":13,"s":"am-bi-gu-ous"}
-{"w":"ambition","z":"ㄢ ㄅㄧ ㄕㄣ","p":47,"s":"am-bi-tion"}
-{"w":"ambitious","z":"ㄢ ㄅㄧ ㄕㄜ","p":19,"s":"am-bi-tious"}
-{"w":"ambulance","z":"ㄢ ㄅㄜ ㄌㄣ","p":75,"s":"am-bu-lance"}
+{"w":"ambient","z":"ㄣ ㄅㄧ ㄣ","p":3,"s":"am-bi-ent"}
+{"w":"ambiguity","z":"ㄣ ㄅㄧ ㄍㄧㄡ ㄧ ㄊㄧ","p":1,"s":"am-bi-gu-i-ty"}
+{"w":"ambiguous","z":"ㄣ ㄅㄧ ㄍㄧㄡ ㄜ","p":13,"s":"am-bi-gu-ous"}
+{"w":"ambition","z":"ㄣ ㄅㄧ ㄕㄣ","p":47,"s":"am-bi-tion"}
+{"w":"ambitious","z":"ㄣ ㄅㄧ ㄕㄜ","p":19,"s":"am-bi-tious"}
+{"w":"ambulance","z":"ㄣ ㄅㄜ ㄌㄣ","p":75,"s":"am-bu-lance"}
 {"w":"ambush","z":"ㄣ ㄅㄨ","p":2,"s":"am-bush"}
 {"w":"amend","z":"ㄜ ㄇㄣ","p":4,"s":"a-mend"}
 {"w":"amendment","z":"ㄜ ㄇㄣ ㄇㄣ","p":118,"s":"a-mend-ment"}
@@ -298,14 +298,14 @@
 {"w":"amidst","z":"ㄜ ㄇㄧ","p":1,"s":"a-midst"}
 {"w":"amino","z":"ㄜ ㄇㄧ ㄋㄡ","p":6,"s":"a-mi-no"}
 {"w":"ammo","z":"ㄣ ㄇㄡ","p":1,"s":"am-mo"}
-{"w":"ammunition","z":"ㄢ ㄇㄜ ㄋㄧ ㄕㄣ","p":13,"s":"am-mu-ni-tion"}
-{"w":"amnesty","z":"ㄢ ㄋㄜ ㄊㄧ","p":4,"s":"am-ne-sty"}
+{"w":"ammunition","z":"ㄣ ㄇㄜ ㄋㄧ ㄕㄣ","p":13,"s":"am-mu-ni-tion"}
+{"w":"amnesty","z":"ㄣ ㄋㄜ ㄊㄧ","p":4,"s":"am-ne-sty"}
 {"w":"among","z":"ㄜ ㄇㄤ","p":2666,"s":"a-mong"}
 {"w":"amount","z":"ㄜ ㄇㄠ","p":1340,"s":"a-mount"}
 {"w":"amp","z":"ㄢ","p":8,"s":"amp"}
 {"w":"ample","z":"ㄣ ㄆㄛ","p":6,"s":"am-ple"}
-{"w":"amplifier","z":"ㄢ ㄆㄧ ㄈㄞ ㄜ","p":1,"s":"am-pli-fi-er"}
-{"w":"amplify","z":"ㄢ ㄆㄧ ㄈㄞ","p":1,"s":"am-pli-fy"}
+{"w":"amplifier","z":"ㄣ ㄆㄧ ㄈㄞ ㄜ","p":1,"s":"am-pli-fi-er"}
+{"w":"amplify","z":"ㄣ ㄆㄧ ㄈㄞ","p":1,"s":"am-pli-fy"}
 {"w":"amuse","z":"ㄜ ㄇㄨ","p":13,"s":"a-muse"}
 {"w":"amusement","z":"ㄜ ㄇㄧㄡ ㄇㄣ","p":13,"s":"a-mu-sement"}
 {"w":"analog","z":"ㄟ ㄋㄜ ㄌㄛ","p":6,"s":"a-na-log"}
@@ -316,9 +316,9 @@
 {"w":"analyze","z":"ㄟ ㄋㄜ ㄌㄞ","p":19,"s":"a-na-lyze"}
 {"w":"anarchy","z":"ㄟ ㄋㄜ ㄎㄧ","p":2,"s":"a-nar-chy"}
 {"w":"anatomy","z":"ㄜ ㄋㄟ ㄊㄛ ㄇㄧ","p":19,"s":"a-na-to-my"}
-{"w":"ancestor","z":"ㄢ ㄙㄝ ㄊㄜ","p":13,"s":"an-ces-tor"}
-{"w":"ancestral","z":"ㄢ ㄙㄝ ㄔㄛ","p":1,"s":"an-ces-tral"}
-{"w":"ancestry","z":"ㄢ ㄙㄝ ㄑㄧ","p":1,"s":"an-ces-try"}
+{"w":"ancestor","z":"ㄣ ㄙㄝ ㄊㄜ","p":13,"s":"an-ces-tor"}
+{"w":"ancestral","z":"ㄣ ㄙㄝ ㄔㄛ","p":1,"s":"an-ces-tral"}
+{"w":"ancestry","z":"ㄣ ㄙㄝ ㄑㄧ","p":1,"s":"an-ces-try"}
 {"w":"anchor","z":"ㄤ ㄎㄜ","p":6,"s":"an-chor"}
 {"w":"anchorage","z":"ㄤ ㄎㄜ ㄖㄜ","p":1,"s":"an-chor-age"}
 {"w":"ancient","z":"ㄟ ㄔㄣ","p":708,"s":"an-cient"}
@@ -333,34 +333,34 @@
 {"w":"anime","z":"ㄟ ㄋㄧ ㄇㄟ","p":708,"s":"a-ni-me"}
 {"w":"ankle","z":"ㄤ ㄎㄛ","p":203,"s":"an-kle"}
 {"w":"annex","z":"ㄣ ㄋㄝ","p":1,"s":"an-nex"}
-{"w":"annexation","z":"ㄢ ㄋㄝ ㄙㄟ ㄕㄣ","p":1,"s":"an-nex-a-tion"}
-{"w":"anniversary","z":"ㄢ ㄋㄧ ㄈㄜ ㄙㄜ ㄖㄧ","p":75,"s":"an-ni-ver-sa-ry"}
+{"w":"annexation","z":"ㄣ ㄋㄝ ㄙㄟ ㄕㄣ","p":1,"s":"an-nex-a-tion"}
+{"w":"anniversary","z":"ㄣ ㄋㄧ ㄈㄜ ㄙㄜ ㄖㄧ","p":75,"s":"an-ni-ver-sa-ry"}
 {"w":"announce","z":"ㄣ ㄋㄠ","p":118,"s":"an-nounce"}
-{"w":"announcement","z":"ㄢ ㄋㄠ ㄇㄣ","p":118,"s":"an-nounce-ment"}
-{"w":"announcer","z":"ㄢ ㄋㄠ ㄙㄜ","p":3,"s":"an-nounc-er"}
+{"w":"announcement","z":"ㄣ ㄋㄠ ㄇㄣ","p":118,"s":"an-nounce-ment"}
+{"w":"announcer","z":"ㄣ ㄋㄠ ㄙㄜ","p":3,"s":"an-nounc-er"}
 {"w":"annoy","z":"ㄣ ㄋㄛ","p":13,"s":"an-noy"}
-{"w":"annoyance","z":"ㄢ ㄋㄛ ㄣ","p":1,"s":"an-noy-ance"}
-{"w":"annual","z":"ㄢ ㄋㄧㄡ ㄛ","p":118,"s":"an-nu-al"}
-{"w":"annually","z":"ㄢ ㄋㄧㄡ ㄜ ㄌㄧ","p":75,"s":"an-nu-al-ly"}
+{"w":"annoyance","z":"ㄣ ㄋㄛ ㄣ","p":1,"s":"an-noy-ance"}
+{"w":"annual","z":"ㄣ ㄋㄧㄡ ㄛ","p":118,"s":"an-nu-al"}
+{"w":"annually","z":"ㄣ ㄋㄧㄡ ㄜ ㄌㄧ","p":75,"s":"an-nu-al-ly"}
 {"w":"anomaly","z":"ㄜ ㄋㄚ ㄇㄜ ㄌㄧ","p":1,"s":"a-no-ma-ly"}
 {"w":"anonymous","z":"ㄜ ㄋㄚ ㄋㄧ ㄇㄜ","p":19,"s":"a-no-ny-mous"}
 {"w":"anonymously","z":"ㄜ ㄋㄚ ㄋㄧ ㄇㄜ ㄌㄧ","p":1,"s":"a-no-ny-mou-sly"}
 {"w":"another","z":"ㄜ ㄋㄚ ㄉㄜ","p":7824,"s":"a-noth-er"}
 {"w":"answer","z":"ㄣ ㄙㄜ","p":2666,"s":"an-swer"}
 {"w":"ant","z":"ㄢ","p":1340,"s":"ant"}
-{"w":"antarctica","z":"ㄢ ㄊㄚ ㄊㄧ ㄎㄚ","p":47,"s":"an-tarc-ti-ca"}
-{"w":"antenna","z":"ㄢ ㄊㄣ ㄋㄚ","p":6,"s":"an-ten-na"}
-{"w":"anterior","z":"ㄢ ㄊㄧ ㄖㄧ ㄜ","p":2,"s":"an-te-ri-or"}
+{"w":"antarctica","z":"ㄣ ㄊㄚ ㄊㄧ ㄎㄚ","p":47,"s":"an-tarc-ti-ca"}
+{"w":"antenna","z":"ㄣ ㄊㄣ ㄋㄚ","p":6,"s":"an-ten-na"}
+{"w":"anterior","z":"ㄣ ㄊㄧ ㄖㄧ ㄜ","p":2,"s":"an-te-ri-or"}
 {"w":"anthem","z":"ㄣ ㄙㄣ","p":4,"s":"an-them"}
-{"w":"anthology","z":"ㄢ ㄙㄚ ㄌㄛ ㄐㄧ","p":1,"s":"an-tho-lo-gy"}
-{"w":"anthropology","z":"ㄢ ㄙㄛ ㄆㄚ ㄌㄛ ㄐㄧ","p":4,"s":"an-thro-po-lo-gy"}
-{"w":"antibiotic","z":"ㄢ ㄊㄧ ㄅㄞ ㄚ ㄊㄧ","p":1,"s":"an-ti-bi-o-tic"}
-{"w":"antibody","z":"ㄢ ㄊㄧ ㄅㄚ ㄉㄧ","p":1,"s":"an-ti-bo-dy"}
-{"w":"anticipate","z":"ㄢ ㄊㄧ ㄒㄧ ㄆㄟ","p":6,"s":"an-ti-ci-pate"}
-{"w":"anticipation","z":"ㄢ ㄊㄧ ㄒㄧ ㄆㄟ ㄕㄣ","p":3,"s":"an-ti-ci-pa-tion"}
+{"w":"anthology","z":"ㄣ ㄙㄚ ㄌㄛ ㄐㄧ","p":1,"s":"an-tho-lo-gy"}
+{"w":"anthropology","z":"ㄣ ㄙㄛ ㄆㄚ ㄌㄛ ㄐㄧ","p":4,"s":"an-thro-po-lo-gy"}
+{"w":"antibiotic","z":"ㄣ ㄊㄧ ㄅㄞ ㄚ ㄊㄧ","p":1,"s":"an-ti-bi-o-tic"}
+{"w":"antibody","z":"ㄣ ㄊㄧ ㄅㄚ ㄉㄧ","p":1,"s":"an-ti-bo-dy"}
+{"w":"anticipate","z":"ㄣ ㄊㄧ ㄒㄧ ㄆㄟ","p":6,"s":"an-ti-ci-pate"}
+{"w":"anticipation","z":"ㄣ ㄊㄧ ㄒㄧ ㄆㄟ ㄕㄣ","p":3,"s":"an-ti-ci-pa-tion"}
 {"w":"antique","z":"ㄣ ㄊㄧ","p":8,"s":"an-tique"}
-{"w":"antiquity","z":"ㄢ ㄊㄧ ㄎㄜ ㄊㄧ","p":1,"s":"an-tiq-ui-ty"}
-{"w":"antonym","z":"ㄢ ㄊㄛ ㄋㄧㄣ","p":1,"s":"an-to-nym"}
+{"w":"antiquity","z":"ㄣ ㄊㄧ ㄎㄜ ㄊㄧ","p":1,"s":"an-tiq-ui-ty"}
+{"w":"antonym","z":"ㄣ ㄊㄛ ㄋㄧㄣ","p":1,"s":"an-to-nym"}
 {"w":"anxiety","z":"ㄤ ㄗㄞ ㄜ ㄊㄧ","p":75,"s":"an-xi-e-ty"}
 {"w":"anxious","z":"ㄤ ㄕㄜ","p":75,"s":"anx-ious"}
 {"w":"any","z":"ㄝ ㄋㄧ","p":7824,"s":"a-ny"}
@@ -1122,15 +1122,15 @@
 {"w":"canada","z":"ㄎㄟ ㄋㄜ ㄉㄚ","p":372,"s":"ca-na-da"}
 {"w":"canal","z":"ㄎㄜ ㄋㄡ","p":19,"s":"ca-nal"}
 {"w":"cancel","z":"ㄎㄣ ㄙㄛ","p":203,"s":"can-cel"}
-{"w":"cancellation","z":"ㄎㄢ ㄙㄜ ㄌㄟ ㄕㄣ","p":6,"s":"can-cel-la-tion"}
+{"w":"cancellation","z":"ㄎㄣ ㄙㄜ ㄌㄟ ㄕㄣ","p":6,"s":"can-cel-la-tion"}
 {"w":"cancer","z":"ㄎㄣ ㄙㄜ","p":708,"s":"can-cer"}
 {"w":"candid","z":"ㄎㄣ ㄉㄧ","p":1,"s":"can-did"}
-{"w":"candidacy","z":"ㄎㄢ ㄉㄧ ㄉㄜ ㄒㄧ","p":1,"s":"can-di-da-cy"}
-{"w":"candidate","z":"ㄎㄢ ㄉㄧ ㄉㄟ","p":118,"s":"can-di-date"}
+{"w":"candidacy","z":"ㄎㄣ ㄉㄧ ㄉㄜ ㄒㄧ","p":1,"s":"can-di-da-cy"}
+{"w":"candidate","z":"ㄎㄣ ㄉㄧ ㄉㄟ","p":118,"s":"can-di-date"}
 {"w":"candle","z":"ㄎㄣ ㄉㄛ","p":203,"s":"can-dle"}
 {"w":"candy","z":"ㄎㄣ ㄉㄧ","p":7824,"s":"can-dy"}
 {"w":"cane","z":"ㄎㄟ","p":13,"s":"cane"}
-{"w":"cannabis","z":"ㄎㄢ ㄋㄜ ㄅㄧ","p":29,"s":"can-na-bis"}
+{"w":"cannabis","z":"ㄎㄣ ㄋㄜ ㄅㄧ","p":29,"s":"can-na-bis"}
 {"w":"cannon","z":"ㄎㄣ ㄋㄣ","p":708,"s":"can-non"}
 {"w":"canoe","z":"ㄎㄜ ㄋㄨ","p":13,"s":"ca-noe"}
 {"w":"canon","z":"ㄎㄟ ㄋㄣ","p":29,"s":"can-on"}
@@ -1258,8 +1258,8 @@
 {"w":"chamber","z":"ㄔㄟ ㄅㄜ","p":75,"s":"cham-ber"}
 {"w":"champ","z":"ㄔㄢ","p":708,"s":"champ"}
 {"w":"champagne","z":"ㄕㄣ ㄆㄟ","p":4,"s":"cham-pagne"}
-{"w":"champion","z":"ㄔㄢ ㄆㄧ ㄣ","p":203,"s":"cham-pi-on"}
-{"w":"championship","z":"ㄔㄢ ㄆㄧ ㄣ ㄒㄧ","p":75,"s":"cham-pi-on-ship"}
+{"w":"champion","z":"ㄔㄣ ㄆㄧ ㄣ","p":203,"s":"cham-pi-on"}
+{"w":"championship","z":"ㄔㄣ ㄆㄧ ㄣ ㄒㄧ","p":75,"s":"cham-pi-on-ship"}
 {"w":"chance","z":"ㄔㄢ","p":7824,"s":"chance"}
 {"w":"change","z":"ㄔㄟ","p":7824,"s":"change"}
 {"w":"changer","z":"ㄔㄟ ㄓㄜ","p":1,"s":"chang-er"}
@@ -2991,8 +2991,8 @@
 {"w":"famously","z":"ㄈㄟ ㄇㄜ ㄌㄧ","p":1,"s":"fa-mous-ly"}
 {"w":"fan","z":"ㄈㄢ","p":7824,"s":"fan"}
 {"w":"fancy","z":"ㄈㄣ ㄒㄧ","p":118,"s":"fan-cy"}
-{"w":"fantastic","z":"ㄈㄢ ㄊㄟ ㄊㄧ","p":118,"s":"fan-tas-tic"}
-{"w":"fantasy","z":"ㄈㄢ ㄊㄜ ㄒㄧ","p":75,"s":"fan-ta-sy"}
+{"w":"fantastic","z":"ㄈㄣ ㄊㄟ ㄊㄧ","p":118,"s":"fan-tas-tic"}
+{"w":"fantasy","z":"ㄈㄣ ㄊㄜ ㄒㄧ","p":75,"s":"fan-ta-sy"}
 {"w":"far","z":"ㄈㄚ","p":7824,"s":"far"}
 {"w":"fare","z":"ㄈㄝ","p":47,"s":"fare"}
 {"w":"farewell","z":"ㄈㄝ ㄠ","p":19,"s":"fare-well"}
@@ -3517,7 +3517,7 @@
 {"w":"grain","z":"ㄍㄟ","p":203,"s":"grain"}
 {"w":"gram","z":"ㄍㄢ","p":203,"s":"gram"}
 {"w":"grammar","z":"ㄍㄣ ㄇㄜ","p":29,"s":"gram-mar"}
-{"w":"grammatical","z":"ㄍㄢ ㄇㄟ ㄊㄧ ㄎㄛ","p":13,"s":"gram-ma-ti-cal"}
+{"w":"grammatical","z":"ㄍㄣ ㄇㄟ ㄊㄧ ㄎㄛ","p":13,"s":"gram-ma-ti-cal"}
 {"w":"grand","z":"ㄍㄢ","p":708,"s":"grand"}
 {"w":"granddaughter","z":"ㄍㄢ ㄉㄛ ㄊㄜ","p":3,"s":"grand-daugh-ter"}
 {"w":"grandfather","z":"ㄍㄢ ㄈㄚ ㄉㄜ","p":1340,"s":"grand-fa-ther"}
@@ -3626,7 +3626,7 @@
 {"w":"halo","z":"ㄏㄟ ㄌㄡ","p":372,"s":"ha-lo"}
 {"w":"halt","z":"ㄏㄛ","p":19,"s":"halt"}
 {"w":"ham","z":"ㄏㄢ","p":1340,"s":"ham"}
-{"w":"hamburger","z":"ㄏㄢ ㄅㄜ ㄍㄜ","p":7824,"s":"ham-bur-ger"}
+{"w":"hamburger","z":"ㄏㄣ ㄅㄜ ㄍㄜ","p":7824,"s":"ham-bur-ger"}
 {"w":"hamlet","z":"ㄏㄣ ㄌㄜ","p":4,"s":"ham-let"}
 {"w":"hammer","z":"ㄏㄣ ㄇㄜ","p":75,"s":"ham-mer"}
 {"w":"hamper","z":"ㄏㄣ ㄆㄜ","p":1,"s":"ham-per"}
@@ -4780,9 +4780,9 @@
 {"w":"management","z":"ㄇㄟ ㄋㄜ ㄇㄣ","p":1340,"s":"ma-nage-ment"}
 {"w":"manager","z":"ㄇㄟ ㄋㄜ ㄓㄜ","p":708,"s":"ma-na-ger"}
 {"w":"managerial","z":"ㄇㄟ ㄋㄧ ㄐㄧ ㄖㄧ ㄛ","p":2,"s":"ma-na-ge-ri-al"}
-{"w":"mandarin","z":"ㄇㄢ ㄉㄜ ㄖㄣ","p":2,"s":"man-da-rin"}
+{"w":"mandarin","z":"ㄇㄣ ㄉㄜ ㄖㄣ","p":2,"s":"man-da-rin"}
 {"w":"mandate","z":"ㄇㄣ ㄉㄟ","p":8,"s":"man-date"}
-{"w":"mandatory","z":"ㄇㄢ ㄉㄜ ㄊㄛ ㄖㄧ","p":75,"s":"man-da-to-ry"}
+{"w":"mandatory","z":"ㄇㄣ ㄉㄜ ㄊㄛ ㄖㄧ","p":75,"s":"man-da-to-ry"}
 {"w":"maneuver","z":"ㄇㄜ ㄋㄨ ㄈㄜ","p":2,"s":"ma-neu-ver"}
 {"w":"mango","z":"ㄇㄤ ㄍㄡ","p":7824,"s":"man-go"}
 {"w":"mania","z":"ㄇㄟ ㄋㄧ ㄚ","p":1,"s":"ma-ni-a"}
@@ -4794,7 +4794,7 @@
 {"w":"mankind","z":"ㄇㄣ ㄎㄞ","p":47,"s":"man-kind"}
 {"w":"manner","z":"ㄇㄣ ㄋㄜ","p":372,"s":"man-ner"}
 {"w":"manor","z":"ㄇㄟ ㄋㄜ","p":8,"s":"ma-nor"}
-{"w":"manpower","z":"ㄇㄢ ㄆㄠ ㄜ","p":1,"s":"man-pow-er"}
+{"w":"manpower","z":"ㄇㄣ ㄆㄠ ㄜ","p":1,"s":"man-pow-er"}
 {"w":"mansion","z":"ㄇㄣ ㄕㄣ","p":13,"s":"man-sion"}
 {"w":"mantle","z":"ㄇㄣ ㄊㄛ","p":3,"s":"man-tle"}
 {"w":"mantra","z":"ㄇㄣ ㄔㄚ","p":1,"s":"man-tra"}
@@ -5619,7 +5619,7 @@
 {"w":"pan","z":"ㄆㄢ","p":372,"s":"pan"}
 {"w":"pancake","z":"ㄆㄣ ㄎㄟ","p":47,"s":"pan-cake"}
 {"w":"panda","z":"ㄆㄣ ㄉㄚ","p":203,"s":"pan-da"}
-{"w":"pandemic","z":"ㄆㄢ ㄉㄝ ㄇㄧ","p":4,"s":"pan-de-mic"}
+{"w":"pandemic","z":"ㄆㄣ ㄉㄝ ㄇㄧ","p":4,"s":"pan-de-mic"}
 {"w":"panel","z":"ㄆㄟ ㄋㄛ","p":75,"s":"pa-nel"}
 {"w":"panic","z":"ㄆㄟ ㄋㄧ","p":118,"s":"pa-nic"}
 {"w":"panther","z":"ㄆㄣ ㄙㄜ","p":4,"s":"pan-ther"}
@@ -5895,7 +5895,7 @@
 {"w":"plank","z":"ㄆㄤ","p":1,"s":"plank"}
 {"w":"planner","z":"ㄆㄣ ㄋㄜ","p":2,"s":"plan-ner"}
 {"w":"plant","z":"ㄆㄢ","p":2666,"s":"plant"}
-{"w":"plantation","z":"ㄆㄢ ㄊㄟ ㄕㄣ","p":2,"s":"plan-ta-tion"}
+{"w":"plantation","z":"ㄆㄣ ㄊㄟ ㄕㄣ","p":2,"s":"plan-ta-tion"}
 {"w":"plaque","z":"ㄆㄟ","p":4,"s":"plaque"}
 {"w":"plasma","z":"ㄆㄟ ㄇㄚ","p":19,"s":"plas-ma"}
 {"w":"plaster","z":"ㄆㄟ ㄊㄜ","p":2,"s":"plas-ter"}
@@ -6392,7 +6392,7 @@
 {"w":"rampant","z":"ㄖㄣ ㄆㄣ","p":2,"s":"ram-pant"}
 {"w":"ranch","z":"ㄖㄢ","p":13,"s":"ranch"}
 {"w":"random","z":"ㄖㄣ ㄉㄣ","p":29,"s":"ran-dom"}
-{"w":"randomly","z":"ㄖㄢ ㄉㄣ ㄌㄧ","p":19,"s":"ran-dom-ly"}
+{"w":"randomly","z":"ㄖㄣ ㄉㄣ ㄌㄧ","p":19,"s":"ran-dom-ly"}
 {"w":"range","z":"ㄖㄟ","p":1340,"s":"range"}
 {"w":"rank","z":"ㄖㄤ","p":118,"s":"rank"}
 {"w":"ransom","z":"ㄖㄣ ㄙㄣ","p":4,"s":"ran-som"}
@@ -7888,8 +7888,8 @@
 {"w":"tan","z":"ㄊㄢ","p":6,"s":"tan"}
 {"w":"tandem","z":"ㄊㄣ ㄉㄣ","p":2,"s":"tan-dem"}
 {"w":"tang","z":"ㄊㄤ","p":3,"s":"tang"}
-{"w":"tangerine","z":"ㄊㄢ ㄓㄜ ㄖㄧㄣ","p":47,"s":"tan-ger-ine"}
-{"w":"tangible","z":"ㄊㄢ ㄐㄧ ㄅㄛ","p":4,"s":"tan-gi-ble"}
+{"w":"tangerine","z":"ㄊㄣ ㄓㄜ ㄖㄧㄣ","p":47,"s":"tan-ger-ine"}
+{"w":"tangible","z":"ㄊㄣ ㄐㄧ ㄅㄛ","p":4,"s":"tan-gi-ble"}
 {"w":"tangle","z":"ㄊㄤ ㄍㄛ","p":2,"s":"tan-gle"}
 {"w":"tango","z":"ㄊㄤ ㄍㄡ","p":3,"s":"tan-go"}
 {"w":"tank","z":"ㄊㄤ","p":118,"s":"tank"}
@@ -8195,25 +8195,25 @@
 {"w":"trance","z":"ㄔㄢ","p":1,"s":"trance"}
 {"w":"transaction","z":"ㄔㄢ ㄗㄟ ㄕㄣ","p":19,"s":"trans-ac-tion"}
 {"w":"transcript","z":"ㄔㄣ ㄎㄧ","p":2,"s":"tran-script"}
-{"w":"transcription","z":"ㄔㄢ ㄎㄧ ㄕㄣ","p":2,"s":"tran-scrip-tion"}
+{"w":"transcription","z":"ㄔㄣ ㄎㄧ ㄕㄣ","p":2,"s":"tran-scrip-tion"}
 {"w":"transfer","z":"ㄔㄢ ㄈㄜ","p":118,"s":"trans-fer"}
 {"w":"transform","z":"ㄔㄢ ㄈㄛ","p":29,"s":"trans-form"}
 {"w":"transformation","z":"ㄔㄢ ㄈㄜ ㄇㄟ ㄕㄣ","p":19,"s":"trans-for-ma-tion"}
 {"w":"transgender","z":"ㄔㄢ ㄓㄣ ㄉㄜ","p":13,"s":"trans-gen-der"}
 {"w":"transit","z":"ㄔㄣ ㄒㄧ","p":19,"s":"tran-sit"}
-{"w":"transition","z":"ㄔㄢ ㄒㄧ ㄕㄣ","p":29,"s":"tran-si-tion"}
-{"w":"transitional","z":"ㄔㄢ ㄒㄧ ㄕㄜ ㄋㄛ","p":4,"s":"tran-si-tio-nal"}
+{"w":"transition","z":"ㄔㄣ ㄒㄧ ㄕㄣ","p":29,"s":"tran-si-tion"}
+{"w":"transitional","z":"ㄔㄣ ㄒㄧ ㄕㄜ ㄋㄛ","p":4,"s":"tran-si-tio-nal"}
 {"w":"translate","z":"ㄔㄢ ㄌㄟ","p":19,"s":"trans-late"}
 {"w":"translation","z":"ㄔㄢ ㄌㄟ ㄕㄣ","p":75,"s":"trans-la-tion"}
 {"w":"translator","z":"ㄔㄢ ㄌㄟ ㄊㄜ","p":8,"s":"trans-la-tor"}
 {"w":"transmission","z":"ㄔㄢ ㄇㄧ ㄕㄣ","p":29,"s":"trans-mis-sion"}
 {"w":"transmit","z":"ㄔㄢ ㄇㄧ","p":2,"s":"trans-mit"}
 {"w":"transmitter","z":"ㄔㄢ ㄇㄧ ㄊㄜ","p":3,"s":"trans-mit-ter"}
-{"w":"transparency","z":"ㄔㄢ ㄆㄝ ㄖㄣ ㄒㄧ","p":13,"s":"tran-spa-ren-cy"}
+{"w":"transparency","z":"ㄔㄣ ㄆㄝ ㄖㄣ ㄒㄧ","p":13,"s":"tran-spa-ren-cy"}
 {"w":"transparent","z":"ㄔㄢ ㄆㄝ ㄖㄣ","p":13,"s":"trans-pa-rent"}
 {"w":"transplant","z":"ㄔㄢ ㄆㄢ","p":3,"s":"trans-plant"}
 {"w":"transport","z":"ㄔㄢ ㄆㄛ","p":203,"s":"trans-port"}
-{"w":"transportation","z":"ㄔㄢ ㄆㄜ ㄊㄟ ㄕㄣ","p":118,"s":"tran-spor-ta-tion"}
+{"w":"transportation","z":"ㄔㄣ ㄆㄜ ㄊㄟ ㄕㄣ","p":118,"s":"tran-spor-ta-tion"}
 {"w":"trap","z":"ㄔㄟ","p":203,"s":"trap"}
 {"w":"trash","z":"ㄔㄟ","p":372,"s":"trash"}
 {"w":"trauma","z":"ㄔㄛ ㄇㄚ","p":19,"s":"trau-ma"}
