@@ -7,8 +7,8 @@ const SAFETY_FILE = 'js/safety.js';
 // 動態鍵只允許出現在這些函式裡，執行時另由 lhAssertKnownKey 檢查
 const DYNAMIC_KEY_FUNCS = {
     handleColorChange: '鍵值由呼叫端傳入四個顏色鍵之一，執行時由 lhAssertKnownKey 檢查',
-    lhHasCustomColors: '鍵值來自 js/theme.js 固定的 LH_OLD_DEFAULTS（四個顏色鍵），執行時由 lhAssertKnownKey 檢查',
-    loadColors: '鍵值來自 js/theme.js 固定的 LH_COLOR_VARS（四個顏色鍵），執行時由 lhAssertKnownKey 檢查',
+    lhHasCustomColors: '鍵值來自 js/theme-boot.js 固定的 LH_OLD_DEFAULTS（四個顏色鍵），執行時由 lhAssertKnownKey 檢查',
+    lhThemeRoot: '鍵值來自 js/theme-boot.js 固定的 LH_COLOR_VARS（四個顏色鍵），執行時由 lhAssertKnownKey 檢查',
     importSettings: '鍵值來自 lhParseBackup 篩過的設定檔（只留 LH_KEYS 裡的設定鍵），執行時由 lhAssertKnownKey 檢查',
 };
 
