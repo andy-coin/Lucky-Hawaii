@@ -384,9 +384,18 @@ function lhEnGuess(word) {
     for (const [re, z] of LH_EN_SPELL) if (re.test(v)) return z;
     return null;
 }
+// 1.1 Andy：英文 7000 字表（data/packs/v10-en，Andy 逐字標的注音）有的字優先用它：字 → 最後一個音節的韻（主選）；表裡沒有才走上面的 CMU 規則
+let _lhEnZh = null;
+function lhEnSetZh(text) {
+    _lhEnZh = new Map();
+    for (const l of String(text).trim().split('\n')) {
+        try { const e = JSON.parse(l); _lhEnZh.set(e.w, e.z.split(' ').pop().replace(/^[ㄅ-ㄙ]/, '')); } catch (err) { lhWarn('英文 7000 字表有壞行', err); }
+    }
+}
 function lhEnRhyme(word) {
     if (!_lhEnDict) return null;
     const w = word.toLowerCase().replace(/’/g, "'");
+    if (_lhEnZh && _lhEnZh.has(w)) return _lhEnZh.get(w);
     if (LH_EN_WORD[w]) return LH_EN_WORD[w];
     const k = _lhEnDict.get(w);
     if (k === 'AH T' && /rate$/.test(w)) return 'ㄨㄟ';   // accurate、desperate、separate 的 -rate≈瑞

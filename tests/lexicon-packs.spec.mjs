@@ -675,12 +675,42 @@ test('附加詞庫：列出 v1.0 的四個附加包，預設全關；勾古詩�
         await openSettings(page);
         const boxes = page.locator('#lexAddonList input[name="lexAddon"]');
         await expect(boxes).toHaveCount(addons.length);
-        expect(addons.map(a => a.id).sort()).toEqual(['v10-cn', 'v10-hk', 'v10-name', 'v10-poem', 'v10-pro']);
+        expect(addons.map(a => a.id).sort()).toEqual(['v10-cn', 'v10-en', 'v10-hk', 'v10-name', 'v10-poem', 'v10-pro']);
         for (let i = 0; i < addons.length; i++) await expect(boxes.nth(i)).not.toBeChecked();
         expect(await page.evaluate(() => wordPhoneticMap.has('三日不讀書'))).toBe(false);
         await page.locator('#lexAddonList input[value="v10-poem"]').check();
         await expect.poll(() => page.evaluate(() => wordlistData !== null && wordPhoneticMap.has('三日不讀書'))).toBe(true);
         expect(await page.evaluate(() => lhGet('lh:lexAddons'))).toBe('["v10-poem"]');
+        expect(realErrors(errors)).toEqual([]);
+    } finally { await context.close(); }
+});
+
+test('英文詞彙包：開了才認英文；中英雙向互押、另一種聽法、拼音優先、同聲調排除英文', async ({ browser }) => {
+    test.setTimeout(90_000);
+    const { context, page, errors } = await bootPage(browser, { wordlist: 'stub' });
+    try {
+        await page.waitForFunction(() => typeof lhWsMatch === 'function');
+        expect(await page.evaluate(() => lhWsQuery('going'))).toBeNull();   // 沒開：不認
+        await openSettings(page);
+        await page.locator('#lexAddonList input[value="v10-en"]').check();
+        await expect.poll(() => page.evaluate(() => wordlistData !== null && wordPhoneticMap.has('going'))).toBe(true);
+        const r = await page.evaluate(() => {
+            const zh = [{ w: '漏領', z: 'ㄌㄡˋ ㄌㄧㄥˇ', p: 1 }, { w: '摸鷹', z: 'ㄇㄛ ㄧㄥ', p: 1 }, { w: '走廊', z: 'ㄗㄡˇ ㄌㄤˊ', p: 1 }];
+            const lou = [{ zy: 'ㄌㄡ', rhyme: 'ㄡ', tone: 4 }, { zy: 'ㄌㄧㄥ', rhyme: 'ㄧㄥ', tone: 3 }];
+            return {
+                q: lhWsQuery('going'), an: lhWsQuery('an'),
+                en2zh: lhWsMatch(zh, _lhWsTarget(['going']), 'going').map(e => e.w),
+                zh2en: lhWsMatch(wordlistData, lou, '漏領').some(e => e.w === 'going'),
+                tone: lhWsMatch(wordlistData, lou, '漏領', { tone: true }).some(e => /^[a-z]/.test(e.w)),
+                night: (searchRhyme('night'), searchedTerms.map(t => t.zhuyin)),
+            };
+        });
+        expect(r.q).toEqual([['going']]);
+        expect(r.an).toBeNull();                       // an 是拼音
+        expect(r.en2zh).toEqual(['漏領', '摸鷹']);       // going 的 go 也能聽成 ㄛ
+        expect(r.zh2en).toBe(true);
+        expect(r.tone).toBe(false);
+        expect(r.night).toEqual(['ㄞ']);
         expect(realErrors(errors)).toEqual([]);
     } finally { await context.close(); }
 });

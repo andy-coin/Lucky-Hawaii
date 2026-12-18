@@ -154,7 +154,12 @@ function _lhMapTint(el, o) {
 let _lhMapEnLoading = null;
 function _lhMapEnLoad() {
     if (_lhMapEnLoading) return;
-    _lhMapEnLoading = fetch('data/en-rhyme.json?v=0.97').then(r => r.json()).then(o => {
+    _lhMapEnLoading = Promise.all([
+        fetch('data/en-rhyme.json?v=0.97').then(r => r.json()),
+        // 7000 字表讀不到就只用 CMU 字表
+        fetch('data/packs/v10-en/c00.json?v=' + LH_APP_VERSION).then(r => r.ok ? r.text() : '').catch(e => { lhWarn('英文 7000 字表載入失敗', e); return ''; }),
+    ]).then(([o, zh]) => {
+        if (zh) lhEnSetZh(zh);
         lhEnSetDict(o);
         // 只重畫有英文的段落（其他段落的標記節點不動）
         const box = document.getElementById('lyricsSections');

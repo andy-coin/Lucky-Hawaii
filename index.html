@@ -6,8 +6,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="好韻器">
-    <link rel="apple-touch-icon" href="icon.png?v=1.01">
-    <link rel="icon" type="image/png" href="favicon.png?v=1.01">
+    <link rel="apple-touch-icon" href="icon.png?v=1.1">
+    <link rel="icon" type="image/png" href="favicon.png?v=1.1">
     <!-- computer -->
     <meta charset="UTF-8">
     <meta name="google-site-verification" content="yfsbcyAtS1_YY3zXJWrUJccCjAxxiZlKx8WWhk4ICCg" />
@@ -42,14 +42,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
-    <link rel="stylesheet" href="css/base.css?v=1.01">
-    <link rel="stylesheet" href="css/panels.css?v=1.01">
-    <link rel="stylesheet" href="css/responsive.css?v=1.01">
-    <link rel="stylesheet" href="css/print.css?v=1.01" media="print">
-    <script src="data/rhyme-dict.js?v=1.01"></script>
-    <script src="data/polyphonic-order.js?v=1.01"></script>
-    <script src="js/safety.js?v=1.01"></script>
-    <script src="js/layout.js?v=1.01"></script>
+    <link rel="stylesheet" href="css/base.css?v=1.1">
+    <link rel="stylesheet" href="css/panels.css?v=1.1">
+    <link rel="stylesheet" href="css/responsive.css?v=1.1">
+    <link rel="stylesheet" href="css/print.css?v=1.1" media="print">
+    <script src="data/rhyme-dict.js?v=1.1"></script>
+    <script src="data/polyphonic-order.js?v=1.1"></script>
+    <script src="js/safety.js?v=1.1"></script>
+    <script src="js/layout.js?v=1.1"></script>
 </head>
 <body>
 
@@ -166,7 +166,7 @@
                         <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
                     <h3>開始搜尋</h3>
-                    <p></br>子.母音搜尋｜漢字反查｜AI建議｜雙押.多押</br>
+                    <p></br>子.母音搜尋｜漢字反查｜英文互押｜AI建議｜雙押.多押</br>
                     </br>*代表任意聲韻｜歌詞、情境、標籤將作為AI參考依據</p>
                 </div>
             </div>
@@ -363,12 +363,12 @@
                             <details class="faq-item"><summary>AI 會幫我寫整首歌詞嗎？</summary>
                                 <p>不會。好韻器的 AI 只依你的歌詞情境建議押韻詞彙，歌詞由你自己寫。它是創作輔助工具，不是歌詞產生器。</p></details>
                             <details class="faq-item"><summary>怎麼查單押、雙押、多押？</summary>
-                                <p>在搜尋框輸入一個字、注音或拼音，例如「唉」「ㄞ」「ai」，就能列出同韻的字；輸入連續的詞，例如「洋流」，就是雙押、多押查詢。</p></details>
+                                <p>在搜尋框輸入一個字、注音或拼音，例如「唉」「ㄞ」「ai」，就能列出同韻的字；輸入連續的詞，例如「洋流」，就是雙押、多押查詢。在「查詢與詞庫」開啟英文詞彙後，也能輸入英文單字，例如「going」，中英文押韻的詞會一起列出。</p></details>
                             <details class="faq-item"><summary>需要付費或安裝嗎？</summary>
                                 <p>不需要。查韻與歌詞編輯完全免費，AI 建議有免費額度，也可以填自己的金鑰。用瀏覽器打開就能使用，也能加到手機主畫面，像 App 一樣全螢幕。</p></details>
                             <details class="faq-item faq-pack"><summary>詞庫從哪裡來？</summary>
                                 <p>好韻器 v1.0 詞庫約 24 萬詞，以開源輸入法唯音（vChewing）與新酷音的詞庫為基礎，補入善解唯音辭典、中文維基百科與 Wikidata 的人名、作品等專有名詞，以及國家教育研究院樂詞網的學術名詞；注音參照小麥注音字庫。
-經人工與 AI 多輪篩選，刪去冷僻、不完整與重複的詞條；專業詞彙、古詩詞、中國用語、港澳用語、專有名詞另分為附加詞庫包，可在「查詢與詞庫」開啟。
+經人工與 AI 多輪篩選，刪去冷僻、不完整與重複的詞條；專業詞彙、古詩詞、中國用語、港澳用語、專有名詞與英文詞彙另分為附加詞庫包，可在「查詢與詞庫」開啟；英文詞彙以大考中心高中英文參考詞彙表（111 學年度起適用）為基礎，逐字標注中文耳朵聽到的注音韻母。
 詞庫以 CC BY-SA 4.0 授權釋出。<a class="about-notice-link" target="_blank" rel="noopener">完整來源與授權</a></p></details>
                         </div>
                     </div>
@@ -658,42 +658,42 @@
 
     <div id="printSheet" aria-hidden="true"></div>
 
-    <script src="js/phonetic-tables.js?v=1.01"></script>
-    <script src="js/dict.js?v=1.01"></script>
-    <script src="js/search.js?v=1.01"></script>
-    <script src="js/state.js?v=1.01"></script>
-    <script src="js/sections-core.js?v=1.01"></script>
-    <script src="js/songs.js?v=1.01"></script>
-    <script src="js/undo.js?v=1.01"></script>
-    <script src="js/polyphonic.js?v=1.01"></script>
-    <script src="js/rhyme-core.js?v=1.01"></script>
-    <script src="js/line-core.js?v=1.01"></script>
-    <script src="js/cards.js?v=1.01"></script>
-    <script src="js/lyrics.js?v=1.01"></script>
-    <script src="js/sections.js?v=1.01"></script>
-    <script src="js/song-io.js?v=1.01"></script>
-    <script src="js/wordlist.js?v=1.01"></script>
-    <script src="js/panels.js?v=1.01"></script>
-<script src="js/dock.js?v=1.01"></script>
-    <script src="js/rhyme-display.js?v=1.01"></script>
-    <script src="js/ai-client.js?v=1.01"></script>
-    <script src="js/candidates.js?v=1.01"></script>
-    <script src="js/ai-generate.js?v=1.01"></script>
-    <script src="js/ui-common.js?v=1.01"></script>
-    <script src="js/custom-words.js?v=1.01"></script>
-    <script src="js/snapshots.js?v=1.01"></script>
-    <script src="js/space-pick.js?v=1.01"></script>   <!-- 宇宙：照設定載入新版或 0.98.40 對照版（sp-tune-defaults.js、sp-tune-defaults-mobile.js、word-space.js） -->
-    <script src="js/results.js?v=1.01"></script>
-    <script src="js/search-ui.js?v=1.01"></script>
-    <script src="js/theme.js?v=1.01"></script>
-    <script src="js/init.js?v=1.01"></script>
-    <script src="js/report.js?v=1.01"></script>
-    <script src="js/ai-word-events.js?v=1.01"></script>
-    <script src="js/word-drag.js?v=1.01"></script>
-    <script src="js/rhyme-map.js?v=1.01"></script>
-    <script src="js/roles.js?v=1.01"></script>
-    <script src="js/canvas.js?v=1.01"></script>
-    <script src="js/tour.js?v=1.01"></script>
-    <script src="js/bgfx.js?v=1.01"></script>
+    <script src="js/phonetic-tables.js?v=1.1"></script>
+    <script src="js/dict.js?v=1.1"></script>
+    <script src="js/search.js?v=1.1"></script>
+    <script src="js/state.js?v=1.1"></script>
+    <script src="js/sections-core.js?v=1.1"></script>
+    <script src="js/songs.js?v=1.1"></script>
+    <script src="js/undo.js?v=1.1"></script>
+    <script src="js/polyphonic.js?v=1.1"></script>
+    <script src="js/rhyme-core.js?v=1.1"></script>
+    <script src="js/line-core.js?v=1.1"></script>
+    <script src="js/cards.js?v=1.1"></script>
+    <script src="js/lyrics.js?v=1.1"></script>
+    <script src="js/sections.js?v=1.1"></script>
+    <script src="js/song-io.js?v=1.1"></script>
+    <script src="js/wordlist.js?v=1.1"></script>
+    <script src="js/panels.js?v=1.1"></script>
+<script src="js/dock.js?v=1.1"></script>
+    <script src="js/rhyme-display.js?v=1.1"></script>
+    <script src="js/ai-client.js?v=1.1"></script>
+    <script src="js/candidates.js?v=1.1"></script>
+    <script src="js/ai-generate.js?v=1.1"></script>
+    <script src="js/ui-common.js?v=1.1"></script>
+    <script src="js/custom-words.js?v=1.1"></script>
+    <script src="js/snapshots.js?v=1.1"></script>
+    <script src="js/space-pick.js?v=1.1"></script>   <!-- 宇宙：照設定載入新版或 0.98.40 對照版（sp-tune-defaults.js、sp-tune-defaults-mobile.js、word-space.js） -->
+    <script src="js/results.js?v=1.1"></script>
+    <script src="js/search-ui.js?v=1.1"></script>
+    <script src="js/theme.js?v=1.1"></script>
+    <script src="js/init.js?v=1.1"></script>
+    <script src="js/report.js?v=1.1"></script>
+    <script src="js/ai-word-events.js?v=1.1"></script>
+    <script src="js/word-drag.js?v=1.1"></script>
+    <script src="js/rhyme-map.js?v=1.1"></script>
+    <script src="js/roles.js?v=1.1"></script>
+    <script src="js/canvas.js?v=1.1"></script>
+    <script src="js/tour.js?v=1.1"></script>
+    <script src="js/bgfx.js?v=1.1"></script>
 </body>
 </html>

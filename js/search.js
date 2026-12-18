@@ -122,7 +122,7 @@
             const hasChinese = /[\u4e00-\u9fff]/.test(input);
             if (inputMode === 'pinyin') lastSearchType = 'pinyin';
             else if (inputMode === 'zhuyin') lastSearchType = 'bopomofo';
-            else lastSearchType = (isBopomofo || hasChinese) ? 'bopomofo' : 'pinyin';
+            else lastSearchType = (isBopomofo || hasChinese || (typeof lhEnReading === 'function' && input.split(/\s+/).some(q => lhEnReading(q)))) ? 'bopomofo' : 'pinyin';   // 英文字的讀音只有注音
             
             const queries = input.split(/\s+/);
             const allResults = [];
@@ -332,6 +332,13 @@
                         expandBorrow(targetRhyme, query);
                     }
                 } else {
+                    // 英文字（英文詞彙包）：照最後一個音節的韻查，有另一種聽法就各一組（像破音字）
+                    const ez = typeof lhEnReading === 'function' && lhEnReading(query);
+                    if (ez) {
+                        const last = ez.split(' ').length - 1, alt = _lhEnAlt(lhEnEntry(query.toLowerCase()));
+                        for (const rh of alt && alt[last] ? alt[last] : [getZhuyinRhyme(ez.split(' ')[last])]) expandBorrow(rh, query + `→${rh}`);
+                        return;
+                    }
                     const py = query.toLowerCase();
                     
                     // 1. uo 特殊處理

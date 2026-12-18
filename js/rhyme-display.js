@@ -13,7 +13,8 @@
             const hasCJK = chars.some(c => c !== '*');
             currentRhymes = [];
 
-            if (!hasCJK) {
+            const qs = typeof lhWsQuery === 'function' ? lhWsQuery(trimmed) : null;   // 英文字（2 音節以上）也算詞
+            if (!hasCJK && !qs) {
                 // 注音/拼音直接搜尋：從 searchedTerms 建立 currentRhymes
                 const seen = new Set();
                 for (const term of searchedTerms) {
@@ -47,14 +48,19 @@
                 }
             } else {
                 // 0.98.44.2 Andy：空白分開多個詞（蒸籠 發粿）＝各詞分開算，AI 給押其中任一個詞的詞（groups）；不是多詞就照舊整串
-                const qs = typeof lhWsQuery === 'function' ? lhWsQuery(trimmed) : null;
-                const parts = qs && qs.length > 1 ? qs : [chars];
+                const parts = qs && (qs.length > 1 || !hasCJK) ? qs : [chars];
                 const rhymesOf = chars => {
                     const out = [];
                     // 整詞查詞庫（解決破音字問題）；找不到才逐字取第一讀音
                     const word = chars.join('');
                     let wordlistSyllables = null;
-                    if (wordPhoneticMap && word.length > 1) {
+                    const ez = chars.length === 1 && typeof lhEnReading === 'function' && lhEnReading(word);
+                    if (ez) {
+                        // 英文字：每個音節一格，標籤用拼字分段（go-ing）
+                        wordlistSyllables = ez.split(' ');
+                        const sp = (lhEnEntry(word) || {}).s;
+                        chars = sp && sp.split('-').length === wordlistSyllables.length ? sp.split('-') : wordlistSyllables;
+                    } else if (wordPhoneticMap && word.length > 1) {
                         const z = wordPhoneticMap.get(word);
                         if (z) {
                             const syl = z.split(' ');

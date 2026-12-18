@@ -99,6 +99,15 @@
       "chunkPattern": "data/packs/v10-name/c{NN}.json",
       "notice": "data/packs/v10-name/NOTICE.txt",
       "parent": "v10"
+    },
+    {
+      "id": "v10-en",
+      "name": "英文詞彙",
+      "description": "高中 7000 單字與常用口語",
+      "entries": 8927,
+      "meta": "data/packs/v10-en/meta.json",
+      "chunkPattern": "data/packs/v10-en/c{NN}.json",
+      "parent": "v10"
     }
   ]
 }
